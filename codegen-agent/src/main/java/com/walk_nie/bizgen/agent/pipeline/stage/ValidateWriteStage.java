@@ -137,11 +137,11 @@ public final class ValidateWriteStage implements Stage<JavaGenState, JavaGenStat
             }
             return config.existingJavaRoot().resolve(target).toAbsolutePath().normalize();
         }
-        // 保存先は機能 md ではなく設定ファイルの path.generatedJavaRoot のみで決める。
+        // 基準ルートは設定ファイル。機能 md の outputDir / outputFile はその配下の相対指定のみ。
         String packageName = extractPackageName(state.draft().packageInfo(), state);
         String className = state.semanticMap().className();
-        return config.generatedJavaRoot().resolve(FileUtil.packageToPath(packageName, className))
-                .toAbsolutePath().normalize();
+        return com.walk_nie.bizgen.agent.md.OutputPathResolver.resolveJava(
+                config, state.resolved().spec(), packageName, className, config.generatedJavaRoot());
     }
 
     private String extractPackageName(String packageInfo, JavaGenState state) {

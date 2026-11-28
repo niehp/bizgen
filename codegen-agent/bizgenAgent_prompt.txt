@@ -138,6 +138,14 @@ AI Agent的要求
       md文件会写，是select、update，delete
       对象表名，和对象字段。
     变量，api，术语，日语到英语的翻译，类似代码，模板等，通过function tool来实现
+    定义 base变量，定义在spec/baseVariable.md
+    功能描述md 属于spec，spec/usecase 不design md 
+    功能描述md 指定 生成文件的保存位置 和 文件名
+    
+    api方法签名。存放在 spec/api/*.md。递归读取
+    术语库。存放在 spec/dict/*.md。递归读取
+    模板文件。存放在 spec/template/*.md。递归读取
+    功能实例。存放在 spec/example/*.md。递归读取
 JAVA生成
   Java生成整体步骤
     1.从md文件中读取需求描述
@@ -148,10 +156,6 @@ JAVA生成
     5.循环处理step 4 直至结束。
     6.生成后的代码，再有大模型 润色，结合。
     7.为了帮助大模型 理解 需求 将以下加入prompt中
-      api方法签名。存放在 spec/api/*.md
-      术语库。存放在 spec/dict/*.md
-      模板文件。存放在 spec/template/*.md
-      功能实例。存放在 spec/example/*.md
       
   要实现的功能写在功能md文件里，读取该md，从既有代码中搜索类似代码，喂给大模型，大模型生成java代码
   替换功能描述中的变量，用大模型 分析 功能描述 的语义，决定 哪部分可以调用api，哪些需要新代码
@@ -174,8 +178,6 @@ JAVA生成
   
   生成文件的保存路径，通过配置文件指定
   喂给大模型的既存文件的路径，通过配置文件指定
-  
-  
 
 SQL生成
   select型 update型 delete型sql 

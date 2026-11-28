@@ -186,8 +186,20 @@ public final class SpecCatalog {
 
     /** 4 種別すべてを 1 つの prompt 段落にまとめる。 */
     public String allText() {
+        return allTextExcluding(null);
+    }
+
+    /**
+     * 指定種別を除いた prompt 段落をまとめる。
+     * API シグネチャは ApiCatalog（path.specRoot/api）側で別途注入するため、
+     * LoadSpecStage では Kind.API を除外して同じ情報を二重に渡さない。
+     */
+    public String allTextExcluding(Kind excluded) {
         StringBuilder out = new StringBuilder();
         for (Kind kind : Kind.values()) {
+            if (kind == excluded) {
+                continue;
+            }
             out.append("===== spec/").append(kind.dir()).append(" : ")
                     .append(kind.label()).append(" =====\n")
                     .append(text(kind)).append('\n');

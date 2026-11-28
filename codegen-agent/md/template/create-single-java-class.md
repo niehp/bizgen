@@ -4,7 +4,10 @@ title: {{classTitle}}
 generate: java
 mode: NEW_FILE
 targetFile: {{packagePath}}/{{className}}
-# 保存先は機能 md では指定しない。config/agent-config.properties の path.generatedJavaRoot で指定する。
+outputDir:
+outputFile:
+# 保存先は config/agent-config.properties の path.generatedJavaRoot が基準。
+# 機能 md からは outputDir / outputFile（相対パスのみ）で上書きできる。
 
 # ↓ ここで定義した変数が front matter 自身と本文の両方で使える（定義順に多ラウンドで解決）
 classTitle: 受注検索サービスの新規作成

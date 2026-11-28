@@ -42,7 +42,7 @@ sqlReason: 不要な全件検索を避けるため。
 
 - 条件: {{sqlCondition}}
 - 理由: {{sqlReason}}
-- 変数は md/schema/*.md に定義された書式に従うこと。
+- 変数は spec/schema/*.md に定義された書式に従うこと。
 
 > `generate: both` にすると、この md に Java のクラス／メソッド／処理フロー定義を追記して
 > Java と SQL を続けて生成できます（同じ変数が両方で使われます）。

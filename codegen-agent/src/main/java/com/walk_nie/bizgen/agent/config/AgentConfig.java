@@ -27,12 +27,11 @@ public final class AgentConfig {
 
     private final Path mdRoot;
     private final Path outputRoot;
+    private final Path baseVariableFile;
     private final Path generatedJavaRoot;
     private final Path existingJavaRoot;
     private final Path searchJavaRoot;
     private final Path configFile;
-    private final Path termRoot;
-    private final Path apiRoot;
     private final Path featureOutputRoot;
     private final Path templateFillRoot;
     private final Path templateFillOutputRoot;
@@ -93,6 +92,10 @@ public final class AgentConfig {
 
         this.mdRoot = java.nio.file.Paths.get(value(properties, "path.mdRoot", "md"));
         this.outputRoot = java.nio.file.Paths.get(value(properties, "path.outputRoot", "out"));
+        String specRootValue = value(properties, "path.specRoot", "spec");
+        this.specRoot = java.nio.file.Paths.get(specRootValue);
+        this.baseVariableFile = java.nio.file.Paths.get(
+                value(properties, "path.baseVariableFile", specRootValue + "/baseVariable.md"));
         this.generatedJavaRoot = java.nio.file.Paths.get(
                 value(properties, "path.generatedJavaRoot", "out/java"));
         String javaRoot = value(properties, "path.existingJavaRoot", "").trim();
@@ -102,8 +105,6 @@ public final class AgentConfig {
                 ? this.existingJavaRoot : java.nio.file.Paths.get(searchRoot);
         this.configFile = java.nio.file.Paths.get(
                 value(properties, "path.configFile", "config/agent-config.properties"));
-        this.termRoot = java.nio.file.Paths.get(value(properties, "path.termRoot", "md/term"));
-        this.apiRoot = java.nio.file.Paths.get(value(properties, "path.apiRoot", "md/api"));
         this.featureOutputRoot = java.nio.file.Paths.get(
                 value(properties, "path.featureOutputRoot", "output/src/main/java"));
         String templateFillRootValue = value(properties, "path.templateFillRoot", "").trim();
@@ -113,7 +114,6 @@ public final class AgentConfig {
                 value(properties, "path.templateFillOutputRoot", "out/template-fill"));
         this.templateFillPrompt = value(properties, "templateFill.prompt", "template-fill");
         this.templateFillMaxFiles = Integer.parseInt(value(properties, "templateFill.maxFiles", "50"));
-        this.specRoot = java.nio.file.Paths.get(value(properties, "path.specRoot", "spec"));
         this.specMaxChars = Integer.parseInt(value(properties, "spec.maxChars", "24000"));
         String blockRootValue = value(properties, "path.blockRoot", "spec/block").trim();
         this.blockRoot = blockRootValue.isEmpty()
@@ -238,7 +238,17 @@ public final class AgentConfig {
         return outputRoot;
     }
 
-    /** 生成 Java の保存先ルート。機能 md ではなく設定ファイルのみで決める。 */
+    /** 機能描写 md の置き場所。設定項目は無く、specRoot/feature から決定的に導出する。 */
+    public Path featureRoot() {
+        return specRoot.resolve("feature");
+    }
+
+    /** 全機能 md・設計 md・prompt に共通して渡すベース変数定義ファイル。 */
+    public Path baseVariableFile() {
+        return baseVariableFile;
+    }
+
+    /** 生成 Java の既定保存先ルート。機能 md の outputDir/outputFile が優先される。 */
     public Path generatedJavaRoot() {
         return generatedJavaRoot;
     }
@@ -256,12 +266,19 @@ public final class AgentConfig {
         return configFile;
     }
 
+    /** 術語辞書の置き場所。設定項目は無く、specRoot/term から決定的に導出する。 */
     public Path termRoot() {
-        return termRoot;
+        return specRoot.resolve("term");
     }
 
+    /** API シグネチャの置き場所。設定項目は無く、specRoot/api から決定的に導出する。 */
     public Path apiRoot() {
-        return apiRoot;
+        return specRoot.resolve("api");
+    }
+
+    /** 表構造 md の置き場所。設定項目は無く、specRoot/schema から決定的に導出する。 */
+    public Path schemaRoot() {
+        return specRoot.resolve("schema");
     }
 
     /** feature-gen の出力ルート（パッケージ構造はこの下に作られる）。 */
@@ -439,12 +456,16 @@ public final class AgentConfig {
                 + "toolChoice: " + toolChoice + "\n"
                 + "toolRecovery: " + toolCallRecovery + "\n"
                 + "mdRoot    : " + mdRoot.toAbsolutePath().normalize() + "\n"
+                + "featureRoot: " + featureRoot().toAbsolutePath().normalize() + "\n"
+                + "baseVars  : " + baseVariableFile.toAbsolutePath().normalize()
+                + (java.nio.file.Files.exists(baseVariableFile) ? "" : " (未作成)" ) + "\n"
                 + "javaOutRoot: " + generatedJavaRoot.toAbsolutePath().normalize() + "\n"
                 + "outputRoot: " + outputRoot.toAbsolutePath().normalize() + "\n"
                 + "javaRoot  : " + (existingJavaRoot == null ? "(未設定)" : existingJavaRoot.toAbsolutePath().normalize()) + "\n"
                 + "searchRoot: " + (searchJavaRoot == null ? "(未設定)" : searchJavaRoot.toAbsolutePath().normalize()) + "\n"
-                + "termRoot  : " + termRoot.toAbsolutePath().normalize() + "\n"
-                + "apiRoot   : " + apiRoot.toAbsolutePath().normalize() + "\n"
+                + "termRoot  : " + termRoot().toAbsolutePath().normalize() + "\n"
+                + "apiRoot   : " + apiRoot().toAbsolutePath().normalize() + "\n"
+                + "schemaRoot: " + schemaRoot().toAbsolutePath().normalize() + "\n"
                 + "featureOut: " + featureOutputRoot.toAbsolutePath().normalize() + "\n"
                 + "tplFillIn : " + (templateFillRoot == null ? "(未設定)" : templateFillRoot.toAbsolutePath().normalize()) + "\n"
                 + "tplFillOut: " + templateFillOutputRoot.toAbsolutePath().normalize()

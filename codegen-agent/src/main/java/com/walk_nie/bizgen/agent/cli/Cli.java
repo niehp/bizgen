@@ -72,8 +72,10 @@ public final class Cli {
         this.config = config;
         this.out = out;
         this.repository = new MdRepository(config);
+        VariableTable initialVariables = new VariableTable();
+        initialVariables.putAll(repository.baseVariables());
         this.context = new PipelineContext(config, repository,
-                new VariableTable(), new HttpLlmClient(config));
+                initialVariables, new HttpLlmClient(config));
     }
 
     private AgentRunner runner() {
@@ -116,6 +118,7 @@ public final class Cli {
         String command = tokens.get(0).toLowerCase();
         List<String> args = tokens.subList(1, tokens.size());
         Map<String, String> options = parseOptions(args);
+        applyCliVariables(options);
 
         if ("help".equals(command)) {
             printHelp();
@@ -195,18 +198,19 @@ public final class Cli {
         out.println("  help");
         out.println("  config");
         out.println("  llm-probe                                 実際に tool 付きで 1 回呼び、生レスポンスを表示");
-        out.println("  list java|project|usecase|class|method|schema|prompt|template");
+        out.println("  list java|project|usecase|class|method|schema|prompt|template|feature");
+        out.println("               feature は spec/feature の機能描写 md（設計 md ではない）");
         out.println("  template java-class|table-schema [--out <file>]");
-        out.println("  template-fill [--feature <md名>] [--var key=value] [--var.key=value]...");
+        out.println("  template-fill [--feature <md名|mdパス>] [--var key=value] [--var.key=value]...");
         out.println("               入力ディレクトリ配下の全テンプレートを填充し、相対パスを維持して出力");
         out.println("  pipeline java|sql|feature|flow");
-        out.println("  preview java --feature <md名>");
+        out.println("  preview java --feature <md名|mdパス>");
         out.println("  preview sql --type select|update|delete --desc <内容> --tables <日本語表名,...> [--shape <SQL雛形>]");
-        out.println("  preview agent [--feature <md名>]                 エージェントのツールと system prompt を表示");
-        out.println("  search --feature <md名>                    既存 Java の類似コード検索のみ実行（LLM 不使用）");
-        out.println("  gen --feature <md名>                       md の generate: java|sql|both に従って生成（統合入口）");
-        out.println("  plan --feature <md名>                      md の契約（生成種別／Java 契約／SQL 対象）を表示（LLM 不使用）");
-        out.println("  java-gen --feature <md名>                 12 ステージの Java 生成フレームワークで生成");
+        out.println("  preview agent [--feature <md名|mdパス>]           エージェントのツールと system prompt を表示");
+        out.println("  search --feature <md名|mdパス>              既存 Java の類似コード検索のみ実行（LLM 不使用）");
+        out.println("  gen --feature <md名|mdパス>                 md の generate: java|sql|both に従って生成（統合入口）");
+        out.println("  plan --feature <md名|mdパス>                md の契約（生成種別／Java 契約／SQL 対象）を表示（LLM 不使用）");
+        out.println("  java-gen --feature <md名|mdパス>           12 ステージの Java 生成フレームワークで生成");
         out.println("           （术语抽出 / API 匹配 / 静的検証 + 1 回自己修正 を含む）");
         out.println("  sql-gen --type select|update|delete --desc <内容> --tables <日本語表名,...>");
         out.println("           [--shape <SQL雛形>] [--prompt <prompt名>] [--var key=value]... [--out <file>]");
@@ -215,10 +219,10 @@ public final class Cli {
         out.println("  api-list                                  API 库の登録済みメソッド一覧（LLM 不使用）");
         out.println("  spec-list                                 spec/api・dict・template・example の資料一覧（LLM 不使用）");
         out.println("  reuse-list                                再利用テンプレート（spec/block）一覧（LLM 不使用）");
-        out.println("  feature-gen --feature <md名>              5 ステップ Pipeline で Java を生成・落盤");
-        out.println("  flow-gen --feature <md名>                 md の generate: java|sql|both に従う Flow Pipeline:");
+        out.println("  feature-gen --feature <md名|mdパス>        5 ステップ Pipeline で Java を生成・落盤");
+        out.println("  flow-gen --feature <md名|mdパス>           md の generate: java|sql|both に従う Flow Pipeline:");
         out.println("                                            機能ブロック分解 → tool で知識取得 → ループ → 結合・潤色 → 落盤");
-        out.println("  agent-gen --feature <md名>                 マルチターン Agent + tool 呼び出しで Java 生成");
+        out.println("  agent-gen --feature <md名|mdパス>          マルチターン Agent + tool 呼び出しで Java 生成");
         out.println("  agent-sql --type select|update|delete --desc <内容> --tables <日本語表名,...>");
         out.println("  agent-trace                               直近の Agent ターントレースを表示");
         out.println("");
@@ -239,6 +243,7 @@ public final class Cli {
         out.println("               人間が承認して書き込む。モデル単独では承認できない");
         out.println("  exit");
         out.println("");
+        out.println("※ --feature は md 名（spec/feature 配下）／spec/feature からの相対パス／起動ディレクトリからの相対パス／絶対パスを受け付けます。");
         out.println("※ LLM 接続情報は config/agent-config.properties に記載します（--live 引数はありません）。");
         out.println("※ 生成コードは必ず人間がレビューしてから取り込んでください。");
     }
@@ -256,6 +261,13 @@ public final class Cli {
         }
         if ("schema".equals(target)) {
             out.println(repository.schemaNames().toString());
+            return;
+        }
+        if ("feature".equals(target)) {
+            out.println("[機能描写 md] " + repository.featureRoot().toAbsolutePath().normalize());
+            for (MdDoc doc : repository.listFeatures()) {
+                out.println("  - " + doc.name() + " : " + doc.title());
+            }
             return;
         }
         Path dir = "prompt".equals(target) ? repository.promptDir()
@@ -589,7 +601,7 @@ public final class Cli {
         out.println("API 库: " + config.apiRoot().toAbsolutePath().normalize());
         for (ApiCatalog.ApiEntry entry : catalog.entries()) {
             out.println("  " + entry.className() + "." + entry.signature()
-                    + " — " + entry.description());
+                    + " — " + entry.description() + "  [" + entry.source() + "]");
         }
     }
 
@@ -818,9 +830,11 @@ public final class Cli {
             throw new IllegalArgumentException("SQL 生成には md の sqltype: select|update|delete が必要です");
         }
         Map<String, String> variables = new LinkedHashMap<String, String>(spec.variables());
+        String output = com.walk_nie.bizgen.agent.md.OutputPathResolver.resolveSql(
+                config, spec, options.get("out"), type.name());
         SqlGenRequest request = new SqlGenRequest(type, spec.sqlDescription(), spec.sqlShape(),
                 StrUtil.splitCsv(spec.tables()), spec.fields(), variables,
-                options.get("out"), options.get("prompt"));
+                output, options.get("prompt"));
         SqlGenState state = new SqlGenPipeline().run(request, context);
         SqlGenResult result = state.result();
         out.println("SQL 生成完了: " + result.file());
@@ -1050,6 +1064,25 @@ public final class Cli {
         } catch (Exception e) {
             out.println("[ERROR] " + e.getMessage());
         }
+    }
+
+    /** --var k=v / --var.k=v を変数表へ反映する。優先順位: CLI ＞ md ＞ baseVariable.md。 */
+    private void applyCliVariables(Map<String, String> options) {
+        Map<String, String> cli = new LinkedHashMap<String, String>();
+        if (options.containsKey("var")) {
+            String pair = options.get("var");
+            int equal = pair.indexOf('=');
+            if (equal > 0) {
+                cli.put(pair.substring(0, equal).trim(), pair.substring(equal + 1).trim());
+            }
+        }
+        for (Map.Entry<String, String> entry : options.entrySet()) {
+            if (entry.getKey().startsWith("var.")) {
+                cli.put(entry.getKey().substring(4), entry.getValue());
+            }
+        }
+        repository.setOverrides(cli);
+        context.variables().putAll(cli);
     }
 
     static Map<String, String> parseOptions(List<String> args) {

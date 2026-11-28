@@ -12,6 +12,9 @@ fields:
   - 受注.受注日
   - 顧客.顧客名
 applicationId: order-app
+# 生成先（省略時は out/sql/select.sql）
+outputDir: sample
+outputFile: order-select.sql
 # 対象が明記されていない場合、本文から日本語表名を自動検出する
 ---
 
@@ -26,4 +29,4 @@ applicationId: order-app
 
 ## 期待する SQL の形
 SELECT 文（複数表の JOIN 可）。
-変数は md/schema/*.md に定義された書式に従うこと。
+変数は spec/schema/*.md に定義された書式に従うこと。

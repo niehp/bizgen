@@ -20,21 +20,41 @@ public final class FeatureSpec {
     private final String mode;
     private final String targetFile;
     private final String targetMethod;
+    private final String outputDir;
     private final String outputFile;
 
     public FeatureSpec(MdDoc doc) {
-        this(doc, null);
+        this(doc, null, null);
     }
 
-    /** baseVariables を初期値として front matter を定義順に多ラウンド解決する。 */
     public FeatureSpec(MdDoc doc, Map<String, String> baseVariables) {
+        this(doc, baseVariables, null);
+    }
+
+    /** baseVariables を初期値、overrides（CLI --var）を最優先に front matter を多ラウンド解決する。 */
+    public FeatureSpec(MdDoc doc, Map<String, String> baseVariables, Map<String, String> overrides) {
         FrontMatterResolver.Resolution resolution = FrontMatterResolver.resolve(
-                doc.frontMatter(), baseVariables);
+                doc.frontMatter(), baseVariables, overrides);
         this.doc = new MdDoc(doc.path(), doc.level(), resolution.values(), doc.body());
+        // 元のキー表記を保ったまま、base < md < CLI の順で変数表を組み立てる。
         Map<String, String> vars = new LinkedHashMap<String, String>();
+        if (baseVariables != null) {
+            for (Map.Entry<String, String> entry : baseVariables.entrySet()) {
+                if (!FrontMatterResolver.isReserved(entry.getKey())) {
+                    vars.put(entry.getKey(), entry.getValue());
+                }
+            }
+        }
         for (Map.Entry<String, Object> entry : resolution.values().entrySet()) {
             if (!FrontMatterResolver.isReserved(entry.getKey())) {
                 vars.put(entry.getKey(), String.valueOf(entry.getValue()));
+            }
+        }
+        if (overrides != null) {
+            for (Map.Entry<String, String> entry : overrides.entrySet()) {
+                if (!FrontMatterResolver.isReserved(entry.getKey())) {
+                    vars.put(entry.getKey(), entry.getValue());
+                }
             }
         }
         this.variables = vars;
@@ -50,7 +70,8 @@ public final class FeatureSpec {
         this.mode = this.doc.stringValue("mode", "");
         this.targetFile = this.doc.stringValue("targetFile", "");
         this.targetMethod = this.doc.stringValue("targetMethod", "");
-        this.outputFile = this.doc.stringValue("outputFile", "");
+        this.outputDir = firstValue("outputDir", "outputdir", "output_dir");
+        this.outputFile = firstValue("outputFile", "outputfile", "output_file");
     }
 
     public MdDoc doc() {
@@ -91,8 +112,35 @@ public final class FeatureSpec {
         return targetMethod;
     }
 
+    /** 生成物の保存先ディレクトリ（設定ファイルの出力ルートからの相対パス）。 */
+    public String outputDir() {
+        return outputDir;
+    }
+
+    /** 生成物のファイル名（outputDir からの相対パス。空ならクラス名／種別から決定）。 */
     public String outputFile() {
         return outputFile;
+    }
+
+    /** java / sql 別の上書き。無ければ共通の outputDir / outputFile を使う。 */
+    public String outputDir(String kind) {
+        return firstValue(kind + "OutputDir", kind + "OutputDir".toLowerCase(java.util.Locale.ROOT),
+                "outputDir", "outputdir");
+    }
+
+    public String outputFile(String kind) {
+        return firstValue(kind + "OutputFile", kind + "OutputFile".toLowerCase(java.util.Locale.ROOT),
+                "outputFile", "outputfile");
+    }
+
+    private String firstValue(String... keys) {
+        for (String key : keys) {
+            String value = this.doc.stringValue(key, "");
+            if (!StrUtil.isBlank(value)) {
+                return value.trim();
+            }
+        }
+        return "";
     }
 
     /** java / sql / both。省略時は java とみなす（总体流程の入口）。 */

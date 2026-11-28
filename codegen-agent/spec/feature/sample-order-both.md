@@ -9,6 +9,9 @@ applicationId: order-app
 entityName: Order
 packageName: com.walk_nie.bizgen.sample
 className: OrderBothService
+# 生成物の保存先（設定ファイルの出力ルートからの相対パス）
+javaOutputDir: sample
+javaOutputFile: OrderBothService.java
 designs:
   - java-common/naming-convention
   - java-common/javadoc-convention
@@ -21,6 +24,8 @@ fields:
   - 受注.受注金額
   - 受注.受注日
 desc: 受注IDを条件に受注を検索し、受注ID・受注金額・受注日を取得する。
+sqlOutputDir: sample
+sqlOutputFile: order-both-select.sql
 ---
 
 # 受注検索サービスと検索SQLの同時生成
@@ -62,4 +67,4 @@ desc: 受注IDを条件に受注を検索し、受注ID・受注金額・受注�
 ## SQL 生成
 
 対象は受注表のみ。削除済みの受注は対象外とし、受注日の降順で並べる。
-変数は md/schema/*.md に定義された書式に従うこと。
+変数は spec/schema/*.md に定義された書式に従うこと。

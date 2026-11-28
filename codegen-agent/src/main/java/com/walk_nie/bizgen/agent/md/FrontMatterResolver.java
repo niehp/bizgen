@@ -16,7 +16,7 @@ import java.util.Set;
  * front matter 内の {{変数}} を、定義順に沿った複数ラウンドで解決する。
  *
  * ルール:
- * - 変数表は「外部から渡された値」を先に入れ、md 側の定義で上書きする（md を信頼する）。
+ * - 変数表は baseVariables を初期値とし、md 側定義で上書き、CLI の overrides が最優先。
  * - 予約キー（generate / targetFile など）も値の置換は行うが、変数表には登録しない。
  * - 1 ラウンドで front matter の定義順に全エントリを処理し、値が変わらなくなるまで最大
  *   MAX_ROUNDS 回繰り返す。後ろで定義した変数を前のエントリから参照できる。
@@ -27,7 +27,8 @@ public final class FrontMatterResolver {
     public static final int MAX_ROUNDS = 8;
 
     private static final Set<String> RESERVED = new HashSet<String>(Arrays.asList(
-            "title", "mode", "targetfile", "targetmethod", "outputfile", "generate",
+            "title", "mode", "targetfile", "targetmethod", "outputdir", "outputfile",
+            "javaoutputdir", "javaoutputfile", "sqloutputdir", "sqloutputfile", "generate",
             "designs", "designrefs", "variables", "sqltype", "tables", "fields",
             "desc", "description", "prompt", "out", "shape"));
 
@@ -65,6 +66,15 @@ public final class FrontMatterResolver {
     }
 
     public static Resolution resolve(Map<String, Object> frontMatter, Map<String, String> baseVariables) {
+        return resolve(frontMatter, baseVariables, null);
+    }
+
+    /**
+     * 変数の優先順位: overrides（CLI --var）＞ md 側定義 ＞ baseVariables（spec/baseVariable.md）。
+     * overrides は毎ラウンド末尾に再適用するため、md 側定義に負けない。
+     */
+    public static Resolution resolve(Map<String, Object> frontMatter, Map<String, String> baseVariables,
+                                     Map<String, String> overrides) {
         VariableTable variables = new VariableTable();
         if (baseVariables != null) {
             variables.putAll(baseVariables);
@@ -83,6 +93,9 @@ public final class FrontMatterResolver {
                 }
             }
         }
+        VariableTable overrideTable = new VariableTable();
+        overrideTable.putAll(overrides);
+        variables.putAll(overrides);
 
         for (int round = 0; round < MAX_ROUNDS; round++) {
             boolean changed = false;
@@ -96,6 +109,7 @@ public final class FrontMatterResolver {
                     variables.put(entry.getKey(), asVariableText(resolved));
                 }
             }
+            variables.putAll(overrides); // CLI 指定を最優先に保つ
             if (!changed) {
                 break;
             }
@@ -104,7 +118,27 @@ public final class FrontMatterResolver {
         VariableTable custom = new VariableTable();
         for (Map.Entry<String, Object> entry : current.entrySet()) {
             if (!isReserved(entry.getKey())) {
+                String override = overrideTable.get(entry.getKey());
+                if (override != null) {
+                    entry.setValue(override);
+                }
                 custom.put(entry.getKey(), asVariableText(entry.getValue()));
+            }
+        }
+        // front matter に無い CLI 変数もモデルへ渡す変数表には含める。
+        if (overrides != null) {
+            for (Map.Entry<String, String> entry : overrides.entrySet()) {
+                if (!isReserved(entry.getKey())) {
+                    custom.put(entry.getKey(), entry.getValue());
+                }
+            }
+        }
+        // 同様に front matter に無いベース変数も残す（md 側定義・CLI 指定は上書きしない）。
+        if (baseVariables != null) {
+            for (Map.Entry<String, String> entry : baseVariables.entrySet()) {
+                if (!isReserved(entry.getKey()) && !custom.contains(entry.getKey())) {
+                    custom.put(entry.getKey(), entry.getValue());
+                }
             }
         }
 

@@ -18,7 +18,8 @@ import java.util.regex.Pattern;
 
 /**
  * 既存プロジェクトの工具类・メソッドシグネチャを保持する API 库。
- * md ファイル 1 つを 1 クラスとし、次の表形式でメソッドを列挙する。
+ * ルート配下のファイルを再帰的に読み、サブディレクトリ内のファイルもすべて API 例として扱う。
+ * ファイル 1 つを 1 クラスとし、次の表形式でメソッドを列挙する。
  *
  *   # StringUtils
  *   | シグネチャ | 説明 |
@@ -43,12 +44,13 @@ public final class ApiCatalog {
         if (root == null || !Files.isDirectory(root)) {
             return new ApiCatalog(result);
         }
-        for (Path path : FileUtil.listFiles(root)) {
-            if (!path.getFileName().toString().toLowerCase().endsWith(".md")) {
-                continue;
-            }
+        Path base = root.toAbsolutePath().normalize();
+        // 直下だけでなくサブディレクトリも含め、配下の全ファイルを API 例として読む。
+        // 順序は相対パス昇順で固定する。
+        for (Path path : FileUtil.listFilesRecursive(base)) {
+            Path normalized = path.toAbsolutePath().normalize();
+            String source = base.relativize(normalized).toString().replace('\\', '/');
             String className = FileUtil.baseName(path);
-            String source = path.getFileName().toString();
             for (String rawLine : FileUtil.read(path).split("\n")) {
                 String line = rawLine.trim();
                 if (line.isEmpty()) {

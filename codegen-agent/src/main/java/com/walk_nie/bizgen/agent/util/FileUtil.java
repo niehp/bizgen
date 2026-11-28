@@ -68,6 +68,52 @@ public final class FileUtil {
         return result;
     }
 
+    /** 指定ディレクトリ配下の .md を再帰的に、相対パス昇順で返す。 */
+    public static List<Path> listMarkdownRecursive(Path dir) throws IOException {
+        if (!Files.isDirectory(dir)) {
+            return Collections.emptyList();
+        }
+        final Path base = dir.toAbsolutePath().normalize();
+        final List<Path> result = new ArrayList<Path>();
+        try (java.util.stream.Stream<Path> stream = Files.walk(base)) {
+            stream.filter(p -> p.getFileName().toString().toLowerCase().endsWith(".md"))
+                    .sorted(new java.util.Comparator<Path>() {
+                        @Override
+                        public int compare(Path left, Path right) {
+                            return base.relativize(left).toString()
+                                    .compareTo(base.relativize(right).toString());
+                        }
+                    })
+                    .forEach(result::add);
+        }
+        return result;
+    }
+
+    /**
+     * 指定ディレクトリ配下の通常ファイルを再帰的に返す。
+     * 順序は「ルートからの相対パスの昇順」で固定し、OS / ファイルシステムに依存しない。
+     * シンボリックリンクの先は辿らない。
+     */
+    public static List<Path> listFilesRecursive(Path dir) throws IOException {
+        if (!Files.isDirectory(dir)) {
+            return Collections.emptyList();
+        }
+        final Path base = dir.toAbsolutePath().normalize();
+        final List<Path> result = new ArrayList<Path>();
+        try (java.util.stream.Stream<Path> stream = Files.walk(base)) {
+            stream.filter(Files::isRegularFile)
+                    .sorted(new java.util.Comparator<Path>() {
+                        @Override
+                        public int compare(Path left, Path right) {
+                            return base.relativize(left).toString()
+                                    .compareTo(base.relativize(right).toString());
+                        }
+                    })
+                    .forEach(result::add);
+        }
+        return result;
+    }
+
     /** 拡張子を除いたファイル名を返す。 */
     public static String baseName(Path path) {
         String name = path.getFileName().toString();

@@ -6,9 +6,11 @@ import com.walk_nie.bizgen.agent.util.KeywordExtractor;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -23,14 +25,45 @@ public final class MdRepository {
 
     private final AgentConfig config;
     private final Path root;
+    private final Path featureRoot;
+    private final Map<String, String> baseVariables;
+    private final Map<String, String> overrides = new LinkedHashMap<String, String>();
 
     public MdRepository(AgentConfig config) {
         this.config = config;
         this.root = config.mdRoot().toAbsolutePath().normalize();
+        this.featureRoot = config.featureRoot().toAbsolutePath().normalize();
+        try {
+            this.baseVariables = BaseVariables.load(config);
+        } catch (IOException e) {
+            throw new MdException("ベース変数の読み込みに失敗: " + config.baseVariableFile(), e);
+        }
     }
 
     public Path root() {
         return root;
+    }
+
+    /** 機能描写 md のルート（path.specRoot/feature）。設計 md の 5 段階には含めない。 */
+    public Path featureRoot() {
+        return featureRoot;
+    }
+
+    /** spec/baseVariable.md で定義されたベース変数（機能 md の初期値）。 */
+    public Map<String, String> baseVariables() {
+        return baseVariables;
+    }
+
+    /** CLI --var で渡された上書き値（機能 md より優先）。 */
+    public void setOverrides(Map<String, String> values) {
+        overrides.clear();
+        if (values != null) {
+            overrides.putAll(values);
+        }
+    }
+
+    public Map<String, String> overrides() {
+        return Collections.unmodifiableMap(overrides);
     }
 
     public Path levelDir(DesignLevel level) {
@@ -45,19 +78,85 @@ public final class MdRepository {
         return root.resolve("template");
     }
 
+    /** 表構造 md のルート（path.specRoot/schema から導出）。 */
     public Path schemaDir() {
-        return root.resolve("schema");
+        return config.schemaRoot().toAbsolutePath().normalize();
     }
 
-    /** 機能 md を読み込む。 */
+    /** 機能 md を読み込む（spec/feature が主、旧 spec/usecase・md/03-usecase は後方互換）。 */
     public FeatureSpec loadFeature(String name) throws IOException {
         return loadFeature(name, null);
     }
 
-    /** 機能 md を読み込み、front matter の変数を baseVariables から解決する。 */
-    public FeatureSpec loadFeature(String name, Map<String, String> baseVariables) throws IOException {
-        Path path = resolve(levelDir(DesignLevel.USECASE), name);
-        return new FeatureSpec(MdDoc.parse(path, DesignLevel.USECASE), baseVariables);
+    /**
+     * 機能 md を読み込む。変数の優先順位は「md 側定義 ＞ 引数 ＞ spec/baseVariable.md」。
+     * 機能描写 md は spec に属し、設計 md の 5 段階には含めない。
+     */
+    public FeatureSpec loadFeature(String name, Map<String, String> overrides) throws IOException {
+        Path path = resolveFeature(name);
+        return new FeatureSpec(MdDoc.parse(path, DesignLevel.USECASE),
+                this.baseVariables, mergeOverrides(overrides));
+    }
+
+    private Map<String, String> mergeOverrides(Map<String, String> explicit) {
+        Map<String, String> merged = new LinkedHashMap<String, String>(this.overrides);
+        if (explicit != null) {
+            merged.putAll(explicit);
+        }
+        return merged;
+    }
+
+    /** 機能 md の一覧（ベース変数はまだ展開しない）。 */
+    public List<MdDoc> listFeatures() throws IOException {
+        List<MdDoc> result = new ArrayList<MdDoc>();
+        if (FileUtil.exists(featureRoot)) {
+            for (Path path : FileUtil.listMarkdown(featureRoot)) {
+                result.add(MdDoc.parse(path, DesignLevel.USECASE));
+            }
+        }
+        return result;
+    }
+
+    /**
+     * 機能 md を解決する。以下の指定形式を受け付ける（上から順に試す）。
+     * <ol>
+     * <li>md 名だけ（例: {@code sample-order-query-service}）→ spec/feature を主に、旧 spec/usecase・md/03-usecase も互換</li>
+     * <li>spec/feature からの相対パス（例: {@code feature/foo.md}）</li>
+     * <li>起動ディレクトリからの相対パス（例: {@code spec/feature/foo.md}、{@code md/03-usecase/foo.md}）</li>
+     * <li>絶対パス（ただし許可ルート配下のみ）</li>
+     * </ol>
+     * 許可ルート外への {@code ..} 脱出は拒否する。
+     */
+    private Path resolveFeature(String name) throws IOException {
+        String cleaned = name == null ? "" : name.trim().replace('\\', '/');
+        if (cleaned.isEmpty()) {
+            throw new MdException("機能 md が指定されていません（例: --feature sample-order-query-service）");
+        }
+        if (!cleaned.toLowerCase(Locale.ROOT).endsWith(".md")) {
+            cleaned = cleaned + ".md";
+        }
+        Path oldFeatureRoot = featureRoot.getParent().resolve("usecase");
+        Path legacyRoot = levelDir(DesignLevel.USECASE);
+        Path specRoot = featureRoot.getParent();
+        Path cwd = Paths.get("").toAbsolutePath().normalize();
+        Path[] roots = {featureRoot, oldFeatureRoot, legacyRoot, specRoot, cwd};
+        for (Path root : roots) {
+            if (root == null) {
+                continue;
+            }
+            Path raw = Paths.get(cleaned);
+            Path candidate = (raw.isAbsolute() ? raw : root.resolve(raw))
+                    .toAbsolutePath().normalize();
+            if (FileUtil.exists(candidate) && candidate.startsWith(root)) {
+                return candidate;
+            }
+        }
+        Path primary = featureRoot.resolve(cleaned).toAbsolutePath().normalize();
+        Path legacy = oldFeatureRoot.resolve(cleaned).toAbsolutePath().normalize();
+        throw new MdException("機能 md が見つかりません: " + cleaned
+                + "\n候補1(新): " + primary
+                + "\n候補2(旧): " + legacy
+                + "\n--feature には md 名、spec/feature 配下の相対パス、または絶対パスを指定してください。");
     }
 
     /** 任意レベルの設計 md を読み込む。 */
@@ -225,21 +324,72 @@ public final class MdRepository {
         return readNamed(templateDir(), name);
     }
 
-    /** 表構造 md の本文を返す。 */
+    /**
+     * 表構造 md の本文を返す。
+     * 子ディレクトリも再帰的に探し、表名（例: 受注）または相対パス
+     * （例: order/受注、order/受注.md）で指定できる。
+     * 同名の表名が複数ある場合はどれを読むか決められないため拒否する。
+     */
     public String schema(String name) throws IOException {
-        return readNamed(schemaDir(), name);
-    }
-
-    /** 表構造 md の名前一覧（_ で始まるテンプレートは除外）。 */
-    public List<String> schemaNames() throws IOException {
-        List<String> names = new ArrayList<String>();
-        for (Path path : FileUtil.listMarkdown(schemaDir())) {
+        String cleaned = name == null ? "" : name.trim().replace('\\', '/');
+        if (cleaned.toLowerCase(Locale.ROOT).endsWith(".md")) {
+            cleaned = cleaned.substring(0, cleaned.length() - 3);
+        }
+        if (cleaned.isEmpty()) {
+            throw new MdException("表構造 md の表名が指定されていません");
+        }
+        Path root = schemaDir();
+        List<Path> matches = new ArrayList<Path>();
+        for (Path path : schemaPaths()) {
+            String relative = root.relativize(path.toAbsolutePath().normalize())
+                    .toString().replace('\\', '/');
+            String relativeName = relative.substring(0, relative.length() - 3);
             String base = FileUtil.baseName(path);
-            if (!base.startsWith("_")) {
-                names.add(base);
+            if (relativeName.equalsIgnoreCase(cleaned)
+                    || (!cleaned.contains("/") && base.equalsIgnoreCase(cleaned))) {
+                matches.add(path);
             }
         }
+        if (matches.isEmpty()) {
+            throw new MdException("表構造 md が見つかりません: " + cleaned
+                    + "\n利用可能: " + schemaNames());
+        }
+        if (matches.size() > 1) {
+            List<String> paths = new ArrayList<String>();
+            for (Path path : matches) {
+                paths.add(path.toAbsolutePath().normalize().toString());
+            }
+            throw new MdException("表構造 md の表名が複数定義されています: " + cleaned
+                    + " → " + paths + "\n相対パス（例: order/受注）で指定してください。");
+        }
+        return FileUtil.read(matches.get(0));
+    }
+
+    /** 表構造 md の名前一覧（_ で始まるテンプレートは除外、子ディレクトリを含む）。 */
+    public List<String> schemaNames() throws IOException {
+        Map<String, String> seen = new LinkedHashMap<String, String>();
+        List<String> names = new ArrayList<String>();
+        for (Path path : schemaPaths()) {
+            String base = FileUtil.baseName(path);
+            String previous = seen.put(base.toLowerCase(Locale.ROOT), path.toString());
+            if (previous != null) {
+                throw new MdException("同じ表名の表構造 md が複数あります: " + base
+                        + "\n" + previous + "\n" + path);
+            }
+            names.add(base);
+        }
+        Collections.sort(names);
         return names;
+    }
+
+    private List<Path> schemaPaths() throws IOException {
+        List<Path> result = new ArrayList<Path>();
+        for (Path path : FileUtil.listMarkdownRecursive(schemaDir())) {
+            if (!FileUtil.baseName(path).startsWith("_")) {
+                result.add(path);
+            }
+        }
+        return result;
     }
 
     private String readNamed(Path directory, String name) throws IOException {

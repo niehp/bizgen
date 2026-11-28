@@ -16,12 +16,17 @@
 
 ```
 config/agent-config.properties     # LLM 与生成参数配置（无 --live 参数）
+spec/
+  baseVariable.md                  # 全功能 md 共通的基础变量（优先级最低）
+  usecase/                         # 功能描述 md（属于 spec，不是设计 md）
+  api/ dict/ template/ example/    # function tool 取用的四类资料
+  block/                           # 可复用代码块 / API 调用模板
 md/
-  01-java-common/                  # Java 共通级
-  02-project-common/               # 项目共通级
-  03-usecase/                      # usecase 级（原「功能级」）
-  04-java-class/                   # 类级
-  05-method/                       # 方法级
+  01-java-common/                  # Java 共通级设计 md
+  02-project-common/               # 项目共通级设计 md
+  03-usecase/                      # usecase 级设计 md（不是功能描述 md）
+  04-java-class/                   # 类级设计 md
+  05-method/                       # 方法级设计 md
   prompt/                          # prompt 模板（含变量）
   template/                        # 功能 md / 表结构 md 模板
   schema/                          # 表结构，一表一 md
@@ -59,21 +64,24 @@ llm.chatPath=/chat/completions
 llm.model=qwen2.5-coder:14b
 llm.temperature=0.1
 llm.seed=42
-path.generatedJavaRoot=out/java       # 生成 Java 的唯一保存路径（MD 不再指定）
+path.baseVariableFile=spec/baseVariable.md  # 基础变量定义
+path.generatedJavaRoot=out/java       # 生成 Java 的根路径（功能 md 只能在其下指定相对路径）
 path.existingJavaRoot=...             # 既存 Java 项目根（加方法/改方法 + 类似代码搜索）
 path.searchJavaRoot=                  # 类似代码搜索根；留空则等同 existingJavaRoot
 gen.searchMaxFiles=2000               # 最多扫描多少个 Java 文件
 gen.maxSimilarFiles=5                 # 最多把几个类似文件喂给模型
 gen.maxSimilarCodeChars=12000         # 类似代码总字符上限（保护 14B 上下文）
 gen.maxTables=5                       # 一次最多喂给模型的表结构数
-path.specRoot=spec                    # 参考资料根（api/dict/template/example 四类 md）
+path.specRoot=spec                    # 参考资料根；feature/term/api/schema/dict/template/example 均在此下，前四者由此派生
 spec.maxChars=24000                   # spec 资料注入 prompt 的总字符上限，超限直接报错
 gen.reviewRequired=true
 agent.maxRounds=8                     # Agent 最多几轮 LLM 调用
 agent.maxToolCalls=30                 # Agent 单次生成最多调用多少次 tool
 agent.maxSameCall=3                   # 同一 tool+参数重复几次就判定为循环并停止
 ```
-生成文件路径与喂给模型的既有代码路径**全部来自配置文件**，不在功能 MD 中指定。支持 Ollama / LM Studio / llama.cpp 等 OpenAI 兼容接口。仓库自带 `sample-existing/` 作为检索演示。
+生成文件的**根目录**与喂给模型的既有代码路径都来自配置文件；功能 MD 只能在根目录内用 `outputDir` / `outputFile` 指定保存位置与文件名（绝对路径和 `..` 一律拒绝）。支持 Ollama / LM Studio / llama.cpp 等 OpenAI 兼容接口。仓库自带 `sample-existing/` 作为检索演示。
+
+变量优先级：`--var key=value`（或 `--var.key=value`）＞ 功能 MD 的 front matter ＞ `spec/baseVariable.md`。喂给模型之前全部由 Java 代码展开为具体值。
 
 ## 命令
 
@@ -125,18 +133,21 @@ fields:               # 对象字段（日语，表.字段 形式）
 - SQL：种别、对象表、对象字段从 md 读取；送入模型前完成「表名→表结构→字段日语名→英语物理名」转换，未定义的表/字段直接报错。`tables:` 省略时会从 `fields:` 的表名前缀或 md 正文自动确定要加载的表。
 - `plan --feature <md名>` 可不调用模型检查入口是否写对；`java-gen` / `sql-gen` 仍可单独调用。
 
-示例：`md/03-usecase/sample-order-query-service.md`（java）、`sample-order-select-sql.md`（sql）、`sample-order-both.md`（both）。
+示例：`spec/feature/sample-order-query-service.md`（java）、`sample-order-select-sql.md`（sql）、`sample-order-both.md`（both）。用 `list feature` 可查看功能描述 md 清单。
+
+`--feature` 参数支持四种写法，解析优先级固定：`md 名`（如 `sample-order-query-service`，主查 `spec/feature`、兼容旧 `spec/usecase` 与 `md/03-usecase`）→ `spec/feature` 下的相对路径（如 `feature/foo.md`）→ 启动目录下的相对路径（如 `spec/feature/foo.md`、`md/03-usecase/foo.md`）→ 绝对路径。越出上述根目录的 `..` 会被拒绝。
 
 ## Java 生成
 
-usecase md 示例见 `md/03-usecase/sample-order-query-service.md`。front matter 中：
+功能描述 md 放在 `spec/feature/`，示例见 `spec/feature/sample-order-query-service.md`。front matter 中：
 
 - `mode: NEW_FILE | ADD_METHOD | MODIFY_METHOD`：显式指定时由代码决定意图，不调用分类模型
 - `targetFile:`：既有项目相对路径
 - `targetMethod:`：`MODIFY_METHOD` 的目标方法名；生成代码里必须含同名方法，否则直接报错交人工审核，不会退化为改写第一个方法
 - `designs:`：设计文档引用，如 `java-common/naming-convention`（显式引用始终加载）
+- `outputDir:` / `outputFile:`：生成文件的保存位置与文件名，相对于配置根目录；也可用 `javaOutputDir` / `javaOutputFile`、`sqlOutputDir` / `sqlOutputFile` 分别指定
 - 其余 key 自动作为变量；**front matter 自身也能用变量**（见下节）
-- **保存路径不在 MD 中指定**，统一由配置文件 `path.generatedJavaRoot` 决定
+- 输出根目录由配置文件的 `path.generatedJavaRoot`（Java）与 `path.outputRoot/sql`（SQL）决定，功能 md 只给出其下的相对路径
 
 五级设计目录（`md/01-java-common` ~ `md/05-method`）**不再全量加载**：先加载 `designs:` 显式引用，再按功能 MD 正文的日语/英语关键词自动匹配，最多追加 `gen.maxAutoDesigns=6` 份（设为 0 可关闭）。加载顺序固定为「相关度降序 → 级别升序 → 路径升序」，变量在送入模型前统一展开。
 
@@ -157,8 +168,8 @@ usecase md 示例见 `md/03-usecase/sample-order-query-service.md`。front matte
 
 ### 术语 / API 注入与静态校验（集成自 Feature Pipeline）
 
-- `04-extract-terms`：从展开后的功能 MD 抽取业务词汇，从 `path.termRoot` 的 `日本語 -> 英語` txt/md 中确定性匹配，结果经 `{{termsText}}` 注入 prompt
-- `05-match-apis`：用「功能 MD + 术语日英」查询 `path.apiRoot` 的 API 库，按 `gen.apiTopN` 取既存方法签名，经 `{{apisText}}` 注入；prompt 明确禁止调用表外 API
+- `04-extract-terms`：从展开后的功能 MD 抽取业务词汇，从 `spec/term`（由 `path.specRoot` 派生）的 `日本語 -> 英語` txt/md 中确定性匹配，结果经 `{{termsText}}` 注入 prompt
+- `05-match-apis`：用「功能 MD + 术语日英」查询 `spec/api`（由 `path.specRoot` 派生）的 API 库，按 `gen.apiTopN` 取既存方法签名，经 `{{apisText}}` 注入；prompt 明确禁止调用表外 API
 - `11-validate-correct`：抽取纯 Java 块，检查全角/控制字符、package/class 结构、标识符中的日语；`ADD_METHOD` / `MODIFY_METHOD` 只校验方法片。违规时用 `md/prompt/java-self-correct.md` 只请求一次修正；修正后仍不合规则保留 `[WARN]`，不循环
 - 日语 Javadoc 与字符串字面量不算违规：非法字符检查只作用于屏蔽注释/字符串后的代码区域
 - 术语分析、API 匹配、修正请求统一由 `generator/CodegenSupport` 提供，`java-gen` 与 `feature-gen` 共用同一套判定
@@ -180,7 +191,7 @@ usecase md 示例见 `md/03-usecase/sample-order-query-service.md`。front matte
 
 未定义变量保持原样，不会被静默替换为空。
 
-**front matter 里的变量**：`title:`、`targetFile:`、`generate:`、`sqltype:`、`tables:`、`fields:` 等保留字段的值也会替换，且替换发生在阅读 md 时（不依赖流水线）。按 front matter 的书写顺序迭代多轮（最多 8 轮），因此后定义的变量也能被前面的字段引用；命令行 `--var` 作为初始值，md 中的定义优先。例如：
+**front matter 里的变量**：`title:`、`targetFile:`、`generate:`、`sqltype:`、`tables:`、`fields:` 等保留字段的值也会替换，且替换发生在阅读 md 时（不依赖流水线）。按 front matter 的书写顺序迭代多轮（最多 8 轮），因此后定义的变量也能被前面的字段引用；优先级为 `--var` ＞ 功能 md 的定义 ＞ `spec/baseVariable.md`。例如：
 
 ```yaml
 title: {{classTitle}}
@@ -203,7 +214,7 @@ SQL 生成与 Java flowGen 使用同一套路：确定性前置 → 模型用 fu
 | 2 | 模型 + tool | 用 `list_tables` / `load_table_schema` 取表结构、`translate_terms` / `inject_terms` 取日英对訳、`lookup_variable` 取变量、`load_spec` 取模板，然后生成 SQL（`sql-flow-02-generate`） |
 | 3 | 代码 | 写盘，并记录模型实际读过的表用于人工审核（`04-write-sql`） |
 
-- 表结构：一表一 md，见 `md/schema/受注.md`、`md/schema/顧客.md`，模板见 `md/template/table-schema.md`
+- 表结构：一表一 md，放在 `spec/schema`（由 `path.specRoot` 派生），**子目录也递归读取**，见 `spec/schema/受注.md`、`spec/schema/顧客.md`；`md/schema` 不再使用，模板见 `md/template/table-schema.md`。外层仍用简单表名（如 `受注`）引用；不同子目录出现同名表名会明确报错，需用相对路径（如 `order/受注`）区分
 - SQL 功能 md 模板见 `md/template/sql-feature.md`；`sql-gen` 也支持 `--fields "受注.受注ID,顧客.顧客名"`
 - flow prompt：`md/prompt/sql-flow.md`（知识全部由模型 tool 获取，不再静态注入表结构）；旧的 `select-sql.md`（支持多表 JOIN）、`update-sql.md`、`delete-sql.md` 仍保留供 `preview` 与旧链路使用
 - 只把 SQL 中用到的表结构喂给模型：模型自己按需要调用 `load_table_schema`，超过 `gen.maxTables` 时工具报错而非静默截断
@@ -256,7 +267,7 @@ agent-trace
 
 `preview agent` 可查看工具定义与 system prompt 模板，`tools` 只看工具列表——两者都不调用模型。Agent 模式下**写盘仍然只由代码侧的最终阶段执行**，且仍受 `gen.reviewRequired` 约束。
 
-Java 生成时，模型可先用 `find_api` 决定调用哪些既存 API：工具只从 `md/api` 返回真实签名（可按 `className` 收窄），模型再把 API 调用与新写的代码组合成一个类。`lookup_variable`、`translate_terms`、`load_spec` 分别把变量、日英对訳、`spec/{api,dict,template,example}` 资料改为模型按需调用；工具结果仍全部受字符上限与白名单校验。工具实际返回过的 API 会在 `agent-gen` 输出里以「モデルが find_api で確認した API」列出，便于人工审核。
+Java 生成时，模型可先用 `find_api` 决定调用哪些既存 API：工具只从 `spec/api`（由 `path.specRoot` 派生，含子目录）返回真实签名，可按 `className` 收窄；**不再使用 `md/api`**。模型再把 API 调用与新写的代码组合成一个类。`lookup_variable`、`translate_terms`、`load_spec` 分别把变量、日英对訳、`spec/{api,dict,template,example}` 资料改为模型按需调用；其中 `load_spec` 自动注入 prompt 时会跳过 `spec/api`，避免与 `{{apisText}}` 重复，但 `load_spec kind=api` 仍可按需查看。工具结果仍全部受字符上限与白名单校验。工具实际返回过的 API 会在 `agent-gen` 输出里以「モデルが find_api で確認した API」列出，便于人工审核。
 
 prompt 模板：`md/prompt/agent-java.md`；SQL（flow 与 agent-sql 共用）为 `md/prompt/sql-flow.md`。
 
@@ -342,7 +353,7 @@ Validate.requireNonBlank({{value}}, {{name}});
 
 - キーは日本語 (`種別 / 説明 / キーワード / 変数`) でも読める。コード部分は最初の ` ```java ` ブロックのみ。
 - `{{変数}}` は機能 md の front matter 変数 → テンプレート既定値の順で展開する。未解決のプレースホルダが残るテンプレートは**採用しない**。
-- `API_CALL` は `api:` のシグネチャが `path.apiRoot`（既定 `md/api`）に実在しなければ採用しない。モデルに存在しない API を書かせないための白名单。
+- `API_CALL` は `api:` のシグネチャが `spec/api`（`path.specRoot` から導出）に実在しなければ採用しない。モデルに存在しない API を書かせないための白名单。`md/api` は参照しない。
 - 一致はキーワード一致のみ（埋め込み・外部 API 不使用）。同点なら id の辞書順で安定ソートする。
 
 設定: `path.blockRoot=spec/block`、`reuse.enabled=true`、`reuse.minScore=5`、`reuse.topN=5`。
@@ -389,8 +400,8 @@ agent-gen --feature sample-order-query-service
 
 ### 术语库と API 库
 
-- 术语库: `path.termRoot`（既定 `md/term`）直下の `.txt` / `.md` を全部読み込む。1 行 `日本語 -> 英語`。長い語が優先され、Javadoc の日本語は違反扱いしない。
-- API 库: `path.apiRoot`（既定 `md/api`）直下の `.md` を 1 クラスとして読み、`# クラス名` と表形式の `| シグネチャ | 説明 |` を解釈する。 Hits 上位 `gen.apiTopN` 件だけを模型に渡す。
+- 术语库: `spec/term`（`path.specRoot` から導出）直下の `.txt` / `.md` を全部読み込む。1 行 `日本語 -> 英語`。長い語が優先され、Javadoc の日本語は違反扱いしない。
+- API 库: `spec/api`（`path.specRoot` から導出、`md/api` は不使用）配下のファイルを**サブディレクトリ含めて再帰的に**読み、1 ファイルを 1 クラスとして扱う。`# クラス名` と表形式の `| シグネチャ | 説明 |` を解釈する。読み込み順はルートからの相対パス昇順で固定し、同名ファイルは相対パスで区別する。Hits 上位 `gen.apiTopN` 件だけを模型に渡す。
 - どちらも决定论的文字列マッチングで、LLM には「どの术语／API を使うか」を選ばせない。
 
 ### 自己修正と出力
@@ -408,7 +419,7 @@ api-list                  # API 库の一覧（LLM 不使用）
 pipeline feature          # 5 ステージの構成を表示
 ```
 
-設定項目は `path.termRoot` / `path.apiRoot` / `path.featureOutputRoot` / `gen.apiTopN` / `gen.selfCorrect`。
+設定項目は `path.specRoot` / `path.featureOutputRoot` / `gen.apiTopN` / `gen.selfCorrect`。`term` / `api` / `schema` の各ルートは `path.specRoot` から導出され、個別設定項目は無い。
 prompt テンプレートは `md/prompt/feature-codegen.md` と `md/prompt/feature-self-correct.md`。
 
 ## テンプレート一括填充（template-fill）

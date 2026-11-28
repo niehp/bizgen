@@ -9,7 +9,7 @@
 2. SQL に実際に登場する表だけを `load_table_schema` で読む。
    上限（gen.maxTables）を超える表を指定するとツールがエラーを返すので、必要な表だけを選び直す。
 3. 要求や表構造に日本語の表名・項目名が出たら `translate_terms` で术语库の対訳へ変換する。辞書に無い語は勝手に英訳しないこと。変数は `lookup_variable` で確定値と小驼峰名を取得する。
-4. 設計上の規約が必要なら `load_design_doc` で読む（level=project-common など）。prompt 雛形やテンプレートは `load_spec`（kind=template）で取得する。
+4. 使える function tool は `list_tables` / `load_table_schema` / `lookup_variable` / `translate_terms` の 4 種類だけ。他のツールは呼ばない。
 5. 表構造にないカラム・テーブルは絶対に使わない。
 6. 変数は指定された字面をそのまま使う。
    - 文字型: `/*変数名の小驼峰*/'xx';`

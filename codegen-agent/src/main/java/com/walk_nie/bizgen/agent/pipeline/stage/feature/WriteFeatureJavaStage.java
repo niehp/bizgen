@@ -36,12 +36,8 @@ public final class WriteFeatureJavaStage implements Stage<FeatureGenState, Featu
         String packageName = extract(PACKAGE, state.code(), state.packageName());
         String className = extract(CLASS, state.code(), state.className());
 
-        Path root = config.featureOutputRoot().toAbsolutePath().normalize();
-        Path target = root.resolve(FileUtil.packageToPath(packageName, className))
-                .toAbsolutePath().normalize();
-        if (!target.startsWith(root)) {
-            throw new IllegalStateException("出力先が指定ディレクトリの外です: " + target);
-        }
+        Path target = com.walk_nie.bizgen.agent.md.OutputPathResolver.resolveJava(
+                config, state.spec(), packageName, className, config.featureOutputRoot());
         try {
             FileUtil.write(target, state.code());
         } catch (IOException e) {

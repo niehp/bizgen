@@ -40,7 +40,7 @@
 ## 利用可能な既存 API（機能記述の意味解析 → 検索意図 → API 库から取得。ここに無いメソッドは呼ばない）
 {{apisText}}
 
-## 参考資料（spec/api・spec/dict・spec/template・spec/example。要件理解のための参考）
+## 参考資料（spec/dict・spec/template・spec/example。API シグネチャは上位の「利用可能な API」を参照）
 {{specText}}
 
 ## 生成ルール
