@@ -5,7 +5,10 @@ import com.walk_nie.bizgen.agent.llm.LlmRequest;
 import com.walk_nie.bizgen.agent.llm.LlmResponse;
 import com.walk_nie.bizgen.agent.llm.ToolCallExtractor;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -17,11 +20,17 @@ import java.util.Map;
  */
 public final class AgentLoop {
 
+    /** 共通の最終ターン指示。SQL のように出力形式が固定される場合は個別指定する。 */
+    private static final String DEFAULT_FINAL_INSTRUCTION =
+            "情報収集は終了しました。ツールは呼ばず、これまでに取得した情報だけを根拠に最終成果物を出力してください。";
+
     private final ToolRegistry registry;
     private final AgentContext context;
     private final int maxRounds;
     private final int maxToolCalls;
     private final int maxSameCall;
+    private final boolean finalizeOnLastRound;
+    private final String finalInstruction;
 
     public AgentLoop(ToolRegistry registry, AgentContext context) {
         this(registry, context,
@@ -32,11 +41,29 @@ public final class AgentLoop {
 
     public AgentLoop(ToolRegistry registry, AgentContext context,
                      int maxRounds, int maxToolCalls, int maxSameCall) {
+        this(registry, context, maxRounds, maxToolCalls, maxSameCall,
+                true, DEFAULT_FINAL_INSTRUCTION);
+    }
+
+    public AgentLoop(ToolRegistry registry, AgentContext context, String finalInstruction) {
+        this(registry, context,
+                context.config().agentMaxRounds(),
+                context.config().agentMaxToolCalls(),
+                context.config().agentMaxSameCall(),
+                true, finalInstruction);
+    }
+
+    public AgentLoop(ToolRegistry registry, AgentContext context,
+                     int maxRounds, int maxToolCalls, int maxSameCall,
+                     boolean finalizeOnLastRound, String finalInstruction) {
         this.registry = registry;
         this.context = context;
         this.maxRounds = maxRounds;
         this.maxToolCalls = maxToolCalls;
         this.maxSameCall = maxSameCall;
+        this.finalizeOnLastRound = finalizeOnLastRound;
+        this.finalInstruction = finalInstruction == null || finalInstruction.trim().isEmpty()
+                ? DEFAULT_FINAL_INSTRUCTION : finalInstruction;
     }
 
     public ToolRegistry registry() {
@@ -58,14 +85,22 @@ public final class AgentLoop {
             state.assertPhase(round == 1 ? AgentState.Phase.INIT : AgentState.Phase.TOOL_EXECUTED);
             state.advance(AgentState.Phase.THINKING);
 
+            // 最終ターンはコード側でツールを外し、モデルに最終成果物だけを書かせる。
+            // これにより「tool_calls が延々と続いて最大ターン数で失敗」を構造的に防ぐ。
+            boolean finalizing = finalizeOnLastRound && round == maxRounds;
+            List<LlmMessage> requestMessages = state.messages();
+            if (finalizing) {
+                requestMessages = new ArrayList<LlmMessage>(requestMessages);
+                requestMessages.add(LlmMessage.user(finalInstruction));
+            }
             LlmRequest request = new LlmRequest(
                     context.config().model(),
-                    state.messages(),
+                    requestMessages,
                     context.config().temperature(),
                     context.config().maxTokens(),
                     context.config().seed(),
-                    registry.definitions(),
-                    context.config().toolChoice());
+                    finalizing ? Collections.<ToolDefinition>emptyList() : registry.definitions(),
+                    finalizing ? "none" : context.config().toolChoice());
             this.lastRequest = request;
             LlmResponse response = context.llm().chat(request);
 
@@ -73,7 +108,7 @@ public final class AgentLoop {
             // structured な tool_calls が無い場合だけ、既知形式を保守的に復元する。
             LlmResponse effective = response;
             String recoveryWarning = "";
-            if (!response.hasToolCalls() && context.config().toolCallRecovery()) {
+            if (!response.hasToolCalls() && context.config().toolCallRecovery() && !finalizing) {
                 ToolCallExtractor.Result recovered = ToolCallExtractor.extract(response.content());
                 if (!recovered.calls().isEmpty()) {
                     effective = new LlmResponse(recovered.remainingContent(), response.finishReason(),
@@ -86,6 +121,21 @@ public final class AgentLoop {
 
             AgentTrace trace = new AgentTrace(round, effective.content(), effective.finishReason(),
                     effective.promptTokens(), effective.completionTokens());
+            if (finalizing && effective.hasToolCalls()) {
+                // ツール定義を渡していない最終ターンで tool_calls が来ても実行しない。
+                // content に SQL 等が書かれていれば最終回答として採用する。
+                for (ToolCall ignored : effective.toolCalls()) {
+                    trace.add(ToolResult.fail(ignored, "最終ターンのためツール呼び出しを無視しました"));
+                }
+                effective = new LlmResponse(effective.content(), "stop",
+                        effective.promptTokens(), effective.completionTokens());
+                recoveryWarning = recoveryWarning.isEmpty()
+                        ? "最終ターンではツール呼び出しを無視しました" : recoveryWarning;
+            }
+            if (finalizing && effective.content().trim().isEmpty()) {
+                recoveryWarning = recoveryWarning.isEmpty()
+                        ? "最終ターンに最終成果物が出力されませんでした" : recoveryWarning;
+            }
             trace.setRecoveryWarning(recoveryWarning);
 
             if (!effective.hasToolCalls()) {

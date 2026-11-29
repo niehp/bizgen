@@ -45,10 +45,15 @@ public final class SqlFlowSupport {
         out.append("- `translate_terms`: 日本語の表名・項目名・業務用語を术语库の対訳だけへ変換する。"
                 + "辞書に無い語は勝手に英訳せず、表構造に載っている英語物理名を優先する。\n");
         out.append("- `lookup_variable`: {{変数}} の確定値と 6 種命名スタイル"
-                + "（首字母大/小写・大/小驼峰・大/小蛇形）を取得する。未定義値は推測しない。\n");
+                + "（首字母大/小写・大/小驼峰・大/小蛇形）を取得する。"
+                + "複数変数は `names` 配列で 1 回にまとめ、未定義値は推測しない。\n");
         out.append("SQL 生成では上記 4 種類のツール（list_tables / load_table_schema / "
                 + "lookup_variable / translate_terms）しか使えない。\n");
-        out.append("知識は取得したものだけを根拠にし、モデルが勝手にテーブル・カラム・値を想像しないこと。\n");
+        out.append("ツール呼び出しの予算は合計 4 回まで（目安: list_tables 0〜1 回 / "
+                + "load_table_schema 1 回 / translate_terms 1 回 / lookup_variable 1 回）。"
+                + "複数語・複数変数は必ず配列引数で 1 回にまとめ、1 件ずつ呼ばないこと。\n");
+        out.append("予算内で情報収集を終えたら、次のターンで必ず SQL 文のみを出力する。"
+                + "取得できなかった情報は推測で補わず、取得済みの情報だけを根拠にする。\n");
         return out.toString();
     }
 }

@@ -147,6 +147,7 @@ fields:               # 对象字段（日语，表.字段 形式）
 - `designs:`：设计文档引用，如 `java-common/naming-convention`（显式引用始终加载）
 - `outputDir:` / `outputFile:`：生成文件的保存位置与文件名，相对于配置根目录；也可用 `javaOutputDir` / `javaOutputFile`、`sqlOutputDir` / `sqlOutputFile` 分别指定
 - 其余 key 自动作为变量；**front matter 自身也能用变量**（见下节）
+- value 支持多行：`key: |`（按原样保留换行）/ `key: >`（折行为空格）后跟缩进内容，或 `key: 第一行` 后续缩进行按换行拼接；`key:` + `- item` 仍是列表
 - 输出根目录由配置文件的 `path.generatedJavaRoot`（Java）与 `path.outputRoot/sql`（SQL）决定，功能 md 只给出其下的相对路径
 
 五级设计目录（`md/01-java-common` ~ `md/05-method`）**不再全量加载**：先加载 `designs:` 显式引用，再按功能 MD 正文的日语/英语关键词自动匹配，最多追加 `gen.maxAutoDesigns=6` 份（设为 0 可关闭）。加载顺序固定为「相关度降序 → 级别升序 → 路径升序」，变量在送入模型前统一展开。
@@ -211,13 +212,14 @@ SQL 生成与 Java flowGen 使用同一套路：确定性前置 → 模型用 fu
 | 阶段 | 担当 | 内容 |
 | --- | --- | --- |
 | 1 | 代码 | 校验输入（表数不超过 `gen.maxTables`）、确定变量（`sql-flow-01-prepare`） |
-| 2 | 模型 + tool | 用 `list_tables` / `load_table_schema` 取表结构、`translate_terms` / `inject_terms` 取日英对訳、`lookup_variable` 取变量、`load_spec` 取模板，然后生成 SQL（`sql-flow-02-generate`） |
+| 2 | 模型 + tool | 用 `list_tables` / `load_table_schema` 取表结构、`translate_terms` 取日英对訳、`lookup_variable` 取变量，然后生成 SQL（`sql-flow-02-generate`）；工具调用预算 4 次，最后一轮代码侧禁用工具强制输出 SQL |
 | 3 | 代码 | 写盘，并记录模型实际读过的表用于人工审核（`04-write-sql`） |
 
 - 表结构：一表一 md，放在 `spec/schema`（由 `path.specRoot` 派生），**子目录也递归读取**，见 `spec/schema/受注.md`、`spec/schema/顧客.md`；`md/schema` 不再使用，模板见 `md/template/table-schema.md`。外层仍用简单表名（如 `受注`）引用；不同子目录出现同名表名会明确报错，需用相对路径（如 `order/受注`）区分
 - SQL 功能 md 模板见 `md/template/sql-feature.md`；`sql-gen` 也支持 `--fields "受注.受注ID,顧客.顧客名"`
 - flow prompt：`md/prompt/sql-flow.md`（知识全部由模型 tool 获取，不再静态注入表结构）；旧的 `select-sql.md`（支持多表 JOIN）、`update-sql.md`、`delete-sql.md` 仍保留供 `preview` 与旧链路使用
 - 只把 SQL 中用到的表结构喂给模型：模型自己按需要调用 `load_table_schema`，超过 `gen.maxTables` 时工具报错而非静默截断
+- 防止模型在工具调用上耗尽轮次：工具预算为 4 次（多个表名/术语/变量用数组一次取回）；到达 `agent.maxRounds` 的最后一轮时代码会移除 `tools` 并追加收尾指令，模型仍发的 `tool_calls` 会被忽略，直接产出 SQL。若仍无 SQL，报错里会带 `rounds` / `toolCalls` 便于查看轨迹
 - 日语表名/字段名 → 表结构 → 英语物理名，由模型用工具获取的对訳确定；prompt 与 md 中可直接使用日语
 - 旧的单发链路已改为 flow：`sql-gen` / `gen --feature xxx`（SQL 分支）/ `flow-gen --feature xxx`（SQL 分支）现在都走同一条 flow pipeline
 
@@ -242,6 +244,7 @@ SQL 变量格式（按类型固定）：
 - 模型返回 `tool_calls` 时，代码只做三件事：白名单校验 → 参数校验 → 调用对应工具；结果以 `role=tool` 回灌模型，进入下一轮
 - 模型返回普通文本时即为最终代码草稿，随后交回确定性阶段做润色、校验与写盘
 - 三重防暴走：`agent.maxRounds`（轮数）、`agent.maxToolCalls`（工具总次数）、`agent.maxSameCall`（同一 tool+参数重复次数）；超限即 `FAILED` 而不是无限循环
+- 最后一轮（`maxRounds`）由代码移除 `tools` 并追加收尾指令，强制模型输出最终成果物，避免正常任务被轮数上限误杀；不会放宽上限本身
 
 ### 已注册工具
 

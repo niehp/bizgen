@@ -50,14 +50,18 @@ public final class GenerateSqlFlowStage implements Stage<SqlGenState, SqlGenStat
 
         ToolRegistry tools = SqlFlowSupport.tools(config);
         AgentContext agentContext = SqlFlowSupport.agentContext(context, variables);
-        AgentResult result = new AgentLoop(tools, agentContext).run(system, user);
+        // 最終ターンはコード側でツールを外し、SQL 文だけを書かせる（最大ターン数での失敗を防ぐ）。
+        String finalInstruction = "情報収集は終了しました。ツールは呼ばず、これまでに取得した表構造・対訳・変数だけを根拠に、"
+                + "SQL 文のみを出力してください。説明・コードフェンス・ツール呼び出しは禁止です。";
+        AgentResult result = new AgentLoop(tools, agentContext, finalInstruction).run(system, user);
         if (!result.success()) {
             throw new IllegalStateException("SQL flow 生成に失敗しました: " + result.error());
         }
 
         String sql = StrUtil.stripCodeFence(result.finalAnswer()).trim();
         if (sql.isEmpty()) {
-            throw new IllegalStateException("LLM が SQL を返しませんでした");
+            throw new IllegalStateException("LLM が SQL を返しませんでした (rounds="
+                    + result.rounds() + ", toolCalls=" + result.toolCallCount() + ")");
         }
         state.setSql(sql);
         state.setUsedTables(agentContext.selectedTables());

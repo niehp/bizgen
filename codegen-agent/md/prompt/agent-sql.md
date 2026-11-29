@@ -8,8 +8,8 @@
 1. まず `list_tables` で利用可能な表を確認する。
 2. SQL に実際に登場する表だけを `load_table_schema` で読む。
    上限（gen.maxTables）を超える表を指定するとツールがエラーを返すので、必要な表だけを選び直す。
-3. 要求や表構造に日本語の表名・項目名が出たら `translate_terms` で术语库の対訳へ変換する。辞書に無い語は勝手に英訳しないこと。変数は `lookup_variable` で確定値と小驼峰名を取得する。
-4. 使える function tool は `list_tables` / `load_table_schema` / `lookup_variable` / `translate_terms` の 4 種類だけ。他のツールは呼ばない。
+3. 要求や表構造に日本語の表名・項目名が出たら `translate_terms` で术语库の対訳へ変換する。辞書に無い語は勝手に英訳しないこと。変数は `lookup_variable` で確定値と小驼峰名を取得する。複数変数は `names` 配列で 1 回にまとめる。
+4. 使える function tool は `list_tables` / `load_table_schema` / `lookup_variable` / `translate_terms` の 4 種類だけ。他のツールは呼ばない。ツール呼び出しは合計 4 回までとし、複数語・複数変数は配列引数でまとめて 1 件ずつ呼ばないこと。予算を使い切ったらツールを呼ばず SQL 文のみを出力する。
 5. 表構造にないカラム・テーブルは絶対に使わない。
 6. 変数は指定された字面をそのまま使う。
    - 文字型: `/*変数名の小驼峰*/'xx';`
