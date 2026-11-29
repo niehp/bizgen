@@ -5,7 +5,8 @@ public enum SqlVarType {
 
     STRING("/*{name}*/'xx';"),
     DATE("/*{name}*/CURREN_DATE;"),
-    NUMBER("/*{name}*/9;");
+    NUMBER("/*{name}*/9;"),
+    TIMESTAMP("/*{name}*/CURREN_TIMESTAMP;");
 
     private final String template;
 
@@ -32,6 +33,9 @@ public enum SqlVarType {
         }
         if ("NUMBER".equals(value) || "NUMERIC".equals(value) || "数値".equals(token.trim())) {
             return NUMBER;
+        }
+        if ("TIMESTAMP".equals(value) || "DATETIME".equals(value) || "日時".equals(token.trim())) {
+            return TIMESTAMP;
         }
         return STRING;
     }

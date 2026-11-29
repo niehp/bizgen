@@ -20,6 +20,9 @@ import com.walk_nie.bizgen.agent.generator.sql.SqlGenRequest;
 import com.walk_nie.bizgen.agent.generator.sql.SqlGenResult;
 import com.walk_nie.bizgen.agent.generator.sql.SqlGenState;
 import com.walk_nie.bizgen.agent.generator.sql.SqlType;
+import com.walk_nie.bizgen.agent.generator.sqlmd.SqlMdPipeline;
+import com.walk_nie.bizgen.agent.generator.sqlmd.SqlMdRequest;
+import com.walk_nie.bizgen.agent.generator.sqlmd.SqlMdState;
 import com.walk_nie.bizgen.agent.llm.HttpLlmClient;
 import com.walk_nie.bizgen.agent.llm.LlmMessage;
 import com.walk_nie.bizgen.agent.llm.LlmRawResponse;
@@ -146,6 +149,8 @@ public final class Cli {
             javaGen(options);
         } else if ("sql-gen".equals(command)) {
             sqlGen(options);
+        } else if ("sql-md-gen".equals(command)) {
+            sqlMdGen(options);
         } else if ("tools".equals(command)) {
             tools();
         } else if ("terms".equals(command)) {
@@ -212,6 +217,9 @@ public final class Cli {
         out.println("  plan --feature <md名|mdパス>                md の契約（生成種別／Java 契約／SQL 対象）を表示（LLM 不使用）");
         out.println("  java-gen --feature <md名|mdパス>           12 ステージの Java 生成フレームワークで生成");
         out.println("           （术语抽出 / API 匹配 / 静的検証 + 1 回自己修正 を含む）");
+        out.println("  sql-md-gen --feature <md名|mdパス>           機能 md の 6 ステップ SQL 生成:");
+        out.println("           md の SQL 雛形から表を推定 → spec/schema 再帰読込 → prompt 適用 → SQL 生成 → md 指定先へ保存");
+        out.println("           [--out <file>] [--prompt <prompt名>]");
         out.println("  sql-gen --type select|update|delete --desc <内容> --tables <日本語表名,...>");
         out.println("           [--shape <SQL雛形>] [--prompt <prompt名>] [--var key=value]... [--out <file>]");
         out.println("  tools                                     登録済み function tool 一覧（LLM 不使用）");
@@ -519,6 +527,21 @@ public final class Cli {
         printTraces(context);
     }
 
+    /** 機能 md を入口にした 6 ステップ SQL 生成（sqlmd pipeline）。 */
+    private void sqlMdGen(Map<String, String> options) {
+        SqlMdRequest request = new SqlMdRequest(options.get("feature"),
+                options.get("out"), options.get("prompt"));
+        SqlMdState state = new SqlMdPipeline().run(request, context);
+        out.println("SQL 生成完了: " + state.file());
+        out.println("検出表: " + state.detectedTables()
+                + (state.detectionFallback() ? "（コード側キーワード検出で補完）" : ""));
+        out.println("----- 正規化済み SQL 雛形 -----");
+        out.println(state.normalizedShape());
+        out.println("----- SQL -----");
+        out.println(state.sql());
+        printTraces(context);
+    }
+
     private void tools() {
         out.println("----- Java Agent tools -----");
         out.print(runner().javaTools().describe());
@@ -786,8 +809,16 @@ public final class Cli {
         out.println("md      : " + spec.doc().path());
         out.println("title   : " + spec.title());
         out.println("generate: " + generate);
-        if (!spec.unresolvedFrontMatter().isEmpty()) {
-            out.println("[WARN] 未解決の front matter 変数: " + spec.unresolvedFrontMatter());
+        java.util.List<String> shapeVars = VariableTable.placeholders(
+                com.walk_nie.bizgen.agent.generator.sqlmd.SqlMdSupport.shape(spec));
+        java.util.List<String> unresolved = new ArrayList<String>();
+        for (String token : spec.unresolvedFrontMatter()) {
+            if (!shapeVars.contains(token)) {
+                unresolved.add(token);
+            }
+        }
+        if (!unresolved.isEmpty()) {
+            out.println("[WARN] 未解決の front matter 変数: " + unresolved);
         }
         if ("java".equals(generate) || "both".equals(generate)) {
             com.walk_nie.bizgen.agent.md.JavaFeatureOutline outline = spec.javaOutline();
@@ -800,7 +831,8 @@ public final class Cli {
             out.println("tables     : " + (spec.tables().isEmpty() ? "（対象フィールド／本文から自動検出）" : spec.tables()));
             out.println("fields     : " + spec.fields());
             out.println("description: " + variables.resolveText(spec.sqlDescription()));
-            out.println("shape      : " + variables.resolveText(spec.sqlShape()));
+            out.println("shape      : " + variables.resolveText(
+                    com.walk_nie.bizgen.agent.generator.sqlmd.SqlMdSupport.shape(spec)));
         }
     }
 
@@ -817,8 +849,7 @@ public final class Cli {
             javaGen(options);
         }
         if ("sql".equals(generate) || "both".equals(generate)) {
-            runSqlFromMd(featureName, options, spec);
-            printTraces(context);
+            sqlMdGen(options);
         }
     }
 

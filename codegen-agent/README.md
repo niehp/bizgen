@@ -205,7 +205,39 @@ className: {{entityName|大驼峰}}QueryService
 
 解析结果：`title=受注検索サービスの新規作成`、`targetFile=com/walk_nie/bizgen/sample/OrderQueryService`。未定义变量或循环引用会保留 `{{...}}` 原文，`plan --feature` 会打印 `[WARN] 未解決の front matter 変数`。设计 md 的 front matter 同样参与变量展开。
 
-## SQL 生成（flow pipeline 式）
+## SQL 生成（功能 md 6 ステップ / `sql-md-gen`）
+
+`sql-md-gen --feature <md名>` は機能 md を唯一の入口にした 6 ステップのパイプライン（`gen --feature xxx` の SQL 分支もここを通る）。`sql-gen --type ...` の旧フローはそのまま残る。
+
+| STEP | 担当 | 内容 |
+| --- | --- | --- |
+| 1 | 代码 | 機能 md を読み、`sqltype` / SQL 雛形 / 保存先 / 変数を確定（`sqlmd-01-load-feature`） |
+| 2 | LLM | **SQL 雛形だけ**を `sql-table-detect.md` で渡し、使用表名を JSON で得る（`sqlmd-02-detect-tables`）。返ってきた名前は `spec/schema` のカタログに無ければ採用しない |
+| 3 | 代码 | 特定した表だけを `spec/schema` から**再帰的に**読む（`sqlmd-03-load-schemas`、`gen.maxTables` を遵守） |
+| 4 | 代码 | 雛形の変数を列型の書式へ正規化し、使用表の構造と一緒に `sql-shape-generate.md` へ適用（`sqlmd-04-render-prompt`） |
+| 5 | LLM | 新しい prompt で SQL 文を 1 つ生成し、ゲート（種別 / 表 / 変数書式 / 単一文）を通す（`sqlmd-05-generate-sql`） |
+| 6 | 代码 | 機能 md の `outputDir` / `outputFile`（または `out` / `--out`）へ保存（`sqlmd-06-write-sql`） |
+
+機能 md の書き方（`sqlShape` は front matter のブロック标量で複数行可。本文の `## 期待する SQL の形` / `## SQL 雛形` セクションからも読む）:
+
+```yaml
+---
+generate: sql
+sqltype: select
+outputDir: sample
+outputFile: order-select.sql
+sqlShape: |
+  SELECT {{受注ID}}, {{顧客名}} FROM {{受注}}
+  INNER JOIN {{顧客}} ON {{受注}}.顧客ID = {{顧客}}.顧客ID
+  WHERE {{受注ID}} = {{orderId}}
+---
+```
+
+雛形の `{{...}}` は「表名」なら英語物理名へ、「列名」ならその列の型に応じた SQL 変数へ変換される（日本語名 / 物理名 / 小驼峰 / 大驼峰 / 蛇形を自動マッチ。`表.列` で曖昧さを解消）。例: `{{受注ID}}` → `/*orderId*/'xx';`、`{{受注日}}` → `/*orderDate*/CURREN_DATE;`、`{{更新日時}}` → `/*updateTimestamp*/CURREN_TIMESTAMP;`。元から `/*orderId*/9` の形で書いても値が列型に合わせて付け替わる。
+
+prompt テンプレート: `md/prompt/sql-table-detect.md`（STEP2）と `md/prompt/sql-shape-generate.md`（STEP5）。`--prompt <名>` で STEP5 のテンプレートを差し替えられる。STEP2 でモデルが表名を返せない場合だけ、コード側が雛形から既知の表名を拾って続行し、トレースにその補完を表示する。
+
+## SQL 生成（flow pipeline 式 / 旧フロー）
 
 SQL 生成与 Java flowGen 使用同一套路：确定性前置 → 模型用 function tool 取知识 → 确定性写盘。
 
@@ -221,7 +253,7 @@ SQL 生成与 Java flowGen 使用同一套路：确定性前置 → 模型用 fu
 - 只把 SQL 中用到的表结构喂给模型：模型自己按需要调用 `load_table_schema`，超过 `gen.maxTables` 时工具报错而非静默截断
 - 防止模型在工具调用上耗尽轮次：工具预算为 4 次（多个表名/术语/变量用数组一次取回）；到达 `agent.maxRounds` 的最后一轮时代码会移除 `tools` 并追加收尾指令，模型仍发的 `tool_calls` 会被忽略，直接产出 SQL。若仍无 SQL，报错里会带 `rounds` / `toolCalls` 便于查看轨迹
 - 日语表名/字段名 → 表结构 → 英语物理名，由模型用工具获取的对訳确定；prompt 与 md 中可直接使用日语
-- 旧的单发链路已改为 flow：`sql-gen` / `gen --feature xxx`（SQL 分支）/ `flow-gen --feature xxx`（SQL 分支）现在都走同一条 flow pipeline
+- `sql-gen` / `flow-gen --feature xxx`（SQL 分支）は今もこの flow pipeline を使う。`gen --feature xxx` と `sql-md-gen --feature xxx` は上新の 6 ステップ pipeline を使う（旧 `sql-gen --type ...` は変更なし）
 
 SQL 变量格式（按类型固定）：
 
@@ -230,8 +262,9 @@ SQL 变量格式（按类型固定）：
 | 字符型 | `/*customerName*/'xx';` |
 | 日期型 | `/*orderDate*/CURREN_DATE;` |
 | 数字型 | `/*orderId*/9;` |
+| 日时型 | `/*updateTimestamp*/CURREN_TIMESTAMP;` |
 
-变量名取英语物理名的小驼峰。上述字面量（`CURREN_DATE`）按需求原样实现，如需调整可修改 `SqlVarType` 常量。
+变量名取英语物理名的小驼峰。上述字面量（`CURREN_DATE` / `CURREN_TIMESTAMP`）按需求原样实现，如需调整可修改 `SqlVarType` 常量。
 
 ## Agent 模式（多轮 function tool）
 

@@ -184,8 +184,14 @@ public final class FeatureSpec {
         return body.length() <= 400 ? body : body.substring(0, 400);
     }
 
-    /** SQL 雛形（省略可）。 */
+    /** SQL 雛形（省略可）。sqlShape / shape の両方を受け付ける。 */
     public String sqlShape() {
-        return doc.stringValue("shape", "").trim();
+        for (String key : new String[]{"sqlShape", "sqlshape", "shape"}) {
+            String value = doc.stringValue(key, "").trim();
+            if (!value.isEmpty()) {
+                return value;
+            }
+        }
+        return "";
     }
 }

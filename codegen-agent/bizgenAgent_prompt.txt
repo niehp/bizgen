@@ -180,8 +180,24 @@ JAVA生成
   喂给大模型的既存文件的路径，通过配置文件指定
 
 SQL生成
-  select型 update型 delete型sql 
-  prompt中sql雏形+md文件的表结构 大模型 生成SQL，保存到文件
+  总体步骤
+    STEP1 读取 功能描述md文件
+    STEP2 功能描述md文件的SQL雏形 部分 发给大模型，得到涉及的表的名字
+    STEP3 从spec/schema下找到 相应表的表结构
+    STEP4 SQL雏形 和 表结构 应用到 SQL Prompt模板
+    STEP5 新Prompt喂给大模型 生成SQL
+    STEP6 保存SQL到 功能描述md文件的有指定的位置
+    
+  SQL有 select型 update型 delete型
+  功能描述md 有
+    select type:select or update or delete
+    保存位置 和 保存文件名
+    SQL 雏形
+  spec/schema下所有文件夹，递归查询 
+  生成一个SQL Prompt模板
+  SQL雏形有变量，生成的sql用对应的列的字段代替
+    变化格式 字段是字符型：/*字段的小驼峰*/‘xx'; 日期型：/*字段的小驼峰*/CURREN_DATE; 数字型：/*字段的小驼峰*/9; timestamp型：/*字段的小驼峰*/CURREN_TIMESTAMP
+  
   prompt的内容存于文件，prompt内容也含有变量，生成时作为参数传入
   限制 喂给大模型的表结构的数量，只SQL中用到的表的结构 喂给大模型
   创建一个存放表结构的模板 存到md文件 一个表一个md文件
