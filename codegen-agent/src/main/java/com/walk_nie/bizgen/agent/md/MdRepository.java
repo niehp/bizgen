@@ -328,7 +328,8 @@ public final class MdRepository {
      * 表構造 md の本文を返す。
      * 子ディレクトリも再帰的に探し、表名（例: 受注）または相対パス
      * （例: order/受注、order/受注.md）で指定できる。
-     * 同名の表名が複数ある場合はどれを読むか決められないため拒否する。
+     * 同名の表名が複数ある場合は相対パスの昇順で最初のものを採用する。
+     * 明示的に相対パスを指定した場合はそのファイルだけを読む。
      */
     public String schema(String name) throws IOException {
         String cleaned = name == null ? "" : name.trim().replace('\\', '/');
@@ -354,29 +355,23 @@ public final class MdRepository {
             throw new MdException("表構造 md が見つかりません: " + cleaned
                     + "\n利用可能: " + schemaNames());
         }
-        if (matches.size() > 1) {
-            List<String> paths = new ArrayList<String>();
-            for (Path path : matches) {
-                paths.add(path.toAbsolutePath().normalize().toString());
-            }
-            throw new MdException("表構造 md の表名が複数定義されています: " + cleaned
-                    + " → " + paths + "\n相対パス（例: order/受注）で指定してください。");
-        }
+        // schemaPaths() は相対パス昇順で返すため、matches.get(0) が決定的な「最初の 1 件」。
+        // 相対パス指定のときは relativeName の完全一致だけが matches に入る。
         return FileUtil.read(matches.get(0));
     }
 
-    /** 表構造 md の名前一覧（_ で始まるテンプレートは除外、子ディレクトリを含む）。 */
+    /**
+     * 表構造 md の名前一覧（_ で始まるテンプレートは除外、子ディレクトリを含む）。
+     * 同名の表構造が複数ある場合は相対パス昇順で最初のものだけを採用する（「最初の 1 件優先」）。
+     */
     public List<String> schemaNames() throws IOException {
-        Map<String, String> seen = new LinkedHashMap<String, String>();
+        Set<String> seen = new LinkedHashSet<String>();
         List<String> names = new ArrayList<String>();
         for (Path path : schemaPaths()) {
             String base = FileUtil.baseName(path);
-            String previous = seen.put(base.toLowerCase(Locale.ROOT), path.toString());
-            if (previous != null) {
-                throw new MdException("同じ表名の表構造 md が複数あります: " + base
-                        + "\n" + previous + "\n" + path);
+            if (seen.add(base.toLowerCase(Locale.ROOT))) {
+                names.add(base);
             }
-            names.add(base);
         }
         Collections.sort(names);
         return names;
