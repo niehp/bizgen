@@ -49,7 +49,7 @@ public final class TableSchema {
             String line = rawLine.trim();
             if (line.startsWith("#")) {
                 // 「カラム定義」セクションのみをカラムとして解析し、リレーション表などを誤読しない
-                inColumnSection = line.contains("カラム定義");
+                inColumnSection = line.contains("属性定義");
                 continue;
             }
             if (!inColumnSection || !line.startsWith("|")) {

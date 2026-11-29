@@ -47,12 +47,10 @@ String masked = MaskUtils.maskPhone("13812345678");
 spec
   template
   
-  
-flow-gen --feature spec/feature/sample-order-query-service.md
-  qwen2.5-coder-14b-instruct 32768
-  deepseek-coder-v2-lite-instruct 
-  Strata - qwen3.8-flash-next-coder-iq1_m
+sql-md-gen --feature fms/p01ma/separateBudget/entry1/SepareateBudgetSearchDao_findbyCondition-select.sql.md
 
 
-gen --feature spec/feature/sample-order-query-service.md
-gen --feature spec/feature/sample-order-select-sql.md
+gen --feature fms/p01ma/separateBudget/entry1/Entry1Controller.java.md
+
+gen --feature fms/p01ma/separateBudget/entry1/SepareateBudgetSearchDao_findbyCondition-select.sql.md
+plan --feature fms/p01ma/separateBudget/entry1/SepareateBudgetSearchDao_findbyCondition-select.sql.md
