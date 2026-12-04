@@ -1,0 +1,63 @@
+react+nodejs+sqllit技术栈 
+  概要需求
+    选择Maskat widget类型，填入widget参数，根据spec生成页面。
+  页面排版
+    header：页面信息。applicationId，moduleId，usecaseId,featureId,画面名称,普通页面还是对话框
+      缩短宽度，一行显示
+    body：widget列表。widget类型 日文名称 英文名称 字数
+      输入日文名字，自动翻译到英文名字，字典在spec/dict下txt文件，
+      英文名字是camecase的，自动转化到casecase 首字母大写。
+      字典的格式是 [日文	英文]，无视 #开头的行 
+      
+      widget行 可以复制 可以删除 可以当前位置新规 可以上移下移，可以拖动
+      每行的widget类型 ，加个过滤器 可以模糊检索 移除 body头部的widget类型过滤
+      支持widget分层，能嵌套哪些widget，有Maskat 的widget spec决定
+      初始状态生成多行
+        普通页面的话，titleBar行 toolbar行 contentPane行
+        对话框页面的话，toolbar行 contentPane行
+        用来隐藏widget的 contentPane 它自身也是隐藏的
+          该contentPane下有名为 hidBtnInitializeLayout 的hiddenButton
+      每行，根据widget类型的不同，显示不同的属性。哪些属性 有maskat widget spec决定
+      
+    footer：根据spec生成页面的xml
+  页面的文件名是 {{featureId}}.xml
+  Maskat的widget定义在这里文件里 maskat-spec/bindingConfiguration_intramart.json，maskat-spec/bindingConfiguration_intramartx.json
+  普通页面 示例widget文件放在maskat-spec/sampleLayout.xml 普通页面生成时，可以参考这个示例。
+    必须有 <?xml version="1.0" encoding="UTF-8"?>
+    必须有 <layout name="{{applicationId}}_{{moduleId}}_{{usecaseId}}_{{featureId}}">
+    
+  对话框 示例widget文件放在maskat-spec/sampleDialog.xml 对话框生成时，可以参考这个示例。
+    必须有 <?xml version="1.0" encoding="UTF-8"?>
+    必须有 <layout name="{{applicationId}}_{{moduleId}}_{{usecaseId}}_{{featureId}}">
+    必须有 <intramart:dialog name="dlgAccountSearch" width="700" height="650" title="{{画面名称}}">
+    
+  xml有命名空间，widget的xml tag名 命名空间:widget名
+  header，body 实时保存到sqllit 保存名称={{applicationId}}_{{moduleId}}_{{usecaseId}}_{{featureId}}
+  sqlite文件名是 maskatMeta.sqlite
+  不需要显示保存 按钮
+  
+  body栏 有很多widget，太长了。有什么好方法 页面一般有 title toolbar contentPane 3个部分
+  
+  根据maskat-spec,编辑maskat widget程序
+  
+  示例widget文件放在maskat-spec/sampleLayout.xml 按这个示例做。
+  支持widget增加 删除
+  支持widget属性的修改
+  支持widget拖曳，删除实时预览
+  支持widget拖曳到另外widget内，spec允许的情况下。
+  xml有命名空间，widget的xml tag名 命名空间:widget名
+  widget的name属性 带有前缀
+    textbox:txtbx
+  左侧栏 提供结构大纲Outline
+    outline 可以选中，可以删除 可以上移下移 可以复制
+  top left width height等 不需要加px，相对位置
+  生成的layout xml中，widget属性没有改变的 不要输出
+  画面画布 可以调整长宽高
+  左栏，右栏，下栏 可以隐藏
+  实时保存到sqllit
+    必须有 <intramart:titleBar name="titleBar" top="5" left="6" width="1244" height="35" titleName="{{画面名称}}"/>
+    必须有 <intramart:toolbar name="toolBar" top="40" left="6" width="1244" height="36">
+    必须有 <intramart:toolbar name="toolBar" top="40" left="6" width="1244" height="36">
+    必须有 <intramart:contentPane name="cntPnSearch" top="40" left="4" width="694" height="234" title="" selected="true" cssClass="dijitContentPaneNBD">
+    必须有 <intramart:contentPane name="cntPnHide" top="760" left="6" width="1244" height="100" title="" selected="true" cssStyle="display:none;">
+    必须有 <intramart:hiddenButton name="hidBtnInitializeLayout" top="14" left="4" label="Initialize" showLabel="false"/> 放在 cntPnHide下

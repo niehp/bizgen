@@ -24,6 +24,18 @@ import {
 } from '../shared/maskat.js';
 import { parseExcelSheets, EXCEL_LIMITS } from './excel.js';
 import { widgetsFromExcel } from '../shared/excel-widgets.js';
+// Maskat Widget 编辑器：spec 直接读取 bindingConfiguration_*.json，不依赖生成快照
+import { loadSpec } from './spec-loader.js';
+import * as maskatStore from './maskat-store.js';
+// Maskat 页面生成器：概要定义 → layout.xml，方案用 node:sqlite 持久化
+import * as pagegenStore from './pagegen-store.js';
+import {
+  pagegenOptions, normalizeHeader, normalizeWidgetRow, generatePageXml, DEFAULT_HEADER,
+} from '../shared/pagegen.js';
+import {
+  paletteGroups, createDemoProgram, parseLayoutXml,
+  normalizeProgram, buildProgramFiles,
+} from '../shared/maskat-editor.js';
 import {
   listTemplates,
   getTemplate,
@@ -34,6 +46,14 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3001);
 const app = express();
+
+let MASKAT_SPEC;
+try {
+  MASKAT_SPEC = loadSpec(path.join(__dirname, '..', 'maskat-spec'));
+} catch (err) {
+  MASKAT_SPEC = { widgets: {}, positionableTags: [], fileStats: [], containers: {} };
+  console.warn('[maskat-editor] spec 加载失败:', err.message);
+}
 
 app.use(cors());
 // 変数値ファイル（base64）と列数無制限の DB メタデータ JSON を受け取るため余裕を持たせる。
@@ -405,6 +425,173 @@ app.post('/api/maskat/build', wrap((req) => {
     files: bundle.files,
   };
 }));
+
+/* ---------------- Maskat Widget 编辑器（拖拽 / 属性 / 实时预览） ---------------- */
+const requireSpec = () => {
+  if (!Object.keys(MASKAT_SPEC.widgets || {}).length) {
+    throw new Error('maskat-spec 未加载成功，请检查 bindingConfiguration_*.json');
+  }
+  return MASKAT_SPEC;
+};
+
+// 完整 schema（含属性类型/枚举/默认值）+ 面板分组，全部来自当前 bindingConfiguration
+app.get('/api/maskat/spec', wrap(() => {
+  const spec = requireSpec();
+  return {
+    meta: {
+      tagCount: spec.tagCount,
+      positionableTags: spec.positionableTags,
+      fileStats: spec.fileStats,
+      layout: spec.containers?.layout,
+      event: spec.containers?.event,
+      namespace: spec.namespace || { prefix: '', uri: '', source: '' },
+      namespaces: spec.namespaces || [],
+    },
+    widgets: spec.widgets,
+    palette: paletteGroups(spec),
+  };
+}));
+
+app.get('/api/maskat/sample', wrap(() => ({
+  program: createDemoProgram(requireSpec()),
+})));
+
+// 以 maskat-spec/sampleLayout.xml 为模板直接载入（保留其命名空间、嵌套结构、相对坐标）
+app.get('/api/maskat/sample-layout', wrap(() => {
+  const spec = requireSpec();
+  const file = path.join(__dirname, '..', 'maskat-spec', 'sampleLayout.xml');
+  if (!fs.existsSync(file)) throw new Error('maskat-spec/sampleLayout.xml 不存在');
+  const parsed = parseLayoutXml(fs.readFileSync(file, 'utf8'), spec);
+  return {
+    program: normalizeProgram({
+      name: parsed.layoutName,
+      layoutName: parsed.layoutName,
+      naming: parsed.naming,
+      canvas: parsed.canvas,
+      widgets: parsed.widgets,
+      layoutExtras: parsed.layoutExtras,
+    }, spec),
+    warnings: parsed.warnings,
+  };
+}));
+
+app.get('/api/maskat/programs', wrap(() => ({ programs: maskatStore.listPrograms() })));
+
+app.get('/api/maskat/programs/:id', wrap((req) => {
+  const program = maskatStore.getProgram(req.params.id);
+  if (!program) throw new Error('指定的画面程序不存在');
+  return { program };
+}));
+
+app.post('/api/maskat/programs', wrap((req) => {
+  const spec = requireSpec();
+  const raw = req.body?.program ?? req.body;
+  const program = normalizeProgram(raw, spec);
+  return maskatStore.saveProgram(req.body?.id, program);
+}));
+
+app.delete('/api/maskat/programs/:id', wrap((req) => {
+  if (!maskatStore.deleteProgram(req.params.id)) throw new Error('指定的画面程序不存在');
+  return { deleted: true };
+}));
+
+// 导入既有布局：解析 <layout> 下的 widget 为编辑器模型
+app.post('/api/maskat/parse-xml', wrap((req) => {
+  const xml = req.body?.xml;
+  if (typeof xml !== 'string' || !xml.trim()) throw new Error('请提供 layout.xml 内容');
+  const spec = requireSpec();
+  const parsed = parseLayoutXml(xml, spec, req.body?.naming);
+  return {
+    program: normalizeProgram({
+      name: parsed.layoutName,
+      layoutName: parsed.layoutName,
+      naming: parsed.naming,
+      canvas: req.body?.canvas?.width ? req.body.canvas : parsed.canvas,
+      widgets: parsed.widgets,
+      layoutExtras: parsed.layoutExtras,
+    }, spec),
+    warnings: parsed.warnings,
+  };
+}));
+
+// 编译：model → layout.xml / widgets.json / event.xml / page.js + 校验结果
+app.post('/api/maskat/compile', wrap((req) => {
+  const spec = requireSpec();
+  const raw = req.body?.program ?? req.body;
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.widgets)) {
+    throw new Error('program.widgets 必须是数组');
+  }
+  // sampleLayout.xml 本身有 600 个左右的可定位标签，限额需覆盖真实工程
+  if (raw.widgets.length > 3000) throw new Error('一个画面最多 3000 个 widget');
+  const result = buildProgramFiles(raw, spec);
+  return {
+    program: result.program,
+    files: result.files,
+    validation: result.validation,
+    warnings: result.warnings,
+  };
+}));
+
+// ---------- Maskat 页面生成器 ----------
+app.get('/api/pagegen/spec', wrap(() => ({
+  ok: true,
+  widgets: pagegenOptions(MASKAT_SPEC),
+  pageTypes: [
+    { id: 'page', label: '普通页面' },
+    { id: 'dialog', label: '对话框' },
+  ],
+  defaultHeader: DEFAULT_HEADER,
+  namespaces: MASKAT_SPEC.namespaces || [],
+  // widget 分层规则：完全来自 Maskat spec.children，前端只用它做层级选择限制
+  nestRules: Object.fromEntries(Object.entries(MASKAT_SPEC.widgets || {})
+    .map(([tag, def]) => [tag, def.children || []])),
+})));
+
+app.post('/api/pagegen/generate', wrap((req) => {
+  const raw = req.body?.definition || req.body || {};
+  const header = normalizeHeader(raw.header);
+  const widgets = (Array.isArray(raw.widgets) ? raw.widgets : [])
+    .map((w, i) => normalizeWidgetRow(w, MASKAT_SPEC, i));
+  const result = generatePageXml({ header, widgets }, MASKAT_SPEC);
+  return {
+    ok: result.errors.length === 0,
+    xml: result.xml,
+    errors: result.errors,
+    warnings: result.warnings,
+    layoutName: result.layoutName,
+  };
+}));
+
+app.get('/api/pagegen/pages', wrap(() => ({ ok: true, pages: pagegenStore.listPages() })));
+
+app.get('/api/pagegen/pages/:id', wrap((req) => {
+  const page = pagegenStore.getPage(req.params.id);
+  if (!page) throw new Error('方案不存在');
+  return { ok: true, page };
+}));
+
+app.post('/api/pagegen/pages', wrap((req) => ({
+  ok: true,
+  page: pagegenStore.savePage(req.body || {}),
+})));
+
+// header / body の変更を layout name を自然キーとして即時保存する。
+// 保存名はクライアントではなく正規化済み header から常にサーバ側で導出する。
+app.post('/api/pagegen/autosave', wrap((req) => {
+  const raw = req.body || {};
+  const header = normalizeHeader(raw.header);
+  const widgets = (Array.isArray(raw.widgets) ? raw.widgets : [])
+    .map((w, i) => ({ ...normalizeWidgetRow(w, MASKAT_SPEC, i), uid: String(w?.uid || `row_${i + 1}`) }));
+  const layoutName = ['applicationId', 'moduleId', 'usecaseId', 'featureId']
+    .map((k) => header[k]).join('_');
+  const page = pagegenStore.savePageByLayoutName({ name: layoutName, header, widgets });
+  return { ok: true, page, layoutName };
+}));
+
+app.delete('/api/pagegen/pages/:id', wrap((req) => ({
+  ok: true,
+  deleted: pagegenStore.deletePage(req.params.id),
+})));
 
 // 未定義の API は SPA の index.html を返さず、JSON 404 を返す。
 // こうすると旧クライアント/旧サーバーが混在しても res.json() が失敗せず、

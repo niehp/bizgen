@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layoutDef xmlns:intramart="http://intra_mart.co.jp/maskat/1.0.0">
+  <layout name="fms_fc_dialog_accountSelectDialog">
+    <intramart:itemFileWriteStore name="itmFlWrtStrResult"/>
+    <intramart:itemFileWriteStore name="fsTypes"/>
+    <intramart:itemFileWriteStore name="cashDepositTypes"/>
+    <intramart:itemFileWriteStore name="accountTypes"/>
+    <intramart:dialog name="dlgAccountSearch" width="700" height="650" title="#{FMS.FC.dialog.accountSelectDialog}">
+      <intramart:toolbar name="toolbar" top="0" left="0" width="696" height="35">
+        <intramart:iconButton name="btnClose" top="0" left="560" tabIndex="-1" label="#{FMS.FC.f12Close}" showLabel="true" iconClass="btnIcon btnIconClose" cssStyle="float:right;"/>
+        <intramart:iconButton name="btnHelp" top="0" left="457" tabIndex="-1" label="#{FMS.FC.f1Help}" showLabel="true" iconClass="btnIcon btnIconHelp" cssStyle="float:right;"/>
+      </intramart:toolbar>
+      <intramart:contentPane name="cntPnSearch" top="40" left="4" width="694" height="234" title="" selected="true" cssClass="dijitContentPaneNBD">
+        <intramart:button name="btnSearch" top="208" left="105" width="85" height="24" tabIndex="-1" label="#{FMS.FC.f6Search}"/>
+        <intramart:label name="lblAccountCd" top="26" left="0" width="103" text="#{FMS.FC.accountCd}" cssClass="inputLabelOption"/>
+        <intramart:label name="lblAccountName" top="52" left="0" width="103" text="#{FMS.FC.accountName}" cssClass="inputLabelOption"/>
+        <intramart:label name="lblAccountSearchName" top="78" left="0" width="103" text="#{FMS.FC.accountSearchName}" cssClass="inputLabelOption"/>
+        <intramart:textBox name="txtBxAccountSearchName" top="78" left="105" width="443" height="24" tabIndex="30" maxlength="30" imeMode="active"/>
+        <intramart:textBox name="txtBxAccountName" top="52" left="105" width="443" height="24" tabIndex="20" maxlength="30" imeMode="active"/>
+        <intramart:textBox name="txtBxAccountCd" top="26" left="105" width="128" height="24" tabIndex="10" maxlength="10" imeMode="disabled"/>
+        <intramart:label name="lblAccountCdPrefixSearch" top="26" left="238" text="#{FMS.FC.prefixSearch}"/>
+        <intramart:label name="lblAccountNameIncluded" top="52" left="553" text="#{FMS.FC.included}"/>
+        <intramart:label name="lblAccountSearchNameIncluded" top="78" left="553" text="#{FMS.FC.included}"/>
+        <intramart:label name="lblSearchDateRecord" top="0" left="0" width="103" text="#{FMS.FC.searchBaseDate}" cssClass="inputLabelOption"/>
+        <intramart:label name="lblSearchDateRecordHyphen" top="0" left="219" width="22" cssStyle="text-align:center;" text="#{FMS.FC.fullwidthTilde}"/>
+        <intramart:button name="btnClear" top="208" left="192" width="85" height="24" tabIndex="-1" label="#{FMS.FC.f9Clear}"/>
+        <intramart:readDateTextBox name="txtStartDateFromSearch" top="0" left="105" width="108" height="24"/>
+        <intramart:readDateTextBox name="txtEndDateToSearch" top="0" left="245" width="108" height="24"/>
+        <intramart:label name="lblCategoryItem" top="130" left="0" width="103" text="#{FMS.FC.summaryItem}" cssClass="inputLabelOption"/>
+        <intramart:readTextBox name="txtCategoryItemName" top="130" left="105" width="443" height="24"/>
+        <intramart:iconButton name="btnCategoryItemSearch" top="130" left="550" tabIndex="-1" iconClass="btnIcon btnIconSearch"/>
+        <intramart:readTextBox name="txtAccountConstructName" top="104" left="381" width="300" height="24"/>
+        <intramart:iconButton name="btnAccountStructureSearch" top="104" left="355" tabIndex="-1" iconClass="btnIcon btnIconSearch"/>
+        <intramart:textBox name="txtBxAccountConstructCode" top="104" left="105" width="248" height="24" tabIndex="40" maxlength="20" imeMode="disabled" dialogLayoutXmlFile="fms/fc/dialog/accountStructureSelectDialog/accountStructureSelectDialog.xml" dialogClassName="fms.fc.dialog.accountStructureSelectDialog" dialogCreateParameter="fms.fc.dialog.accountSelectDialog.txtBxAccountConstructCode.dialog.createParameter" dialogSelected="fms.fc.dialog.accountSelectDialog.txtBxAccountConstructCode.dialog.selected" dialogClosed="fms.fc.dialog.accountSelectDialog.txtBxAccountConstructCode.dialog.closed" onEdit="fms.fc.dialog.accountSelectDialog.txtBxAccountConstructCode.edited"/>
+        <intramart:label name="lblAccountStructure" top="104" left="0" width="103" text="#{FMS.FC.accountConstructCode}" cssClass="inputLabelOption"/>
+        <intramart:label name="lblFinancialStatementsType" top="156" left="0" width="103" text="#{FMS.FC.financialStatementsType}" cssClass="inputLabelOption"/>
+        <intramart:filteringSelect name="flrFinancialStatementsType" top="156" left="105" width="177" height="24" tabIndex="50" store="fsTypes"/>
+        <intramart:label name="lblCashDepositAccountType" top="156" left="295" width="158" text="#{FMS.FC.cashDepositAccountType}" cssClass="inputLabelOption"/>
+        <intramart:filteringSelect name="flrCashDepositAccountType" top="156" left="455" width="177" height="24" tabIndex="60" store="cashDepositTypes"/>
+        <intramart:label name="lblAccountType" top="182" left="0" width="103" text="#{FMS.FC.accountType}" cssClass="inputLabelOption"/>
+        <intramart:filteringSelect name="flrSlctAccountType" top="182" left="105" width="177" height="24" tabIndex="70" store="accountTypes"/>
+        <intramart:label name="lblBalanceFlag" top="182" left="295" width="158" text="#{FMS.FC.balanceFlag}" cssClass="inputLabelOption"/>
+        <intramart:checkBox name="chkBxNontarget" top="182" left="455" tabIndex="80" label="#{FMS.FC.nontarget}" value="true" checked="true"/>
+        <intramart:checkBox name="chkBxTarget" top="182" left="555" tabIndex="90" label="#{FMS.FC.target}" value="true" checked="true"/>
+      </intramart:contentPane>
+      <intramart:contentPane name="cntPnResult" top="276" left="4" width="694" height="330" title="" selected="true" cssClass="dijitContentPaneNBD">
+        <intramart:pager name="pgResult" top="0" left="386" grid="grdResult"/>
+        <intramart:grid name="grdResult" top="26" left="0" width="686" height="296" tabIndex="100">
+          <intramart:structure>
+            <intramart:view width="666" noscroll="false">
+              <intramart:row>
+                <intramart:cell name="#{FMS.FC.selection}" width="43" height="24" cellClasses="grdBtnIcon btnIconEdit" field="select" noresize="true" sortable="false"/>
+                <intramart:sanitizeCell name="#{FMS.FC.accountCd}" width="119" height="24" field="accountCd" noresize="false"/>
+                <intramart:sanitizeCell name="#{FMS.FC.accountName}" width="150" height="24" field="accountName" noresize="false"/>
+                <intramart:sanitizeCell name="#{FMS.FC.accountSearchName}" width="138" height="24" field="accountSearchName" noresize="false"/>
+                <intramart:sanitizeCell name="#{FMS.FC.startDate}" width="108" height="24" field="startDate" noresize="true" formatter="maskat.intramart.widget.GridWrapper.datePatternFormat" sortable="false"/>
+                <intramart:sanitizeCell name="#{FMS.FC.endDate}" width="108" height="24" field="endDate" noresize="true" formatter="maskat.intramart.widget.GridWrapper.datePatternFormat" sortable="false"/>
+              </intramart:row>
+            </intramart:view>
+          </intramart:structure>
+          <intramart:model query="{accountCd:&apos;*&apos;}" store="itmFlWrtStrResult"/>
+        </intramart:grid>
+      </intramart:contentPane>
+    </intramart:dialog>
+    <intramart:contentPane name="cntPnHdn" top="680" left="5" width="210" height="121" title="hdnContentPane" selected="true" cssStyle="display:none;">
+      <intramart:hiddenButton name="hidBtnInitializeLayout" top="14" left="4" label="Initialize" showLabel="false"/>
+      <intramart:hiddenButton name="hidBtnGetAccountStructure" top="45" left="4" label="get‌AccountStructure" showLabel="false"/>
+      <intramart:hiddenButton name="hidBtnSearch" top="85" left="4" label="hidBtnSearch" showLabel="false"/>
+      <intramart:hiddenButton name="hidBtnDelete" top="85" left="107" label="hidBtnDelete" showLabel="false"/>
+    </intramart:contentPane>
+  </layout>
+</layoutDef>

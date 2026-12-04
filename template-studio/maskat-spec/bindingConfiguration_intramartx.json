@@ -1,4 +1,5 @@
-
+        {
+            namespaceURI:"http://biz-integral.com/intramartx/2.0.0",
             panelRepeatContainer: {
                 type: maskat.intramartx.widget.PanelRepeatContainer,
                 attributes: {
@@ -793,3 +794,4 @@
                     name: { type: "string", required: true }
                 }
             }
+        }

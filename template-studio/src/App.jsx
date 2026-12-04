@@ -11,6 +11,8 @@ import ExcelStudio from './excel/ExcelStudio.jsx';
 import JavaStudio from './java/JavaStudio.jsx';
 import PageItemStudio from './pageitem/PageItemStudio.jsx';
 import WidgetSpacingStudio from './widget/WidgetSpacingStudio.jsx';
+import MaskatStudio from './maskat-studio/MaskatStudio.jsx';
+import PageGenStudio from './maskat-pagegen/PageGenStudio.jsx';
 
 const viewFromHash = () => {
   const hash = window.location.hash.replace(/^#\/?/, '');
@@ -19,6 +21,8 @@ const viewFromHash = () => {
   if (hash === 'java' || hash === 'code') return 'java';
   if (hash === 'pageitem' || hash === 'pageitem-excel') return 'pageitem';
   if (hash === 'spacing' || hash === 'widget-spacing' || hash === 'widget') return 'spacing';
+  if (hash === 'maskat-editor' || hash === 'maskat-widget' || hash === 'maskat') return 'maskat-editor';
+  if (hash === 'maskat-page-gen' || hash === 'pagegen') return 'maskat-pagegen';
   return 'template';
 };
 
@@ -77,7 +81,9 @@ export default function App() {
       : next === 'excel' ? '#excel'
         : next === 'java' ? '#java'
           : next === 'pageitem' ? '#pageitem'
-            : next === 'spacing' ? '#widget-spacing' : '#template';
+            : next === 'spacing' ? '#widget-spacing'
+              : next === 'maskat-editor' ? '#maskat-editor'
+                : next === 'maskat-pagegen' ? '#maskat-page-gen' : '#template';
     setView(next);
   }, []);
 
@@ -289,6 +295,16 @@ export default function App() {
             className={`nav-item ${view === 'spacing' ? 'active' : ''}`}
             onClick={() => go('spacing')}
           >Widget 间距计算</button>
+          <button
+            type="button"
+            className={`nav-item ${view === 'maskat-editor' ? 'active' : ''}`}
+            onClick={() => go('maskat-editor')}
+          >Maskat Widget 编辑器</button>
+          <button
+            type="button"
+            className={`nav-item ${view === 'maskat-pagegen' ? 'active' : ''}`}
+            onClick={() => go('maskat-pagegen')}
+          >Maskat 页面生成器</button>
         </nav>
 
         {view === 'template' ? <div className="topbar-actions">
@@ -330,7 +346,11 @@ export default function App() {
                     ? '图片/剪贴板 → 项目名 TOP LEFT WIDTH · Excel 双 Sheet → widget 列表 → Maskat widget（/maskat-spec 驱动 · 自动保存 JSON）'
                     : view === 'spacing'
                       ? 'XML widget 列表 → 指定间隔 → 逐行重算 left → 复制结果回 Maskat 定义'
-                      : 'テンプレート入力 → 変数を TABLE で入力 → 全件のコードを表示（6 種類の命名規則変数を自動生成）'}
+                      : view === 'maskat-editor'
+                        ? 'bindingConfiguration_*.json 驱动 → 增删 widget / 属性编辑 / 拖拽实时预览 → layout.xml 等四件套'
+                        : view === 'maskat-pagegen'
+                          ? '画面情報 + widget 行（类型/名称/字数）→ spec 驱动生成普通页面 / 对话框 layout.xml（SQLite 保存方案）'
+                          : 'テンプレート入力 → 変数を TABLE で入力 → 全件のコードを表示（6 種類の命名規則変数を自動生成）'}
           </span>
         </div>}
       </header>
@@ -340,7 +360,9 @@ export default function App() {
           : view === 'java' ? <JavaStudio onStatus={setStatus} />
             : view === 'pageitem' ? <PageItemStudio onStatus={setStatus} />
               : view === 'spacing' ? <WidgetSpacingStudio onStatus={setStatus} />
-                : <main className="workspace">
+                : view === 'maskat-editor' ? <MaskatStudio onStatus={setStatus} />
+                  : view === 'maskat-pagegen' ? <PageGenStudio onStatus={setStatus} />
+                    : <main className="workspace">
         <TemplateEditor template={template} onChange={setTemplate} extraction={extraction} />
         <VariableForm
           variables={extraction.variables}

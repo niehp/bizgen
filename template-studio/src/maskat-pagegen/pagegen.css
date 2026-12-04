@@ -1,0 +1,170 @@
+/* Maskat 页面生成器：选择器限定在 .pg-studio 下，沿用 template-studio 设计变量。 */
+.pg-studio {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  gap: 10px; padding: 12px 16px 16px;
+  background: var(--bg); color: var(--text);
+  font-family: var(--sans); overflow: hidden;
+}
+.pg-studio * { box-sizing: border-box; }
+.pg-studio h1, .pg-studio h2, .pg-studio p { margin: 0; }
+.pg-studio .mono { font-family: var(--mono); }
+
+.pg-toolbar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 9px 12px;
+}
+.pg-spacer { flex: 1; }
+.pg-spec-note { font-size: 11px; color: var(--hint); }
+.pg-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+.pg-save-name {
+  font-size: 11px; color: var(--text); background: var(--surface-soft, var(--bg));
+  border: 1px solid var(--border); border-radius: 6px; padding: 3px 7px;
+  max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pg-save-state { font-size: 11px; color: var(--hint); max-width: 330px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-save-ok { color: #1a7a45; }
+.pg-save-error { color: var(--red); }
+
+.pg-studio .pg-btn, .pg-studio .pg-input, .pg-studio .pg-select {
+  font-family: inherit; font-size: 12px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 7px; padding: 6px 9px; outline: none;
+}
+.pg-studio .pg-btn { cursor: pointer; }
+.pg-studio .pg-btn:hover:not(:disabled) { border-color: var(--blue); }
+.pg-studio .pg-btn:disabled { opacity: .5; cursor: not-allowed; }
+.pg-studio .pg-btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+.pg-studio .pg-btn-danger { color: var(--red); }
+.pg-studio .pg-input:focus, .pg-studio .pg-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+
+.pg-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; display: flex; flex-direction: column; min-height: 0;
+}
+.pg-card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 12px; border-bottom: 1px solid var(--border);
+}
+.pg-card-head h2 { font-size: 13px; font-weight: 700; }
+.pg-card-head p { font-size: 10px; color: var(--hint); margin-top: 2px; }
+.pg-badge {
+  font-size: 10px; color: var(--blue); background: var(--blue-soft);
+  border-radius: 999px; padding: 3px 9px; max-width: 420px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pg-actions { display: flex; gap: 6px; }
+
+/* header：表单 */
+.pg-header { flex: none; }
+/* header 强制单行：字段等比压缩，窄屏时横向滚动而不是换行 */
+.pg-form-grid {
+  display: flex; flex-wrap: nowrap; align-items: stretch;
+  gap: 6px; padding: 8px 10px; overflow-x: auto;
+}
+.pg-form-grid > .pg-field { flex: 1 1 110px; min-width: 96px; }
+.pg-field { display: flex; flex-direction: column; gap: 3px; font-size: 10px; color: var(--muted); min-width: 0; }
+.pg-field > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-field .pg-input, .pg-field .pg-select { width: 100%; padding: 4px 6px; font-size: 11px; }
+.pg-col-level { width: 76px; }
+/* 每行独立的 widget 类型模糊检索下拉 */
+.pg-combo { position: relative; width: 100%; }
+.pg-combo-btn { width: 100%; display: flex; align-items: center; gap: 6px; text-align: left; overflow: hidden; }
+.pg-combo-btn em { font-style: normal; font-size: 10px; color: var(--hint); }
+.pg-combo-caret { margin-left: auto; color: var(--hint); }
+.pg-combo-pop {
+  position: fixed; z-index: 1000; display: flex; flex-direction: column; gap: 5px;
+  padding: 6px; background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 8px; box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+.pg-combo-search { width: 100%; }
+.pg-combo-list { max-height: 240px; overflow: auto; display: flex; flex-direction: column; gap: 2px; }
+.pg-combo-option {
+  display: flex; justify-content: space-between; gap: 8px; width: 100%;
+  padding: 5px 7px; cursor: pointer; color: var(--text); background: transparent;
+  border: 0; border-radius: 5px; font-size: 11px; text-align: left;
+}
+.pg-combo-option:hover, .pg-combo-option.is-active { background: var(--blue-soft); }
+.pg-combo-option.is-current { color: var(--blue); font-weight: 600; }
+.pg-combo-ns { color: var(--hint); font-size: 10px; }
+.pg-combo-empty { padding: 10px; font-size: 11px; color: var(--hint); text-align: center; }
+
+/* body：左侧大纲 + 右侧可滚动 widget 表 */
+.pg-body { flex: 3 1 360px; min-height: 280px; }
+.pg-body-main { display: flex; flex: 1; min-height: 0; min-width: 0; }
+.pg-outline {
+  flex: 0 0 190px; display: flex; flex-direction: column; min-height: 0;
+  border-right: 1px solid var(--border); background: var(--surface-soft, var(--bg));
+}
+.pg-outline-head { padding: 6px 8px; font-size: 10px; color: var(--muted); border-bottom: 1px solid var(--border); }
+.pg-outline-list { flex: 1; min-height: 0; overflow: auto; padding: 4px 0; }
+.pg-outline-item {
+  display: flex; align-items: center; gap: 4px; padding: 4px 4px;
+  font-size: 11px; cursor: pointer; white-space: nowrap; overflow: hidden;
+}
+.pg-outline-item:hover { background: var(--blue-soft); }
+.pg-outline-item.is-selected { background: var(--blue-soft); color: var(--blue); font-weight: 600; }
+.pg-outline-toggle {
+  flex: 0 0 14px; width: 14px; height: 16px; padding: 0; line-height: 1;
+  background: transparent; border: 0; color: var(--muted); cursor: pointer;
+}
+.pg-outline-dot { flex: 0 0 14px; text-align: center; color: var(--hint); }
+.pg-outline-tag { flex: 0 1 auto; max-width: 88px; overflow: hidden; text-overflow: ellipsis; }
+.pg-outline-name { flex: 0 1 auto; color: var(--hint); overflow: hidden; text-overflow: ellipsis; }
+.pg-table-wrap { overflow: auto; flex: 1; min-height: 0; min-width: 0; }
+.pg-table tbody tr.is-selected > td:first-child { box-shadow: inset 3px 0 var(--blue); }
+.pg-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.pg-table th, .pg-table td {
+  text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.pg-table th { font-size: 10px; color: var(--muted); font-weight: 600;
+  position: sticky; top: 0; background: var(--surface-soft, var(--surface)); z-index: 1; }
+.pg-table td .pg-input, .pg-table td .pg-select { width: 100%; }
+.pg-col-no { width: 58px; text-align: center !important; color: var(--hint); }
+.pg-col-len { width: 92px; }
+.pg-col-ops { width: 118px; white-space: nowrap; }
+.pg-mini {
+  width: 26px; height: 26px; margin-right: 3px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 6px; color: var(--text); font-size: 12px; line-height: 1;
+}
+.pg-mini:hover { border-color: var(--blue); color: var(--blue); }
+.pg-mini.is-on { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+.pg-mini-danger:hover { border-color: var(--red); color: var(--red); }
+.pg-hidden-tag {
+  display: inline-block; margin-right: 3px; padding: 0 3px; font-size: 9px;
+  color: var(--hint); border: 1px solid var(--border); border-radius: 4px;
+}
+/* 行内属性展开面板：字段集合由 Maskat spec 决定 */
+.pg-attr-row > td { background: var(--surface-soft, var(--bg)); padding: 8px 12px !important; }
+.pg-attr-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 11px; color: var(--muted); }
+.pg-attr-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr));
+  gap: 6px 10px; max-height: 200px; overflow: auto;
+}
+.pg-table-foot {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; border-top: 1px solid var(--border);
+}
+.pg-hint { font-size: 10px; color: var(--hint); }
+.pg-empty { text-align: center; color: var(--hint); padding: 24px !important; }
+
+/* footer：XML */
+.pg-footer { flex: 1 1 180px; min-height: 180px; }
+.pg-messages { display: flex; flex-direction: column; gap: 3px; padding: 6px 12px; }
+.pg-msg { font-size: 11px; border-radius: 6px; padding: 4px 8px; }
+.pg-msg-error { color: var(--red); background: var(--red-soft); }
+.pg-msg-warn { color: #8a5a00; background: #fff6df; }
+.pg-code {
+  flex: 1; min-height: 0; overflow: auto; margin: 0;
+  padding: 10px 12px; background: #fbfbfa; color: #243447;
+  font-family: var(--mono); font-size: 11px; line-height: 1.55;
+  white-space: pre; tab-size: 2;
+}
+
+@media (max-width: 1100px) {
+  .pg-form-grid > .pg-field { min-width: 104px; }
+  .pg-outline { flex-basis: 140px; }
+  .pg-outline-name { display: none; }
+}

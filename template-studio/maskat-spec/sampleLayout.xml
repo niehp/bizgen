@@ -1,0 +1,823 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layoutDef xmlns:intramart="http://intra_mart.co.jp/maskat/1.0.0">
+  <layout name="fms_fc_customerMaintenance_entry">
+    <intramart:itemFileWriteStore name="itmFlWrtStrSubWayRuleType"/>
+    <intramart:contentPane name="cntPnHind" top="760" left="6" width="1244" height="100" title="" selected="true" cssStyle="display:none;">
+      <intramart:hiddenButton name="hidBtnInitializeLayout" top="10" left="5" label="hidBtnInitializeLayout" showLabel="false"/>
+      <intramart:hiddenButton name="hidBtnRegistration" top="10" left="145" label="hidBtnRegistration" showLabel="false"/>
+      <intramart:hiddenButton name="hidBtnRegistrationMx" top="10" left="145" label="hidBtnRegistrationMx" showLabel="false"/>
+      <intramart:hiddenButton name="hidBtnInitialize" top="40" left="5" label="hidBtnInitialize" showLabel="false"/>
+      <intramart:button name="hidBtnLineFixation" top="65" left="2" label="hidBtnLineFixation" showLabel="false" hiddenButtonKeyBind="true"/>
+      <intramart:button name="hidBtnSplit" top="41" left="277" label="hidBtnSplit" showLabel="false" hiddenButtonKeyBind="true"/>
+      <intramart:button name="hidBtnClear" top="40" left="147" label="hidBtnClear" showLabel="false" hiddenButtonKeyBind="true"/>
+      <intramart:button name="hidBtnLineDelete" top="12" left="278" label="hidBtnLineDelete" showLabel="false" hiddenButtonKeyBind="true"/>
+      <intramart:hiddenButton name="hidBtnRefreshLayout" top="11" left="413" label="hidBtnRefreshLayout" showLabel="false"/>
+    </intramart:contentPane>
+    <intramart:titleBar name="titleBar" top="5" left="6" width="1244" height="35" titleName="#{FMS.FC.customerMaintenance.entry}"/>
+    <intramart:toolbar name="toolBar" top="40" left="6" width="1244" height="36">
+      <intramart:iconButton name="btnCreate" top="5" left="20" tabIndex="-1" label="#{FMS.FC.f5Registration}" showLabel="true" cssStyle="float:left;"/>
+      <intramart:iconButton name="btnSplit" top="5" left="206" tabIndex="-1" label="#{FMS.FC.sf5Split}" showLabel="true" iconClass="btnIcon btnIconCopy" cssStyle="float:left;"/>
+      <intramart:iconButton name="btnPrevious" top="5" left="680" tabIndex="-1" label="#{FMS.FC.f12Return}" showLabel="true" iconClass="btnIcon btnIconPrevious" cssStyle="float:rightfloat:right;"/>
+      <intramart:iconButton name="btnHelp" top="5" left="600" tabIndex="-1" label="#{FMS.FC.f1Help}" showLabel="true" iconClass="btnIcon btnIconHelp" cssStyle="float:right;"/>
+    </intramart:toolbar>
+    <intramart:tabContainer name="tabCtnrNew" top="80" left="6" width="1240" height="670">
+      <intramart:contentPane name="cntPnBasicInformation" top="0" left="0" width="0" height="0" title="#{FMS.FC.basicInformation}" selected="true">
+        <intramart:contentPane name="cntPnNew1" top="4" left="4" width="1228" height="86" title="" selected="true">
+          <intramart:label name="lblCustomerCd" top="4" left="4" width="123" text="#{FMS.FC.customerCd}" required="true"/>
+          <intramart:label name="lblValidDate" top="30" left="4" width="123" text="#{FMS.FC.effectiveTerm}" required="true"/>
+          <intramart:label name="lblDeleteFlag" top="56" left="4" width="123" text="#{FMS.FC.deleteFlg}" required="true"/>
+          <intramart:textBox name="txtBxCustomerCd" top="4" left="129" width="248" height="24" tabIndex="10" maxlength="20" imeMode="disabled"/>
+          <intramart:dateTextBox name="dtTxtBxStartDateBasicInformation" top="30" left="129" width="104" height="24" tabIndex="20" maxlength="8" imeMode="disabled"/>
+          <intramart:label name="lblValidDateHyphen" top="30" left="262" width="22" cssStyle="text-align:center;" text="#{FMS.FC.fullwidthTilde}"/>
+          <intramart:dateTextBox name="dtTxtBxEndDateBasicInformation" top="30" left="288" width="104" height="24" tabIndex="30" maxlength="8" imeMode="disabled"/>
+          <intramart:radioButton name="rdoBtnActive" top="56" left="129" tabIndex="40" label="#{FMS.FC.active}" group="DeleteFlg" value="false" checked="true"/>
+          <intramart:radioButton name="rdoBtnInactive" top="56" left="229" tabIndex="50" label="#{FMS.FC.inactive}" group="DeleteFlg" value="true" checked="false"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew2" top="92" left="4" width="1228" height="294" title="" selected="true">
+          <intramart:itemFileWriteStore name="itmFlWrtStrLocaleId"/>
+          <intramart:label name="lblLocaleId" top="4" left="4" width="123" text="#{FMS.FC.localeId}" required="true"/>
+          <intramart:label name="lblCustomerShortName" top="56" left="4" width="123" text="#{FMS.FC.customerShortName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblCustomerSearchName" top="82" left="4" width="123" text="#{FMS.FC.customerSearchName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblTelephoneNumber" top="108" left="4" width="123" text="#{FMS.FC.telephoneNumber}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblFaxNumber" top="134" left="4" width="123" text="#{FMS.FC.fax}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblZipCode" top="160" left="4" width="123" text="#{FMS.FC.zipCode}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblAddress1" top="186" left="4" width="123" text="#{FMS.FC.address1}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblAddress2" top="212" left="4" width="123" text="#{FMS.FC.address2}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblAddress3" top="238" left="4" width="123" text="#{FMS.FC.address3}" cssClass="inputLabelOption"/>
+          <intramart:filteringSelect name="flrSlctLocaleId" top="4" left="129" width="105" height="24" tabIndex="60" store="itmFlWrtStrLocaleId"/>
+          <intramart:textBox name="txtBxCustomerShortName" top="56" left="129" width="886" height="24" tabIndex="80" maxlength="60" imeMode="active"/>
+          <intramart:textBox name="txtBxCustomerSearchName" top="82" left="129" width="886" height="24" tabIndex="90" maxlength="60" imeMode="active"/>
+          <intramart:textBox name="txtBxTelephoneNumber" top="108" left="129" width="248" height="24" tabIndex="100" maxlength="20" imeMode="disabled"/>
+          <intramart:textBox name="txtBxFaxNumber" top="134" left="129" width="248" height="24" tabIndex="110" maxlength="20" imeMode="disabled"/>
+          <intramart:textBox name="txtBxZipCode" top="160" left="129" width="128" height="24" tabIndex="120" maxlength="10" imeMode="disabled"/>
+          <intramart:textBox name="txtBxAddress1" top="186" left="129" width="878" height="24" tabIndex="130" maxlength="60" imeMode="active"/>
+          <intramart:textBox name="txtBxAddress3" top="238" left="129" width="878" height="24" tabIndex="150" maxlength="60" imeMode="active"/>
+          <intramart:textBox name="txtBxAddress2" top="212" left="129" width="878" height="24" tabIndex="140" maxlength="60" imeMode="active"/>
+          <intramart:button name="btnLineFixation" top="264" left="129" width="85" height="24" label="#{FMS.FC.f8LineFix}"/>
+          <intramart:button name="btnClear" top="264" left="216" width="85" height="24" label="#{FMS.FC.f9Clear}"/>
+          <intramart:label name="lblCustomerName" top="30" left="4" width="123" text="#{FMS.FC.customerName}" required="true"/>
+          <intramart:textBox name="txtBxCustomerName" top="30" left="129" width="886" height="24" tabIndex="70" maxlength="60" imeMode="active"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew3" top="388" left="4" width="1228" height="248" title="" selected="true" cssClass="dijitContentPaneNBD">
+          <intramart:itemFileWriteStore name="itmFlWrtStrResult"/>
+          <intramart:grid name="grdResult" top="0" left="0" width="1220" height="240">
+            <intramart:structure>
+              <intramart:view width="146" noscroll="true">
+                <intramart:row>
+                  <intramart:cell name="#{FMS.FC.selection}" width="50" height="24" field="select" noresize="true" formatter="fms.fc.plugin.util.iconPatternFormat" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.localeId}" width="95" height="24" field="optnLocaleId" noresize="true" sortable="false"/>
+                </intramart:row>
+              </intramart:view>
+              <intramart:view width="3305" noscroll="false" autoWidth="true">
+                <intramart:row>
+                  <intramart:sanitizeCell name="#{FMS.FC.customerName}" width="371" height="24" field="cellCustomerName" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.customerShortName}" width="371" height="24" field="optnCustomerShortName" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.customerSearchName}" width="371" height="24" field="optnCustomerSearchName" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.zipCode}" width="132" height="24" field="optnZipCode" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.telephoneNumber}" width="232" height="24" field="optnTelephoneNumber" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.fax}" width="232" height="24" field="optnFaxNumber" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.address1}" width="532" height="24" field="optnAddress1" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.address2}" width="532" height="24" field="optnAddress2" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.address3}" width="532" height="24" field="optnAddress3" noresize="false"/>
+                </intramart:row>
+              </intramart:view>
+            </intramart:structure>
+            <intramart:model query="{cellCustomerName:&apos;*&apos;}" store="itmFlWrtStrResult"/>
+          </intramart:grid>
+        </intramart:contentPane>
+      </intramart:contentPane>
+      <intramart:contentPane name="cntPnAccountingInformation" top="0" left="0" width="0" height="0" title="#{FMS.FC.accountingInformation}">
+        <intramart:contentPane name="cntPnNew" top="4" left="4" width="1228" height="86" title="" selected="true">
+          <intramart:label name="lblDemandInformation" top="4" left="4" width="173" text="#{FMS.FC.demandInformation}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIsClient" top="30" left="19" width="158" text="#{FMS.FC.clientFlag}" required="true"/>
+          <intramart:label name="lblDemand" top="56" left="19" width="158" text="#{FMS.FC.demand}" cssClass="inputLabelOption"/>
+          <intramart:radioButton name="rdoBtnClientFlgNontarget" top="30" left="179" tabIndex="160" label="#{FMS.FC.nontarget}" group="ClientFlag" value="false" checked="true"/>
+          <intramart:radioButton name="rdoBtnClientFlgTarget" top="30" left="279" tabIndex="170" label="#{FMS.FC.target}" group="ClientFlag" value="true" checked="false"/>
+          <intramart:textBox name="txtBxDemandCd" top="56" left="179" width="248" height="24" tabIndex="180" maxlength="20" imeMode="disabled" dialogClassName="fms.fc.dialog.customerSelectDialog" dialogCreateParameter="fms.fc.customerMaintenance.entry.txtBxDemandCd.dialog.createParameter" dialogSelected="fms.fc.customerMaintenance.entry.txtBxDemandCd.dialog.selected" dialogClosed="fms.fc.customerMaintenance.entry.txtBxDemandCd.dialog.closed" onEdit="fms.fc.customerMaintenance.entry.txtBxDemandCd.onEdit"/>
+          <intramart:iconButton name="icnBtnDemandCd" top="56" left="429" iconClass="btnIcon btnIconSearch"/>
+          <intramart:readTextBox name="txtBxDemandName" top="56" left="455" width="443" height="24"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew5" top="180" left="4" width="1228" height="138" title="" selected="true">
+          <intramart:label name="lblIsSundryCustomer" top="82" left="4" width="173" text="#{FMS.FC.sundryCustomerFlag}" required="true"/>
+          <intramart:label name="lblIsPersonalInformation" top="108" left="4" width="173" text="#{FMS.FC.personalInformationProtectionObjectFlag}" required="true"/>
+          <intramart:radioButton name="rdoBtnPersonalInformationProtectionObjectFlgNontarget" top="108" left="179" tabIndex="240" label="#{FMS.FC.nontarget}" group="PersonalInformationProtectionObjectFlg" value="false" checked="true"/>
+          <intramart:radioButton name="rdoBtnPersonalInformationProtectionObjectFlgTarget" top="108" left="279" tabIndex="250" label="#{FMS.FC.target}" group="PersonalInformationProtectionObjectFlg" value="true" checked="false"/>
+          <intramart:radioButton name="rdoBtnSundryCustomerFlgGeneral" top="82" left="179" tabIndex="220" label="#{FMS.FC.general}" group="SundryCustomerFlg" value="false" checked="true"/>
+          <intramart:radioButton name="rdoBtnSundryCustomerFlgSundry" top="82" left="279" tabIndex="230" label="#{FMS.FC.sundryCustomer}" group="SundryCustomerFlg" value="true" checked="false"/>
+          <intramart:label name="lblCorporationCd" top="4" left="4" width="173" text="#{FMS.FC.corporationCd}" cssClass="inputLabelOption"/>
+          <intramart:textBox name="txtBxCorporationCd" top="4" left="179" width="248" height="24" tabIndex="215" maxlength="50" imeMode="disabled" dialogClassName="fms.fc.dialog.corporationSelectDialog" dialogCreateParameter="fms.fc.customerMaintenance.entry.txtBxCorporationCd.dialog.createParameter" dialogSelected="fms.fc.customerMaintenance.entry.txtBxCorporationCd.dialog.selected" dialogClosed="fms.fc.customerMaintenance.entry.txtBxCorporationCd.dialog.closed" onEdit="fms.fc.customerMaintenance.entry.txtBxCorporationCd.onEdit"/>
+          <intramart:iconButton name="icnBtnCorporationCd" top="4" left="429" iconClass="btnIcon btnIconSearch"/>
+          <intramart:readTextBox name="txtBxCorporationName" top="4" left="455" width="443" height="24"/>
+          <intramart:label name="lblCorporateNumber" top="30" left="4" width="173" text="#{FMS.FC.corporateNumber}" cssClass="inputLabelOption"/>
+          <intramart:textBox name="txtBxCorporateNumber" top="30" left="179" width="248" height="24" tabIndex="216" maxlength="13" imeMode="disabled"/>
+          <intramart:label name="lblErmcUserNo" top="56" left="4" width="173" text="#{FMS.FC.ermcUserNo}" cssClass="inputLabelOption"/>
+          <intramart:textBox name="txtBxErmcUserNo" top="56" left="179" width="116" height="24" tabIndex="218" maxlength="9" imeMode="disabled"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew4" top="92" left="4" width="1228" height="86" title="" selected="true">
+          <intramart:label name="lblPaymentDestinationInformation" top="4" left="4" width="173" text="#{FMS.FC.paymentDestinationInformation}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIsSupplier" top="30" left="19" width="158" text="#{FMS.FC.supplierFlag}" required="true"/>
+          <intramart:label name="lblPaymentDestination" top="56" left="19" width="158" text="#{FMS.FC.paymentDestination}" cssClass="inputLabelOption"/>
+          <intramart:radioButton name="rdoBtnSupplierFlgNontarget" top="30" left="179" tabIndex="190" label="#{FMS.FC.nontarget}" group="SupplierFlg" value="false" checked="true"/>
+          <intramart:radioButton name="rdoBtnSupplierFlgTarget" top="30" left="279" tabIndex="200" label="#{FMS.FC.target}" group="SupplierFlg" value="true" checked="false"/>
+          <intramart:textBox name="txtBxPaymentCd" top="56" left="179" width="248" height="24" tabIndex="210" maxlength="20" imeMode="disabled" dialogLayoutXmlFile="fms/fc/dialog/customerSelectDialog/customerSelectDialog.xml" dialogClassName="fms.fc.dialog.customerSelectDialog" dialogCreateParameter="fms.fc.customerMaintenance.entry.txtBxPaymentCd.dialog.createParameter" dialogSelected="fms.fc.customerMaintenance.entry.txtBxPaymentCd.dialog.selected" dialogClosed="fms.fc.customerMaintenance.entry.txtBxPaymentCd.dialog.closed" onEdit="fms.fc.customerMaintenance.entry.txtBxPaymentCd.onEdit"/>
+          <intramart:iconButton name="icnBtnPaymentCd" top="56" left="429" iconClass="btnIcon btnIconSearch"/>
+          <intramart:readTextBox name="txtBxPaymentName" top="56" left="455" width="443" height="24"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew6" top="320" left="4" width="1228" height="112" title="" selected="true">
+          <intramart:label name="lblCustomerControlDepartment" top="4" left="4" width="173" text="#{FMS.FC.customerControlDepartment}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblControlDepartmentEffectiveTerm" top="30" left="19" width="158" text="#{FMS.FC.effectiveTerm}" required="true"/>
+          <intramart:label name="lblControlDepartment" top="56" left="19" width="158" text="#{FMS.FC.controlDepartment}" required="true"/>
+          <intramart:textBox name="txtBxControlDepartmentCd" top="56" left="179" width="248" height="24" tabIndex="280" maxlength="20" imeMode="disabled" dialogLayoutXmlFile="fms/fc/dialog/entryDepartmentSelectDialog/entryDepartmentSelectDialog.xml" dialogClassName="fms.fc.dialog.entryDepartmentSelectDialog" dialogCreateParameter="fms.fc.customerMaintenance.entry.txtBxControlDepartmentCd.dialog.createParameter" dialogSelected="fms.fc.customerMaintenance.entry.txtBxControlDepartmentCd.dialog.selected" dialogClosed="fms.fc.customerMaintenance.entry.txtBxControlDepartmentCd.dialog.closed" onEdit="fms.fc.customerMaintenance.entry.txtBxControlDepartmentCd.onEdit"/>
+          <intramart:iconButton name="icnBtnControlDepartmentCd" top="56" left="429" iconClass="btnIcon btnIconSearch"/>
+          <intramart:readTextBox name="txtBxControlDepartmentName" top="56" left="455" width="443" height="24"/>
+          <intramart:dateTextBox name="dtTxtBxControlDepartmentStartDate" top="30" left="179" width="104" height="24" tabIndex="260" maxlength="8" imeMode="disabled"/>
+          <intramart:label name="lblControlDepartmentEffectiveTermHyphen" top="30" left="312" width="22" cssStyle="text-align:center;" text="#{FMS.FC.fullwidthTilde}"/>
+          <intramart:dateTextBox name="dtTxtBxControlDepartmentEndDate" top="30" left="338" width="104" height="24" tabIndex="270" maxlength="8" imeMode="disabled"/>
+          <intramart:label name="lblControlDepartmentContactPersonnelName" top="82" left="19" width="158" text="#{FMS.FC.contactPersonnel}" required="true"/>
+          <intramart:textBox name="txtBxControlDepartmentContactPersonnelName" top="82" left="179" width="443" height="24" tabIndex="290" maxlength="30" imeMode="active"/>
+        </intramart:contentPane>
+        <intramart:button name="btnControlDepartmentLineFixation" top="434" left="183" width="85" height="24" label="#{FMS.FC.f8LineFix}"/>
+        <intramart:button name="btnControlDepartmentClear" top="434" left="357" width="85" height="24" label="#{FMS.FC.f9Clear}"/>
+        <intramart:button name="btnControlDepartmentSplit" top="434" left="444" width="85" height="24" label="#{FMS.FC.split}"/>
+        <intramart:contentPane name="cntPnNew24" top="462" left="4" width="1228" height="174" title="" selected="true" cssClass="dijitContentPaneNBD">
+          <intramart:itemFileWriteStore name="itmFlWrtStrControlDepartmentResult"/>
+          <intramart:grid name="grdControlDepartmentResult" top="0" left="0" width="1220" height="170">
+            <intramart:structure>
+              <intramart:view width="515" noscroll="true">
+                <intramart:row>
+                  <intramart:cell name="#{FMS.FC.selection}" width="50" height="24" field="selectControlDepartment" noresize="true" formatter="fms.fc.plugin.util.iconPatternFormat" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.startDate}" width="108" height="24" field="cellControlDepartmentStartDate" noresize="true" formatter="maskat.intramart.widget.GridWrapper.datePatternFormat" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.endDate}" width="108" height="24" field="cellControlDepartmentEndDate" noresize="true" formatter="maskat.intramart.widget.GridWrapper.datePatternFormat" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.controlDepartmentCode}" width="248" height="24" field="optnControlDepartmentCd" noresize="true" sortable="false"/>
+                </intramart:row>
+              </intramart:view>
+              <intramart:view width="742" noscroll="false" autoWidth="true">
+                <intramart:row>
+                  <intramart:sanitizeCell name="#{FMS.FC.controlDepartmentName}" width="371" height="24" field="optnControlDepartmentName" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.contactPersonnel}" width="371" height="24" field="cellControlDepartmentContactPersonnelName" noresize="false" sortable="false"/>
+                </intramart:row>
+              </intramart:view>
+            </intramart:structure>
+            <intramart:model query="{cellControlDepartmentStartDate:&apos;*&apos;}" store="itmFlWrtStrControlDepartmentResult"/>
+          </intramart:grid>
+        </intramart:contentPane>
+        <intramart:button name="btnControlDepartmentLineDelete" top="434" left="270" width="85" height="24" label="#{FMS.FC.sf9LineDelete}"/>
+      </intramart:contentPane>
+      <intramart:contentPane name="tabCtnrDeliveryOtherPartyInformation" top="0" left="0" width="0" height="0" title="#{FMS.FC.deliveryOtherParty}">
+        <intramart:contentPane name="cntPnNew23" top="4" left="4" width="1228" height="262" title="" selected="true" cssClass="dijitContentPaneNBD">
+          <intramart:label name="lblDeliveryOtherPartyFaxNumber" top="130" left="0" width="123" text="#{FMS.FC.deliveryOtherPartyFaxNumber}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDeliveryOtherPartyTelephoneNumber" top="104" left="0" width="123" text="#{FMS.FC.deliveryOtherPartyTelephoneNumber}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDeliveryOtherPartyRepresentative" top="78" left="0" width="123" text="#{FMS.FC.deliveryOtherPartyRepresentative}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDeliveryOtherPartyName" top="52" left="0" width="123" text="#{FMS.FC.deliveryOtherPartyName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDeliveryOtherPartyLocaleId" top="26" left="0" width="123" text="#{FMS.FC.localeId}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDeliveryOtherPartyType" top="0" left="0" width="123" text="#{FMS.FC.deliveryOtherPartyType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDeliveryOtherPartyAddress3" top="234" left="0" width="123" text="#{FMS.FC.deliveryOtherPartyAddress3}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDeliveryOtherPartyAddress1" top="182" left="0" width="123" text="#{FMS.FC.deliveryOtherPartyAddress1}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDeliveryOtherPartyAddress2" top="208" left="0" width="123" text="#{FMS.FC.deliveryOtherPartyAddress2}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDeliveryOtherPartyZipCode" top="156" left="0" width="123" text="#{FMS.FC.deliveryOtherPartyZipCode}" cssClass="inputLabelOption"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrDeliveryOtherPartyType"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrDeliveryOtherPartyLocaleId"/>
+          <intramart:filteringSelect name="flrSlctDeliveryOtherPartyType" top="0" left="125" width="105" height="24" tabIndex="1790" store="itmFlWrtStrDeliveryOtherPartyType"/>
+          <intramart:filteringSelect name="flrSlctDeliveryOtherPartyLocaleId" top="26" left="125" width="105" height="24" tabIndex="1820" store="itmFlWrtStrDeliveryOtherPartyLocaleId"/>
+          <intramart:textBox name="txtBxDeliveryOtherPartyAddress3" top="234" left="125" width="878" height="24" tabIndex="1900" maxlength="60" imeMode="active"/>
+          <intramart:textBox name="txtBxDeliveryOtherPartyAddress2" top="208" left="125" width="878" height="24" tabIndex="1890" maxlength="60" imeMode="active"/>
+          <intramart:textBox name="txtBxDeliveryOtherPartyAddress1" top="182" left="125" width="878" height="24" tabIndex="1880" maxlength="60" imeMode="active"/>
+          <intramart:textBox name="txtBxDeliveryOtherPartyZipCode" top="156" left="125" width="128" height="24" tabIndex="1870" maxlength="10" imeMode="disabled"/>
+          <intramart:textBox name="txtBxDeliveryOtherPartyFaxNumber" top="130" left="125" width="248" height="24" tabIndex="1860" maxlength="20" imeMode="disabled"/>
+          <intramart:textBox name="txtBxDeliveryOtherPartyTelephoneNumber" top="104" left="125" width="248" height="24" tabIndex="1850" maxlength="20" imeMode="disabled"/>
+          <intramart:textBox name="txtBxDeliveryOtherPartyName" top="52" left="125" width="886" height="24" tabIndex="1830" maxlength="60" imeMode="active"/>
+          <intramart:textBox name="txtBxDeliveryOtherPartyRepresentative" top="78" left="125" width="443" height="24" tabIndex="1840" maxlength="30" imeMode="active"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew27" top="296" left="4" width="1228" height="340" title="" selected="true" cssClass="dijitContentPaneNBD">
+          <intramart:itemFileWriteStore name="itmFlWrtStrDeliveryOtherPartyLocaleResult"/>
+          <intramart:grid name="grdDeliveryOtherPartyLocaleResult" top="0" left="0" width="1220" height="332">
+            <intramart:structure>
+              <intramart:view width="251" noscroll="true">
+                <intramart:row>
+                  <intramart:cell name="#{FMS.FC.selection}" width="50" height="24" field="selectDeliveryOtherParty" noresize="true" formatter="fms.fc.plugin.util.iconPatternFormat" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.deliveryOtherPartyType}" width="105" height="24" field="optnDeliveryOtherPartyType" noresize="true"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.localeId}" width="95" height="24" field="cellDeliveryOtherPartyLocaleId" noresize="true"/>
+                </intramart:row>
+              </intramart:view>
+              <intramart:view width="2257" noscroll="false" autoWidth="true">
+                <intramart:row>
+                  <intramart:sanitizeCell name="#{FMS.FC.deliveryOtherPartyName}" width="371" height="24" field="cellDeliveryOtherPartyName" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.deliveryOtherPartyRepresentative}" width="371" height="24" field="cellDeliveryOtherPartyRepresentative" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.deliveryOtherPartyZipCode}" width="134" height="24" field="cellDeliveryOtherPartyZipCode" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.deliveryOtherPartyTelephoneNumber}" width="134" height="24" field="cellDeliveryOtherPartyTelephoneNumber" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.deliveryOtherPartyFaxNumber}" width="134" height="24" field="cellDeliveryOtherPartyFaxNumber" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.deliveryOtherPartyAddress1}" width="371" height="24" field="cellDeliveryOtherPartyAddress1" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.deliveryOtherPartyAddress2}" width="371" height="24" field="cellDeliveryOtherPartyAddress2" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.deliveryOtherPartyAddress3}" width="371" height="24" field="cellDeliveryOtherPartyAddress3" noresize="false"/>
+                </intramart:row>
+              </intramart:view>
+            </intramart:structure>
+            <intramart:model query="{cellDeliveryOtherPartyName:&apos;*&apos;}" store="itmFlWrtStrDeliveryOtherPartyLocaleResult"/>
+          </intramart:grid>
+        </intramart:contentPane>
+        <intramart:button name="btnDeliveryOtherPartyLineFixation" top="268" left="129" width="85" height="24" label="#{FMS.FC.f8LineFix}"/>
+        <intramart:button name="btnDeliveryOtherPartyClear" top="268" left="303" width="85" height="24" label="#{FMS.FC.f9Clear}"/>
+        <intramart:button name="btnDeliveryOtherPartyLineDelete" top="268" left="216" width="85" height="24" label="#{FMS.FC.sf9LineDelete}"/>
+      </intramart:contentPane>
+      <intramart:contentPane name="tabCtnrDemandInformation" top="0" left="0" width="0" height="0" title="#{FMS.FC.demand}">
+        <intramart:contentPane name="cntPnNew7" top="4" left="4" width="1228" height="60" title="" selected="true">
+          <intramart:label name="lblDemandInformationDemandFlg" top="4" left="4" width="173" text="#{FMS.FC.demand}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIncomeDestination" top="30" left="4" width="173" text="#{FMS.FC.incomeDestination}" cssClass="inputLabelOption"/>
+          <intramart:readTextBox name="txtBxDemandInformationDemandCd" top="4" left="179" width="248" height="24"/>
+          <intramart:readTextBox name="txtBxDemandInformationDemandName" top="4" left="455" width="443" height="24"/>
+          <intramart:textBox name="txtBxIncomeCd" top="30" left="179" width="248" height="24" tabIndex="300" maxlength="20" imeMode="disabled" dialogLayoutXmlFile="fms/fc/dialog/customerSelectDialog/customerSelectDialog.xml" dialogClassName="fms.fc.dialog.customerSelectDialog" dialogCreateParameter="fms.fc.customerMaintenance.entry.txtBxIncomeCd.dialog.createParameter" dialogSelected="fms.fc.customerMaintenance.entry.txtBxIncomeCd.dialog.selected" dialogClosed="fms.fc.customerMaintenance.entry.txtBxIncomeCd.dialog.closed" onEdit="fms.fc.customerMaintenance.entry.txtBxIncomeCd.onEdit"/>
+          <intramart:iconButton name="icnBtnIncomeCd" top="30" left="429" iconClass="btnIcon btnIconSearch"/>
+          <intramart:readTextBox name="txtBxIncomeName" top="30" left="455" width="443" height="24"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew8" top="66" left="4" width="1228" height="214" title="" selected="true">
+          <intramart:label name="lblInvoice" top="4" left="4" width="173" text="#{FMS.FC.invoice}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDemandTaxHandlingType" top="30" left="15" width="162" text="#{FMS.FC.taxHandlingType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDemandTaxCalculateType" top="56" left="15" width="162" text="#{FMS.FC.taxCalculateType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDemandIndirectTaxRoundType" top="82" left="15" width="162" text="#{FMS.FC.indirectTaxRoundType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblDemandInstrument" top="108" left="15" width="162" text="#{FMS.FC.demandInstrument}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblSlipDescription" top="134" left="15" width="162" text="#{FMS.FC.slipDescription}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblSlipMemo" top="160" left="15" width="162" text="#{FMS.FC.slipTxt}" cssClass="inputLabelOption"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrDemandTaxHandlingType"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrDemandTaxCalculateType"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrDemandIndirectTaxRoundType"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrDemandInstrument"/>
+          <intramart:filteringSelect name="flrSlctDemandTaxHandlingType" top="30" left="179" width="177" height="24" tabIndex="310" store="itmFlWrtStrDemandTaxHandlingType"/>
+          <intramart:filteringSelect name="flrSlctDemandTaxCalculateType" top="56" left="179" width="177" height="24" tabIndex="320" store="itmFlWrtStrDemandTaxCalculateType"/>
+          <intramart:filteringSelect name="flrSlctDemandIndirectTaxRoundType" top="82" left="179" width="177" height="24" tabIndex="330" store="itmFlWrtStrDemandIndirectTaxRoundType"/>
+          <intramart:filteringSelect name="flrSlctDemandInstrument" top="108" left="179" width="177" height="24" tabIndex="335" store="itmFlWrtStrDemandInstrument"/>
+          <intramart:textarea name="txtAreaSlipMemo" top="160" left="179" width="600" height="50" tabIndex="350" readonly="false" imeMode="active" disabled="false"/>
+          <intramart:textBox name="txtBxSlipDescription" top="134" left="179" width="526" height="24" tabIndex="340" maxlength="100"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew9" top="282" left="4" width="1228" height="352" title="" selected="true">
+          <intramart:label name="lblIncomeInformation" top="4" left="4" width="173" text="#{FMS.FC.incomeInformation}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIsAutomaticReconcileTarget" top="30" left="15" width="162" text="#{FMS.FC.automaticReconcileTargetFlag}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIncomeInstrument" top="56" left="15" width="162" text="#{FMS.FC.incomeInstrument}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReconcileKeyType" top="108" left="15" width="162" text="#{FMS.FC.reconcileKeyType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIncomeDestinationFeeBurdenType" top="82" left="15" width="162" text="#{FMS.FC.feeBurdenType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIncomeDestinationClientPersonCode" top="134" left="15" width="162" text="#{FMS.FC.clientPersonCode}" cssClass="inputLabelOption"/>
+          <intramart:radioButton name="rdoBtnAutomaticReconcileTargetFlgNontarget" top="30" left="179" tabIndex="360" label="#{FMS.FC.nontarget}" group="AutomaticReconcileTarget" value="false" checked="true"/>
+          <intramart:radioButton name="rdoBtnAutomaticReconcileTargetFlgTarget" top="30" left="279" tabIndex="370" label="#{FMS.FC.target}" group="AutomaticReconcileTarget" value="true" checked="false"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrIncomeInstrument"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrIncomeDestinationFeeBurdenType"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrReconcileKeyType"/>
+          <intramart:filteringSelect name="flrSlctIncomeInstrument" top="56" left="179" width="250" height="24" tabIndex="380" store="itmFlWrtStrIncomeInstrument"/>
+          <intramart:filteringSelect name="flrSlctIncomeDestinationFeeBurdenType" top="82" left="179" width="250" height="24" tabIndex="390" store="itmFlWrtStrIncomeDestinationFeeBurdenType"/>
+          <intramart:filteringSelect name="flrSlctReconcileKeyType" top="108" left="179" width="250" height="24" tabIndex="400" store="itmFlWrtStrReconcileKeyType"/>
+          <intramart:textBox name="txtBxIncomeDestinationClientPersonCode" top="134" left="179" width="128" height="24" tabIndex="410" maxlength="10" imeMode="disabled"/>
+          <intramart:textBox name="txtBxIncomeDestinationClientPersonName" top="160" left="179" width="630" height="24" tabIndex="420" maxlength="48"/>
+          <intramart:textBox name="txtBxIncomeAccountCd" top="186" left="179" width="68" height="24" tabIndex="430" maxlength="5" imeMode="disabled" dialogLayoutXmlFile="fms/fc/dialog/inhouseaccountSelectDialog/inhouseaccountSelectDialog.xml" dialogClassName="fms.fc.dialog.inhouseaccountSelectDialog" dialogCreateParameter="fms.fc.customerMaintenance.entry.txtBxIncomeAccountCd.dialog.createParameter" dialogSelected="fms.fc.customerMaintenance.entry.txtBxIncomeAccountCd.dialog.selected" dialogClosed="fms.fc.customerMaintenance.entry.txtBxIncomeAccountCd.dialog.closed" onEdit="fms.fc.customerMaintenance.entry.txtBxIncomeAccountCd.onEdit"/>
+          <intramart:label name="lblIncomeDestinationClientPersonName" top="160" left="15" width="162" text="#{FMS.FC.clientPersonName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIncomeAccount" top="186" left="15" width="162" text="#{FMS.FC.incomeAccount}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIncomeDestinationBillIssueType" top="212" left="15" width="162" text="#{FMS.FC.incomeWaySplitType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIncomeDestinationBillIssueLimitAmt" top="238" left="15" width="162" text="#{FMS.FC.incomeLimitAmt}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIncomeDestinationBillIssueProportion" top="264" left="15" width="162" text="#{FMS.FC.incomeWaySplitProportion}" cssClass="inputLabelOption"/>
+          <intramart:iconButton name="icnBtnIncomeAccountCd" top="186" left="249" iconClass="btnIcon btnIconSearch"/>
+          <intramart:readTextBox name="txtBxIncomeAccountName" top="186" left="275" width="443" height="24"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrIncomeDestinationBillIssueType"/>
+          <intramart:filteringSelect name="flrSlctIncomeDestinationBillIssueType" top="212" left="179" width="250" height="24" tabIndex="440" store="itmFlWrtStrIncomeDestinationBillIssueType"/>
+          <intramart:numberTextBox name="nmTxtBxIncomeDestinationBillIssueLimitAmt" top="238" left="179" width="236" height="24" tabIndex="450" maxlength="19" imeMode="disabled"/>
+          <intramart:textBox name="txtBxIncomeDestinationBillIssueProportion" top="264" left="179" width="80" height="24" tabIndex="460" maxlength="6" imeMode="disabled"/>
+          <intramart:label name="lblIncomeDestinationBillIssueProportionPercent" top="264" left="264" text="#{FMS.FC.percent}"/>
+        </intramart:contentPane>
+      </intramart:contentPane>
+      <intramart:contentPane name="tabCtnrDemandSite" top="0" left="0" width="0" height="0" title="#{FMS.FC.demandSite}">
+        <intramart:contentPane name="cntPnNew10" top="4" left="4" width="1228" height="34" title="" selected="true">
+          <intramart:label name="lblDemandSiteHolidayHandlingType" top="4" left="4" width="128" text="#{FMS.FC.siteHolidayHandlingType}" cssClass="inputLabelOption"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrDemandSiteHolidayHandlingType"/>
+          <intramart:filteringSelect name="flrSlctDemandSiteHolidayHandlingType" top="4" left="134" width="177" height="24" tabIndex="470" store="itmFlWrtStrDemandSiteHolidayHandlingType"/>
+          <intramart:label name="lblDemandSiteMonthExceedType" top="4" left="340" width="123" text="#{FMS.FC.siteMonthExceedType}" cssClass="inputLabelOption"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrDemandSiteMonthExceedType"/>
+          <intramart:filteringSelect name="flrSlctDemandSiteMonthExceedType" top="4" left="465" width="177" height="24" tabIndex="480" store="itmFlWrtStrDemandSiteMonthExceedType"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew11" top="40" left="4" width="613" height="190" title="" selected="true">
+          <intramart:label name="lblDemandCutoffDate" top="4" left="4" width="123" text="#{FMS.FC.cutoffDate}" cssClass="inputLabelOption"/>
+          <intramart:radioButton name="rdoBtnDemandCutoffDateSpecifiedWayEveryDay" top="30" left="4" tabIndex="490" label="#{FMS.FC.everyday}" group="DemandCutoffDateSpecifiedWay" value="1" checked="true"/>
+          <intramart:radioButton name="rdoBtnDemandCutoffDateSpecifiedWayEveryWeek" top="56" left="4" tabIndex="500" label="#{FMS.FC.everyWeek}" group="DemandCutoffDateSpecifiedWay" value="2" checked="false"/>
+          <intramart:radioButton name="rdoBtnDemandCutoffDateSpecifiedWayEveryMonthDate" top="82" left="4" tabIndex="510" label="#{FMS.FC.everyMonth}" group="DemandCutoffDateSpecifiedWay" value="3" checked="false"/>
+          <intramart:radioButton name="rdoBtnDemandCutoffDateSpecifiedWayEveryMonthBusinessDays" top="108" left="4" tabIndex="520" label="#{FMS.FC.everyMonthBusinessDays}" group="DemandCutoffDateSpecifiedWay" value="4" checked="false"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrDemandCutoffDateDayWeekType"/>
+          <intramart:filteringSelect name="flrSlctDemandCutoffDateDayWeekType" top="56" left="129" width="105" height="24" tabIndex="530" store="itmFlWrtStrDemandCutoffDateDayWeekType"/>
+          <intramart:textBox name="txtBxDemandCutoffDateMonthDate" top="82" left="129" width="68" height="24" tabIndex="540" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblDemandCutoffDateMonthDate" top="82" left="202" text="#{FMS.FC.date}"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrDemandCutoffDateMonthOutsetEndType"/>
+          <intramart:filteringSelect name="flrSlctDemandCutoffDateMonthOutsetEndType" top="108" left="129" width="105" height="24" tabIndex="550" store="itmFlWrtStrDemandCutoffDateMonthOutsetEndType"/>
+          <intramart:textBox name="txtBxDemandCutoffDateBusinessDaysDateQtty" top="108" left="272" width="68" height="24" tabIndex="560" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblDemandCutoffDateBusinessDaysCalculate" top="108" left="239" text="#{FMS.FC.from}"/>
+          <intramart:label name="lblDemandCutoffDateBusinessDaysDateQtty" top="108" left="346" text="#{FMS.FC.businessDate}"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew12" top="40" left="619" width="613" height="190" title="" selected="true">
+          <intramart:label name="lblIncomeExpectedCalculateBaseDate" top="4" left="4" width="123" text="#{FMS.FC.expectedCalculateBaseDate}" cssClass="inputLabelOption"/>
+          <intramart:radioButton name="rdoBtnIncomeExpectedInitDateSpecifiedWaySameCutoffDateSpecified" top="30" left="4" tabIndex="570" label="#{FMS.FC.sameCutoffDate}" group="DemandIncomeExpectedInitDateSpecifiedWay" value="0" checked="true"/>
+          <intramart:radioButton name="rdoBtnIncomeExpectedInitDateSpecifiedWayDayQttySpecified" top="56" left="4" tabIndex="580" label="#{FMS.FC.dateQtty}" group="DemandIncomeExpectedInitDateSpecifiedWay" value="1" checked="false"/>
+          <intramart:radioButton name="rdoBtnIncomeExpectedInitDateSpecifiedWayBusinessDaysDayQttySpecified" top="82" left="4" tabIndex="590" label="#{FMS.FC.businessDaysDayQtty}" group="DemandIncomeExpectedInitDateSpecifiedWay" value="2" checked="false"/>
+          <intramart:radioButton name="rdoBtnIncomeExpectedInitDateSpecifiedWayWeekQttyDayWeekSpecified" top="108" left="4" tabIndex="600" label="#{FMS.FC.weekQttyDayWeek}" group="DemandIncomeExpectedInitDateSpecifiedWay" value="3" checked="false"/>
+          <intramart:radioButton name="rdoBtnIncomeExpectedInitDateSpecifiedWayMonthQttyDateSpecified" top="134" left="4" tabIndex="610" label="#{FMS.FC.monthQttyDate}" group="DemandIncomeExpectedInitDateSpecifiedWay" value="4" checked="false"/>
+          <intramart:radioButton name="rdoBtnIncomeExpectedInitDateSpecifiedWayMonthQttyBusinessDaysDayQttySpecified" top="160" left="4" tabIndex="620" label="#{FMS.FC.monthQttyBusinessDaysDayQtty}" group="DemandIncomeExpectedInitDateSpecifiedWay" value="5" checked="false"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrIncomeExpectedInitDateDayWeekType"/>
+          <intramart:filteringSelect name="flrSlctIncomeExpectedInitDateDayWeekType" top="108" left="299" width="105" height="24" tabIndex="660" store="itmFlWrtStrIncomeExpectedInitDateDayWeekType"/>
+          <intramart:textBox name="txtBxIncomeExpectedInitDateMonthBusinessDaysDayQtty" top="160" left="442" width="68" height="24" tabIndex="710" maxlength="5" imeMode="disabled"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrIncomeExpectedInitDateMonthOutsetEndType"/>
+          <intramart:filteringSelect name="flrSlctIncomeExpectedInitDateMonthOutsetEndType" top="160" left="299" width="105" height="24" tabIndex="700" store="itmFlWrtStrIncomeExpectedInitDateMonthOutsetEndType"/>
+          <intramart:textBox name="txtBxIncomeExpectedInitDateMonthDate" top="134" left="299" width="68" height="24" tabIndex="680" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblIncomeExpectedInitDateMonthDate" top="134" left="372" text="#{FMS.FC.date}"/>
+          <intramart:label name="lblIncomeExpectedInitDateBusinessDaysCalculate" top="160" left="409" text="#{FMS.FC.from}"/>
+          <intramart:label name="lblIncomeExpectedInitDateMonthBusinessDaysDayQtty" top="160" left="516" text="#{FMS.FC.businessDate}"/>
+          <intramart:textBox name="txtBxIncomeExpectedInitDateQtty" top="56" left="154" width="68" height="24" tabIndex="630" maxlength="5" imeMode="disabled"/>
+          <intramart:textBox name="txtBxIncomeExpectedInitDateBusinessDaysDayQtty" top="82" left="154" width="68" height="24" tabIndex="640" maxlength="5" imeMode="disabled"/>
+          <intramart:textBox name="txtBxIncomeExpectedInitDateWeekQtty" top="108" left="154" width="68" height="24" tabIndex="650" maxlength="5" imeMode="disabled"/>
+          <intramart:textBox name="txtBxIncomeExpectedInitDateMonthQtty" top="134" left="154" width="68" height="24" tabIndex="670" maxlength="5" imeMode="disabled"/>
+          <intramart:textBox name="txtBxIncomeExpectedInitDateMonthBusinessDaysDayMonthQtty" top="160" left="154" width="68" height="24" tabIndex="690" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblIncomeExpectedInitDateQtty" top="56" left="227" text="#{FMS.FC.dateLater}"/>
+          <intramart:label name="lblIncomeExpectedInitDateBusinessDaysDayQtty" top="82" left="227" text="#{FMS.FC.businessDateSiteLater}"/>
+          <intramart:label name="lblIncomeExpectedInitDateWeekQtty" top="108" left="227" text="#{FMS.FC.weekLater}"/>
+          <intramart:label name="lblIncomeExpectedInitDateMonthQtty" top="134" left="227" text="#{FMS.FC.monthLater}"/>
+          <intramart:label name="lblIncomeExpectedInitDateMonthBusinessDaysDayMonthQtty" top="160" left="227" text="#{FMS.FC.monthLater}"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew13" top="232" left="4" width="613" height="164" title="" selected="true">
+          <intramart:label name="lblIncomeExpectedDate" top="4" left="4" width="123" text="#{FMS.FC.incomeExpectedDate}" cssClass="inputLabelOption"/>
+          <intramart:radioButton name="rdoBtnIncomeExpectedDateSpecifiedWayDateQtty" top="30" left="4" tabIndex="720" label="#{FMS.FC.dateQtty}" group="DemandIncomeExpectedDateSpecifiedWay" value="1" checked="true"/>
+          <intramart:radioButton name="rdoBtnIncomeExpectedDateSpecifiedWayBusinessDaysDateQtty" top="56" left="4" tabIndex="730" label="#{FMS.FC.businessDaysDayQtty}" group="DemandIncomeExpectedDateSpecifiedWay" value="2" checked="false"/>
+          <intramart:radioButton name="rdoBtnIncomeExpectedDateSpecifiedWayWeekQttyDayWeekSpecified" top="82" left="4" tabIndex="740" label="#{FMS.FC.weekQttyDayWeek}" group="DemandIncomeExpectedDateSpecifiedWay" value="3" checked="false"/>
+          <intramart:radioButton name="rdoBtnIncomeExpectedDateSpecifiedWay" top="108" left="4" tabIndex="750" label="#{FMS.FC.monthQttyDate}" group="DemandIncomeExpectedDateSpecifiedWay" value="4" checked="false"/>
+          <intramart:radioButton name="rdoBtnIncomeExpectedDateSpecifiedWayMonthQttyBusinessDaysDateQtty" top="134" left="4" tabIndex="760" label="#{FMS.FC.monthQttyBusinessDaysDayQtty}" group="DemandIncomeExpectedDateSpecifiedWay" value="5" checked="false"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrIncomeExpectedDateDayWeekType"/>
+          <intramart:filteringSelect name="flrSlctIncomeExpectedDateDayWeekType" top="82" left="299" width="105" height="24" tabIndex="800" store="itmFlWrtStrIncomeExpectedDateDayWeekType"/>
+          <intramart:textBox name="txtBxIncomeExpectedDateMonthQttyBusinessDaysDateQtty" top="134" left="442" width="68" height="24" tabIndex="850" maxlength="5" imeMode="disabled"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrIncomeExpectedDateMonthOutsetEndType"/>
+          <intramart:filteringSelect name="flrSlctIncomeExpectedDateMonthOutsetEndType" top="134" left="299" width="105" height="24" tabIndex="840" store="itmFlWrtStrIncomeExpectedDateMonthOutsetEndType"/>
+          <intramart:textBox name="txtBxIncomeExpectedDateMonthDate" top="108" left="299" width="68" height="24" tabIndex="820" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblIncomeExpectedDateMonthDate" top="108" left="372" text="#{FMS.FC.date}"/>
+          <intramart:label name="lblIncomeExpectedDateBusinessDaysCalculate" top="134" left="409" text="#{FMS.FC.from}"/>
+          <intramart:label name="lblIncomeExpectedDateMonthQttyBusinessDaysDateQtty" top="134" left="516" text="#{FMS.FC.businessDate}"/>
+          <intramart:textBox name="txtBxIncomeExpectedDateDateQtty" top="30" left="154" width="68" height="24" tabIndex="770" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblIncomeExpectedDateDateQtty" top="30" left="227" text="#{FMS.FC.dateLater}"/>
+          <intramart:textBox name="txtBxIncomeExpectedDateBusinessDaysDateQtty" top="56" left="154" width="68" height="24" tabIndex="780" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblIncomeExpectedDateBusinessDaysDateQtty" top="56" left="227" text="#{FMS.FC.businessDateSiteLater}"/>
+          <intramart:textBox name="txtBxIncomeExpectedDateWeekQtty" top="82" left="154" width="68" height="24" tabIndex="790" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblIncomeExpectedDateWeekQtty" top="82" left="227" text="#{FMS.FC.weekLater}"/>
+          <intramart:textBox name="txtBxIncomeExpectedDateMonthQtty" top="108" left="154" width="68" height="24" tabIndex="810" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblIncomeExpectedDateMonthQtty" top="108" left="227" text="#{FMS.FC.monthLater}"/>
+          <intramart:textBox name="txtBxIncomeExpectedDateMonthQttyBusinessDaysMonthQtty" top="134" left="154" width="68" height="24" tabIndex="830" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblIncomeExpectedDateMonthQttyBusinessDaysMonthQtty" top="134" left="227" text="#{FMS.FC.monthLater}"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew14" top="232" left="619" width="613" height="164" title="" selected="true">
+          <intramart:label name="lblIncomeSettlementDate" top="4" left="4" width="123" text="#{FMS.FC.settlementDate}" cssClass="inputLabelOption"/>
+          <intramart:radioButton name="rdoBtnIncomeSettlementDateSpecifiedWayDateQtty" top="30" left="4" tabIndex="860" label="#{FMS.FC.dateQtty}" group="DemandIncomeSettlementDateSpecifiedWay" value="1" checked="true"/>
+          <intramart:radioButton name="rdoBtnIncomeSettlementDateSpecifiedWayMonthQttyDate" top="56" left="4" tabIndex="870" label="#{FMS.FC.monthQttyDate}" group="DemandIncomeSettlementDateSpecifiedWay" value="2" checked="false"/>
+          <intramart:textBox name="txtBxIncomeSettlementDateQtty" top="30" left="129" width="68" height="24" tabIndex="880" maxlength="5" imeMode="disabled"/>
+          <intramart:textBox name="txtBxIncomeSettlementMonthQtty" top="56" left="129" width="68" height="24" tabIndex="890" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblIncomeSettlementDateQtty" top="30" left="202" text="#{FMS.FC.dateLater}"/>
+          <intramart:label name="lblIncomeSettlementMonthQtty" top="56" left="202" text="#{FMS.FC.monthLater}"/>
+          <intramart:textBox name="txtBxIncomeSettlementMonthDate" top="56" left="274" width="68" height="24" tabIndex="900" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblIncomeSettlementMonthDate" top="56" left="347" text="#{FMS.FC.date}"/>
+        </intramart:contentPane>
+        <intramart:button name="btnDemandSiteLineFixation" top="398" left="133" width="85" height="24" label="#{FMS.FC.f8LineFix}"/>
+        <intramart:button name="btnDemandSiteLineDelete" top="398" left="220" width="85" height="24" label="#{FMS.FC.sf9LineDelete}"/>
+        <intramart:button name="btnDemandSiteClear" top="398" left="307" width="85" height="24" label="#{FMS.FC.f9Clear}"/>
+        <intramart:contentPane name="cntPnNew25" top="426" left="4" width="1228" height="210" title="" selected="true" cssClass="dijitContentPaneNBD">
+          <intramart:itemFileWriteStore name="itmFlWrtStrDemandSiteResult"/>
+          <intramart:grid name="grdDemandSiteResult" top="0" left="0" width="1220" height="202">
+            <intramart:structure>
+              <intramart:view width="51" noscroll="true">
+                <intramart:row>
+                  <intramart:cell name="#{FMS.FC.selection}" width="50" height="24" field="selectDemandSite" noresize="true" formatter="fms.fc.plugin.util.iconPatternFormat" sortable="false"/>
+                </intramart:row>
+              </intramart:view>
+              <intramart:view width="1210" noscroll="false" autoWidth="true">
+                <intramart:row>
+                  <intramart:sanitizeCell name="#{FMS.FC.siteHolidayHandlingType}" width="153" height="24" field="cellDemandSiteHolidayHandlingType" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.siteMonthExceedType}" width="153" height="24" field="cellDemandSiteMonthExceedType" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.cutoffDate}" width="226" height="24" field="optnDemandCutoffDate" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.expectedCalculateBaseDate}" width="226" height="24" field="cellIncomeExpectedInitDate" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.incomeExpectedDate}" width="226" height="24" field="optnIncomeExpectedDate" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.settlementDate}" width="226" height="24" field="cellIncomeSettlementDate" noresize="false" sortable="false"/>
+                </intramart:row>
+              </intramart:view>
+            </intramart:structure>
+            <intramart:model query="{cellIncomeSettlementDate:&apos;*&apos;}" store="itmFlWrtStrDemandSiteResult"/>
+          </intramart:grid>
+        </intramart:contentPane>
+      </intramart:contentPane>
+      <intramart:contentPane name="tabCtnrPaymentDestinationInformation" top="0" left="0" width="0" height="0" title="#{FMS.FC.paymentDestination}">
+        <intramart:contentPane name="cntPnNew20" top="4" left="4" width="1228" height="632" title="" selected="true" cssClass="dijitContentPaneNBD">
+          <intramart:label name="lblPaymentDestinationInformationPaymentDestination" top="0" left="0" width="230" text="#{FMS.FC.paymentDestination}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIsOverseasRemittance" top="26" left="0" width="230" text="#{FMS.FC.overseasRemittanceTargetFlag}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblApRegradePayment" top="208" left="0" width="230" text="#{FMS.FC.debtChangeDisbursementOtherParty}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblBillIssueCompanyBankAccount" top="156" left="0" width="230" text="#{FMS.FC.billIssueCompanyBankAccount}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblPaymentCompanyBankAccount" top="130" left="0" width="230" text="#{FMS.FC.paymentCompanyBankAccount}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblFeeBurdenType" top="104" left="0" width="230" text="#{FMS.FC.feeBurdenType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblTransferType" top="78" left="0" width="230" text="#{FMS.FC.transferType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblPaymentInstrument" top="52" left="0" width="230" text="#{FMS.FC.paymentInstrument}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblPaymentIndirectTaxRoundType" top="390" left="0" width="230" text="#{FMS.FC.indirectTaxRoundType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblPaymentDestinationTaxCalculateType" top="364" left="0" width="230" text="#{FMS.FC.taxCalculateType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblPaymentDestinationTaxHandlingType" top="338" left="0" width="230" text="#{FMS.FC.taxHandlingType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblPaymentDestinationBillIssueProportion" top="286" left="0" width="230" text="#{FMS.FC.paymentWaySplitProportion}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblPaymentDestinationBillIssueLimitAmt" top="260" left="0" width="230" text="#{FMS.FC.paymentLimitAmt}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblPaymentDestinationBillIssueType" top="234" left="0" width="230" text="#{FMS.FC.paymentWaySplitType}" cssClass="inputLabelOption"/>
+          <intramart:readTextBox name="txtBxPaymentDestinationInformationPaymentCd" top="0" left="232" width="248" height="24"/>
+          <intramart:readTextBox name="txtBxPaymentDestinationInformationPaymentName" top="0" left="510" width="443" height="24"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrFeeBurdenType"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentInstrument"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrTransferType"/>
+          <intramart:filteringSelect name="flrSlctFeeBurdenType" top="104" left="232" width="250" height="24" tabIndex="950" store="itmFlWrtStrFeeBurdenType"/>
+          <intramart:filteringSelect name="flrSlctPaymentInstrument" top="52" left="232" width="250" height="24" tabIndex="930" store="itmFlWrtStrPaymentInstrument"/>
+          <intramart:filteringSelect name="flrSlctTransferType" top="78" left="232" width="250" height="24" tabIndex="940" store="itmFlWrtStrTransferType"/>
+          <intramart:radioButton name="rdoBtnOverseasRemittanceTargetFlgNontarget" top="26" left="232" tabIndex="910" label="#{FMS.FC.nontarget}" group="OverseasRemittanceTargetFlg" value="false" checked="true"/>
+          <intramart:radioButton name="rdoBtnOverseasRemittanceTargetFlgTarget" top="26" left="332" tabIndex="920" label="#{FMS.FC.target}" group="OverseasRemittanceTargetFlg" value="true" checked="false"/>
+          <intramart:textBox name="txtBxPaymentCompanyBankAccountCd" top="130" left="232" width="248" height="24" tabIndex="960" maxlength="5" imeMode="disabled" dialogClassName="fms.fc.dialog.inhouseaccountSelectDialog" dialogCreateParameter="fms.fc.customerMaintenance.entry.txtBxPaymentCompanyBankAccountCd.dialog.createParameter" dialogSelected="fms.fc.customerMaintenance.entry.txtBxPaymentCompanyBankAccountCd.dialog.selected" dialogClosed="fms.fc.customerMaintenance.entry.txtBxPaymentCompanyBankAccountCd.dialog.closed" onEdit="fms.fc.customerMaintenance.entry.txtBxPaymentCompanyBankAccountCd.onEdit"/>
+          <intramart:iconButton name="icnBtnPaymentCompanyBankAccountCd" top="130" left="482" iconClass="btnIcon btnIconSearch"/>
+          <intramart:readTextBox name="txtBxPaymentCompanyBankAccountName" top="130" left="508" width="443" height="24"/>
+          <intramart:textBox name="txtBxBillIssueCompanyBankAccountCd" top="156" left="232" width="248" height="24" tabIndex="970" maxlength="5" imeMode="disabled" dialogClassName="fms.fc.dialog.inhouseaccountSelectDialog" dialogCreateParameter="fms.fc.customerMaintenance.entry.txtBxBillIssueCompanyBankAccountCd.dialog.createParameter" dialogSelected="fms.fc.customerMaintenance.entry.txtBxBillIssueCompanyBankAccountCd.dialog.selected" dialogClosed="fms.fc.customerMaintenance.entry.txtBxBillIssueCompanyBankAccountCd.dialog.closed" onEdit="fms.fc.customerMaintenance.entry.txtBxBillIssueCompanyBankAccountCd.onEdit"/>
+          <intramart:iconButton name="icnBtnBillIssueCompanyBankAccountCd" top="156" left="482" iconClass="btnIcon btnIconSearch"/>
+          <intramart:readTextBox name="txtBxBillIssueCompanyBankAccountName" top="156" left="508" width="443" height="24"/>
+          <intramart:textBox name="txtBxApRegradePaymentCd" top="208" left="232" width="248" height="24" tabIndex="980" maxlength="20" imeMode="disabled" dialogClassName="fms.fc.dialog.customerSelectDialog" dialogCreateParameter="fms.fc.customerMaintenance.entry.txtBxApRegradePaymentCd.dialog.createParameter" dialogSelected="fms.fc.customerMaintenance.entry.txtBxApRegradePaymentCd.dialog.selected" dialogClosed="fms.fc.customerMaintenance.entry.txtBxApRegradePaymentCd.dialog.closed" onEdit="fms.fc.customerMaintenance.entry.txtBxApRegradePaymentCd.onEdit"/>
+          <intramart:iconButton name="icnBtnApRegradePaymentCd" top="208" left="482" iconClass="btnIcon btnIconSearch"/>
+          <intramart:readTextBox name="txtBxApRegradePaymentName" top="208" left="508" width="443" height="24"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentDestinationBillIssueType"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentDestinationTaxCalculateType"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentDestinationTaxHandlingType"/>
+          <intramart:filteringSelect name="flrSlctPaymentDestinationBillIssueType" top="234" left="232" width="250" height="24" tabIndex="990" store="itmFlWrtStrPaymentDestinationBillIssueType"/>
+          <intramart:filteringSelect name="flrSlctPaymentDestinationTaxCalculateType" top="364" left="232" width="177" height="24" tabIndex="1030" store="itmFlWrtStrPaymentDestinationTaxCalculateType"/>
+          <intramart:filteringSelect name="flrSlctPaymentDestinationTaxHandlingType" top="338" left="232" width="177" height="24" tabIndex="1020" store="itmFlWrtStrPaymentDestinationTaxHandlingType"/>
+          <intramart:numberTextBox name="nmTxtBxPaymentDestinationBillIssueLimitAmt" top="260" left="232" width="236" height="24" tabIndex="1000" maxlength="19" imeMode="disabled"/>
+          <intramart:textBox name="txtBxPaymentDestinationBillIssueProportion" top="286" left="232" width="80" height="24" tabIndex="1010" maxlength="6" imeMode="disabled"/>
+          <intramart:label name="lblPaymentDestinationBillIssuePercent" top="286" left="317" text="#{FMS.FC.percent}"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentIndirectTaxRoundType"/>
+          <intramart:filteringSelect name="flrSlctPaymentIndirectTaxRoundType" top="390" left="232" width="177" height="24" tabIndex="1040" store="itmFlWrtStrPaymentIndirectTaxRoundType"/>
+          <intramart:label name="lblSubWayRuleType" top="312" left="0" width="230" text="#{FMS.FC.subWayRuleType}" cssClass="inputLabelOption"/>
+          <intramart:filteringSelect name="flrSlctSubWayRuleType" top="312" left="232" width="467" height="24" tabIndex="1015" store="itmFlWrtStrSubWayRuleType"/>
+          <intramart:label name="lblErmcPyGnrtCmpnyBankAcc" top="182" left="0" width="230" text="#{FMS.FC.ermcPyGnrtCmpnyBankAcc}" cssClass="inputLabelOption"/>
+          <intramart:textBox name="txtBxErmcPyGnrtCmpnyBankAccCd" top="182" left="232" width="248" height="24" tabIndex="975" maxlength="5" imeMode="disabled" dialogClassName="fms.fc.dialog.inhouseaccountSelectDialog" dialogCreateParameter="fms.fc.customerMaintenance.entry.txtBxErmcPyGnrtCmpnyBankAccCd.dialog.createParameter" dialogSelected="fms.fc.customerMaintenance.entry.txtBxErmcPyGnrtCmpnyBankAccCd.dialog.onSelected" dialogClosed="fms.fc.customerMaintenance.entry.txtBxErmcPyGnrtCmpnyBankAccCd.dialog.onClosed" onEdit="fms.fc.customerMaintenance.entry.txtBxErmcPyGnrtCmpnyBankAccCd.onEdit"/>
+          <intramart:iconButton name="icnBtnErmcPyGnrtCmpnyBankAccCd" top="182" left="482" iconClass="btnIcon btnIconSearch"/>
+          <intramart:readTextBox name="txtBxErmcPyGnrtCmpnyBankAccName" top="182" left="508" width="443" height="24" maxlength="30"/>
+        </intramart:contentPane>
+      </intramart:contentPane>
+      <intramart:contentPane name="tabCtnrPaymentSite" top="0" left="0" width="0" height="0" title="#{FMS.FC.paymentSite}">
+        <intramart:contentPane name="cntPnNew15" top="4" left="4" width="1228" height="34" title="" selected="true">
+          <intramart:label name="lblPaymentSiteHolidayHandlingType" top="4" left="4" width="128" text="#{FMS.FC.siteHolidayHandlingType}" cssClass="inputLabelOption"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentSiteHolidayHandlingType"/>
+          <intramart:filteringSelect name="flrSlctPaymentSiteHolidayHandlingType" top="4" left="134" width="177" height="24" tabIndex="1350" store="itmFlWrtStrPaymentSiteHolidayHandlingType"/>
+          <intramart:label name="lblPaymentSiteMonthExceedType" top="4" left="340" width="123" text="#{FMS.FC.siteMonthExceedType}" cssClass="inputLabelOption"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentSiteMonthExceedType"/>
+          <intramart:filteringSelect name="flrSlctPaymentSiteMonthExceedType" top="4" left="465" width="177" height="24" tabIndex="1360" store="itmFlWrtStrPaymentSiteMonthExceedType"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew16" top="40" left="4" width="613" height="190" title="" selected="true">
+          <intramart:label name="lblPaymentCutoffDate" top="4" left="4" width="123" text="#{FMS.FC.cutoffDate}" cssClass="inputLabelOption"/>
+          <intramart:radioButton name="rdoBtnPaymentCutoffDateSpecifiedWayEveryDay" top="30" left="4" tabIndex="1370" label="#{FMS.FC.everyday}" group="PaymentCutoffDateSpecifiedWay" value="1" checked="true"/>
+          <intramart:radioButton name="rdoBtnPaymentCutoffDateSpecifiedWayEveryWeek" top="56" left="4" tabIndex="1380" label="#{FMS.FC.everyWeek}" group="PaymentCutoffDateSpecifiedWay" value="2" checked="false"/>
+          <intramart:radioButton name="rdoBtnPaymentCutoffDateSpecifiedWayEveryMonthDate" top="82" left="4" tabIndex="1390" label="#{FMS.FC.everyMonth}" group="PaymentCutoffDateSpecifiedWay" value="3" checked="false"/>
+          <intramart:radioButton name="rdoBtnPaymentCutoffDateSpecifiedWayEveryMonthBusinessDays" top="108" left="4" tabIndex="1400" label="#{FMS.FC.everyMonthBusinessDays}" group="PaymentCutoffDateSpecifiedWay" value="4" checked="false"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentCutoffDateDayWeekType"/>
+          <intramart:filteringSelect name="flrSlctPaymentCutoffDateDayWeekType" top="56" left="129" width="105" height="24" tabIndex="1410" store="itmFlWrtStrPaymentCutoffDateDayWeekType"/>
+          <intramart:textBox name="txtBxPaymentCutoffDateMonthDate" top="82" left="129" width="68" height="24" tabIndex="1420" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblPaymentCutoffDateMonthDate" top="82" left="202" text="#{FMS.FC.date}"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentCutoffDateMonthOutsetEndType"/>
+          <intramart:filteringSelect name="flrSlctPaymentCutoffDateMonthOutsetEndType" top="108" left="129" width="105" height="24" tabIndex="1430" store="itmFlWrtStrPaymentCutoffDateMonthOutsetEndType"/>
+          <intramart:textBox name="txtBxPaymentCutoffDateBusinessDaysDateQtty" top="108" left="272" width="68" height="24" tabIndex="1440" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblPaymentCutoffDateBusinessDaysCalculate" top="108" left="239" text="#{FMS.FC.from}"/>
+          <intramart:label name="lblPaymentCutoffDateBusinessDaysDateQtty" top="108" left="346" text="#{FMS.FC.businessDate}"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew17" top="40" left="619" width="613" height="190" title="" selected="true">
+          <intramart:label name="lblPaymentExpectedCalculateBaseDate" top="4" left="4" width="123" text="#{FMS.FC.expectedCalculateBaseDate}" cssClass="inputLabelOption"/>
+          <intramart:radioButton name="rdoBtnPaymentExpectedInitDateSpecifiedWaySameCutoffDateSpecified" top="30" left="4" tabIndex="1450" label="#{FMS.FC.sameCutoffDate}" group="PaymentExpectedInitDateSpecifiedWay" value="0" checked="true"/>
+          <intramart:radioButton name="rdoBtnPaymentExpectedInitDateSpecifiedWayDayQttySpecified" top="56" left="4" tabIndex="1460" label="#{FMS.FC.dateQtty}" group="PaymentExpectedInitDateSpecifiedWay" value="1" checked="false"/>
+          <intramart:radioButton name="rdoBtnPaymentExpectedInitDateSpecifiedWayBusinessDaysDayQttySpecified" top="82" left="4" tabIndex="1470" label="#{FMS.FC.businessDaysDayQtty}" group="PaymentExpectedInitDateSpecifiedWay" value="2" checked="false"/>
+          <intramart:radioButton name="rdoBtnPaymentExpectedInitDateSpecifiedWayWeekQttyDayWeekSpecified" top="108" left="4" tabIndex="1480" label="#{FMS.FC.weekQttyDayWeek}" group="PaymentExpectedInitDateSpecifiedWay" value="3" checked="false"/>
+          <intramart:radioButton name="rdoBtnPaymentExpectedInitDateSpecifiedWayMonthQttyDateSpecified" top="134" left="4" tabIndex="1490" label="#{FMS.FC.monthQttyDate}" group="PaymentExpectedInitDateSpecifiedWay" value="4" checked="false"/>
+          <intramart:radioButton name="rdoBtnPaymentExpectedInitDateSpecifiedWayMonthQttyBusinessDaysDayQttySpecified" top="160" left="4" tabIndex="1500" label="#{FMS.FC.monthQttyBusinessDaysDayQtty}" group="PaymentExpectedInitDateSpecifiedWay" value="5" checked="false"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentExpectedInitDateDayWeekType"/>
+          <intramart:filteringSelect name="flrSlctPaymentExpectedInitDateDayWeekType" top="108" left="299" width="105" height="24" tabIndex="1540" store="itmFlWrtStrPaymentExpectedInitDateDayWeekType"/>
+          <intramart:textBox name="txtBxPaymentExpectedInitDateMonthBusinessDaysDayQtty" top="160" left="442" width="68" height="24" tabIndex="1590" maxlength="5" imeMode="disabled"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentExpectedInitDateMonthOutsetEndType"/>
+          <intramart:filteringSelect name="flrSlctPaymentExpectedInitDateMonthOutsetEndType" top="160" left="299" width="105" height="24" tabIndex="1580" store="itmFlWrtStrPaymentExpectedInitDateMonthOutsetEndType"/>
+          <intramart:textBox name="txtBxPaymentExpectedInitDateMonthDate" top="134" left="299" width="68" height="24" tabIndex="1560" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblPaymentExpectedInitDateMonthDate" top="134" left="372" text="#{FMS.FC.date}"/>
+          <intramart:label name="lblPaymentExpectedInitDateBusinessDaysCalculate" top="160" left="409" text="#{FMS.FC.from}"/>
+          <intramart:label name="lblPaymentExpectedInitDateMonthBusinessDaysDayQtty" top="160" left="516" text="#{FMS.FC.businessDate}"/>
+          <intramart:textBox name="txtBxPaymentExpectedInitDateQtty" top="56" left="154" width="68" height="24" tabIndex="1510" maxlength="5" imeMode="disabled"/>
+          <intramart:textBox name="txtBxPaymentExpectedInitDateBusinessDaysDayQtty" top="82" left="154" width="68" height="24" tabIndex="1520" maxlength="5" imeMode="disabled"/>
+          <intramart:textBox name="txtBxPaymentExpectedInitDateWeekQtty" top="108" left="154" width="68" height="24" tabIndex="1530" maxlength="5" imeMode="disabled"/>
+          <intramart:textBox name="txtBxPaymentExpectedInitDateMonthQtty" top="134" left="154" width="68" height="24" tabIndex="1550" maxlength="5" imeMode="disabled"/>
+          <intramart:textBox name="txtBxPaymentExpectedInitDateMonthBusinessDaysDayMonthQtty" top="160" left="154" width="68" height="24" tabIndex="1570" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblPaymentExpectedInitDateQtty" top="56" left="227" text="#{FMS.FC.dateLater}"/>
+          <intramart:label name="lblPaymentExpectedInitDateBusinessDaysDayQtty" top="82" left="227" text="#{FMS.FC.businessDateSiteLater}"/>
+          <intramart:label name="lblPaymentExpectedInitDateWeekQtty" top="108" left="227" text="#{FMS.FC.weekLater}"/>
+          <intramart:label name="lblPaymentExpectedInitDateMonthQtty" top="134" left="227" text="#{FMS.FC.monthLater}"/>
+          <intramart:label name="lblPaymentExpectedInitDateMonthBusinessDaysDayMonthQtty" top="160" left="227" text="#{FMS.FC.monthLater}"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew18" top="232" left="4" width="613" height="164" title="" selected="true">
+          <intramart:label name="lblPaymentExpectedDate" top="4" left="4" width="123" text="#{FMS.FC.paymentExpectedDate}" cssClass="inputLabelOption"/>
+          <intramart:radioButton name="rdoBtnPaymentExpectedDateSpecifiedWayDateQtty" top="30" left="4" tabIndex="1600" label="#{FMS.FC.dateQtty}" group="PaymentIncomeExpectedDateSpecifiedWay" value="1" checked="true"/>
+          <intramart:radioButton name="rdoBtnPaymentExpectedDateSpecifiedWayBusinessDaysDateDateQtty" top="56" left="4" tabIndex="1610" label="#{FMS.FC.businessDaysDayQtty}" group="PaymentIncomeExpectedDateSpecifiedWay" value="2" checked="false"/>
+          <intramart:radioButton name="rdoBtnPaymentExpectedDateSpecifiedWayWeekQttyDayWeekSpecified" top="82" left="4" tabIndex="1620" label="#{FMS.FC.weekQttyDayWeek}" group="PaymentIncomeExpectedDateSpecifiedWay" value="3" checked="false"/>
+          <intramart:radioButton name="rdoBtnPaymentExpectedDateSpecifiedWayMonthQttyDateSpecified" top="108" left="4" tabIndex="1630" label="#{FMS.FC.monthQttyDate}" group="PaymentIncomeExpectedDateSpecifiedWay" value="4" checked="false"/>
+          <intramart:radioButton name="rdoBtnPaymentExpectedDateSpecifiedWayMonthQttyBusinessDaysDateDateQtty" top="134" left="4" tabIndex="1640" label="#{FMS.FC.monthQttyBusinessDaysDayQtty}" group="PaymentIncomeExpectedDateSpecifiedWay" value="5" checked="false"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentExpectedDateDayWeekType"/>
+          <intramart:filteringSelect name="flrSlctPaymentExpectedDateDayWeekType" top="82" left="299" width="105" height="24" tabIndex="1680" store="itmFlWrtStrPaymentExpectedDateDayWeekType"/>
+          <intramart:textBox name="txtBxPaymentExpectedDateMonthBusinessDaysDateQtty" top="134" left="442" width="68" height="24" tabIndex="1730" maxlength="5" imeMode="disabled"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentExpectedDateMonthOutsetEndType"/>
+          <intramart:filteringSelect name="flrSlctPaymentExpectedDateMonthOutsetEndType" top="134" left="299" width="105" height="24" tabIndex="1720" store="itmFlWrtStrPaymentExpectedDateMonthOutsetEndType"/>
+          <intramart:textBox name="txtBxPaymentExpectedDateMonthDate" top="108" left="299" width="68" height="24" tabIndex="1700" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblPaymentExpectedDateMonthDate" top="108" left="372" text="#{FMS.FC.date}"/>
+          <intramart:label name="lblPaymentExpectedDateBusinessDaysCalculate" top="134" left="409" text="#{FMS.FC.from}"/>
+          <intramart:label name="lblPaymentExpectedDateMonthBusinessDaysDateQtty" top="134" left="516" text="#{FMS.FC.businessDate}"/>
+          <intramart:textBox name="txtBxPaymentExpectedDateDateQtty" top="30" left="154" width="68" height="24" tabIndex="1650" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblPaymentExpectedDateDateQtty" top="30" left="227" text="#{FMS.FC.dateLater}"/>
+          <intramart:textBox name="txtBxPaymentExpectedDateBusinessDaysDateDateQtty" top="56" left="154" width="68" height="24" tabIndex="1660" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblPaymentExpectedDateBusinessDaysDateDateQtty" top="56" left="227" text="#{FMS.FC.businessDateSiteLater}"/>
+          <intramart:textBox name="txtBxPaymentExpectedDateWeekQtty" top="82" left="154" width="68" height="24" tabIndex="1670" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblPaymentExpectedDateWeekQtty" top="82" left="227" text="#{FMS.FC.weekLater}"/>
+          <intramart:textBox name="txtBxPaymentExpectedDateMonthQtty" top="108" left="154" width="68" height="24" tabIndex="1690" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblPaymentExpectedDateMonthQtty" top="108" left="227" text="#{FMS.FC.monthLater}"/>
+          <intramart:textBox name="txtBxPaymentExpectedDateMonthBusinessDaysMonthQtty" top="134" left="154" width="68" height="24" tabIndex="1710" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblPaymentExpectedDateMonthBusinessDaysMonthQtty" top="134" left="227" text="#{FMS.FC.monthLater}"/>
+        </intramart:contentPane>
+        <intramart:contentPane name="cntPnNew19" top="232" left="619" width="613" height="164" title="" selected="true">
+          <intramart:label name="lblPaymentSettlementDate" top="4" left="4" width="123" text="#{FMS.FC.settlementDate}" cssClass="inputLabelOption"/>
+          <intramart:radioButton name="rdoBtnPaymentSettlementDateSpecifiedWayDateQtty" top="30" left="4" tabIndex="1740" label="#{FMS.FC.dateQtty}" group="PaymentSettlementDateSpecifiedWay" value="1" checked="true"/>
+          <intramart:radioButton name="rdoBtnPaymentSettlementDateSpecifiedWayMonthQttyDateSpecified" top="56" left="4" tabIndex="1750" label="#{FMS.FC.monthQttyDate}" group="PaymentSettlementDateSpecifiedWay" value="2" checked="false"/>
+          <intramart:textBox name="txtBxPaymentSettlementDateDateQtty" top="30" left="110" width="68" height="24" tabIndex="1760" maxlength="5" imeMode="disabled"/>
+          <intramart:textBox name="txtBxPaymentSettlementDateMonthQtty" top="56" left="110" width="68" height="24" tabIndex="1770" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblPaymentSettlementDateDateQtty" top="30" left="183" text="#{FMS.FC.dateLater}"/>
+          <intramart:label name="lblPaymentSettlementDateMonthQtty" top="56" left="183" text="#{FMS.FC.monthLater}"/>
+          <intramart:textBox name="txtBxPaymentSettlementMonthDate" top="56" left="255" width="68" height="24" tabIndex="1780" maxlength="5" imeMode="disabled"/>
+          <intramart:label name="lblPaymentSettlementMonthDate" top="56" left="328" text="#{FMS.FC.date}"/>
+        </intramart:contentPane>
+        <intramart:button name="btnPaymentSiteLineFixation" top="398" left="133" width="85" height="24" label="#{FMS.FC.f8LineFix}"/>
+        <intramart:button name="btnPaymentSiteLineDelete" top="398" left="220" width="85" height="24" label="#{FMS.FC.sf9LineDelete}"/>
+        <intramart:button name="btnPaymentSiteLineClear" top="398" left="307" width="85" height="24" label="#{FMS.FC.f9Clear}"/>
+        <intramart:contentPane name="cntPnNew26" top="426" left="4" width="1228" height="210" title="" selected="true" cssClass="dijitContentPaneNBD">
+          <intramart:itemFileWriteStore name="itmFlWrtStrPaymentSiteResult"/>
+          <intramart:grid name="grdPaymentSiteResult" top="0" left="0" width="1220" height="202">
+            <intramart:structure>
+              <intramart:view width="51" noscroll="true">
+                <intramart:row>
+                  <intramart:cell name="#{FMS.FC.selection}" width="50" height="24" field="selectPaymentSite" noresize="true" formatter="fms.fc.plugin.util.iconPatternFormat" sortable="false"/>
+                </intramart:row>
+              </intramart:view>
+              <intramart:view width="1210" noscroll="false" autoWidth="true">
+                <intramart:row>
+                  <intramart:sanitizeCell name="#{FMS.FC.siteHolidayHandlingType}" width="153" height="24" field="cellPaymentSiteHolidayHandlingType" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.siteMonthExceedType}" width="153" height="24" field="cellPaymentSiteMonthExceedType" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.cutoffDate}" width="226" height="24" field="cellPaymentCutoffDate" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.expectedCalculateBaseDate}" width="226" height="24" field="cellPaymentExpectedInitDate" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.paymentExpectedDate}" width="226" height="24" field="cellPaymentExpectedDate" noresize="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.settlementDate}" width="226" height="24" field="cellPaymentSettlementDate" noresize="false"/>
+                </intramart:row>
+              </intramart:view>
+            </intramart:structure>
+            <intramart:model query="{cellPaymentSettlementDate:&apos;*&apos;}" store="itmFlWrtStrPaymentSiteResult"/>
+          </intramart:grid>
+        </intramart:contentPane>
+      </intramart:contentPane>
+      <intramart:contentPane name="tabCtnrCustomerBankAccountInformation" top="0" left="0" width="0" height="0" title="#{FMS.FC.customerBankAccount}">
+        <intramart:contentPane name="cntPnNew21" top="4" left="4" width="1228" height="210" title="" selected="true" cssClass="dijitContentPaneNBD">
+          <intramart:label name="lblCustomerBankAccntNominee" top="182" left="0" width="123" text="#{FMS.FC.bankAccntNominee}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblCustomerBankAccountNo" top="156" left="0" width="123" text="#{FMS.FC.bankAccountNo}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblCustomerBankAccountDepositClass" top="130" left="0" width="123" text="#{FMS.FC.depositClass}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblCustomerBankAccountBranch" top="104" left="0" width="123" text="#{FMS.FC.branch}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblCustomerBankAccountBank" top="78" left="0" width="123" text="#{FMS.FC.bank}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblCustomerBankAccountDeleteFlg" top="26" left="0" width="123" text="#{FMS.FC.deleteFlg}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblCustomerBankAccountEffectiveTerm" top="0" left="0" width="123" text="#{FMS.FC.effectiveTerm}" cssClass="inputLabelOption"/>
+          <intramart:dateTextBox name="dtTxtBxCustomerBankAccountStartDate" top="0" left="125" width="104" height="24" tabIndex="1050" maxlength="8" imeMode="disabled"/>
+          <intramart:dateTextBox name="dtTxtBxCustomerBankAccountEndDate" top="0" left="284" width="104" height="24" tabIndex="1060" maxlength="8" imeMode="disabled"/>
+          <intramart:label name="lblCustomerBankAccountEffectiveTermHyphen" top="0" left="258" width="22" cssStyle="text-align:center;" text="#{FMS.FC.fullwidthTilde}"/>
+          <intramart:radioButton name="rdoBtnCustomerBankAccountDeleteFlgActive" top="26" left="125" tabIndex="1070" label="#{FMS.FC.active}" group="CustomerBankAccountDeleteFlg" value="false" checked="true"/>
+          <intramart:radioButton name="rdoBtnCustomerBankAccountDeleteFlgInactive" top="26" left="225" tabIndex="1080" label="#{FMS.FC.inactive}" group="CustomerBankAccountDeleteFlg" value="true" checked="false"/>
+          <intramart:checkBox name="chkBxMainBankAccount" top="52" left="125" tabIndex="1090" label="#{FMS.FC.mainBankAccount}" checked="false"/>
+          <intramart:checkBox name="chkBxVirtualBankAccount" top="52" left="225" tabIndex="1095" label="#{FMS.FC.virtualDebitBankAccount}" checked="false"/>
+          <intramart:textBox name="txtBxCustomerBankAccountBankCd" top="78" left="125" width="56" height="24" tabIndex="1100" maxlength="4" imeMode="disabled" dialogLayoutXmlFile="fms/fc/dialog/bankSelectDialog/bankSelectDialog.xml" dialogClassName="fms.fc.dialog.bankSelectDialog" dialogCreateParameter="fms.fc.customerMaintenance.entry.txtBxCustomerBankAccountBankCd.dialog.createParameter" dialogSelected="fms.fc.customerMaintenance.entry.txtBxCustomerBankAccountBankCd.dialog.onSelected" dialogClosed="fms.fc.customerMaintenance.entry.txtBxCustomerBankAccountBankCd.dialog.onClosed" onEdit="fms.fc.customerMaintenance.entry.txtBxCustomerBankAccountBankCd.onEdit"/>
+          <intramart:iconButton name="icnBtnCustomerBankAccountBankCd" top="78" left="183" iconClass="btnIcon btnIconSearch"/>
+          <intramart:readTextBox name="txtBxCustomerBankAccountBankName" top="78" left="209" width="443" height="24"/>
+          <intramart:textBox name="txtBxCustomerBankAccountBranchCd" top="104" left="125" width="56" height="24" tabIndex="1110" maxlength="3" imeMode="disabled" dialogLayoutXmlFile="fms/fc/dialog/bankBranchSearchSelectDialog/bankBranchSearchSelectDialog.xml" dialogClassName="fms.fc.dialog.bankBranchSearchSelectDialog" dialogCreateParameter="fms.fc.customerMaintenance.entry.txtBxCustomerBankAccountBranchCd.dialog.createParameter" dialogSelected="fms.fc.customerMaintenance.entry.txtBxCustomerBankAccountBranchCd.dialog.onSelected" dialogClosed="fms.fc.customerMaintenance.entry.txtBxCustomerBankAccountBranchCd.dialog.onClosed" onEdit="fms.fc.customerMaintenance.entry.txtBxCustomerBankAccountBranchCd.onEdit"/>
+          <intramart:iconButton name="icnBtnCustomerBankAccountBranchCd" top="104" left="183" iconClass="btnIcon btnIconSearch"/>
+          <intramart:readTextBox name="txtBxCustomerBankAccountBranchName" top="104" left="209" width="443" height="24"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrCustomerBankAccountDepositClass"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrCustomerBankAccountCurrency"/>
+          <intramart:filteringSelect name="flrSlctCustomerBankAccountDepositClass" top="130" left="125" width="160" height="24" tabIndex="1120" store="itmFlWrtStrCustomerBankAccountDepositClass"/>
+          <intramart:filteringSelect name="flrSlctCustomerBankAccountCurrency" top="130" left="365" width="160" height="24" tabIndex="1130" store="itmFlWrtStrCustomerBankAccountCurrency"/>
+          <intramart:label name="lblCustomerBankAccountCurrency" top="130" left="310" width="53" text="#{FMS.FC.currency}" cssClass="inputLabelOption"/>
+          <intramart:textBox name="txtBxCustomerBankAccountNo" top="156" left="125" width="92" height="24" tabIndex="1140" maxlength="7" imeMode="disabled"/>
+          <intramart:textBox name="txtBxCustomerBankAccntNominee" top="182" left="125" width="443" height="24" tabIndex="1150" maxlength="30" imeMode="active"/>
+        </intramart:contentPane>
+        <intramart:button name="btnCustomerBankAccountLineFixation" top="216" left="129" width="85" height="24" label="#{FMS.FC.f8LineFix}"/>
+        <intramart:button name="btnCustomerBankAccountClear" top="216" left="303" width="85" height="24" label="#{FMS.FC.f9Clear}"/>
+        <intramart:button name="btnCustomerBankAccountSplit" top="216" left="390" width="85" height="24" label="#{FMS.FC.split}"/>
+        <intramart:contentPane name="cntPnNew28" top="244" left="4" width="1228" height="392" title="" selected="true" cssClass="dijitContentPaneNBD">
+          <intramart:itemFileWriteStore name="itmFlWrtStrCustomerBankAccountResult"/>
+          <intramart:grid name="grdCustomerBankAccountResult" top="0" left="0" width="1220" height="384">
+            <intramart:structure>
+              <intramart:view width="455" noscroll="true">
+                <intramart:row>
+                  <intramart:cell name="#{FMS.FC.selection}" width="50" height="24" field="selectCustomerAccount" noresize="true" formatter="fms.fc.plugin.util.iconPatternFormat" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.customerBankAccountId}" width="188" height="24" field="cellCustomerAccountId" noresize="true" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.startDate}" width="108" height="24" field="cellCustomerBankAccountStartDate" noresize="true" formatter="maskat.intramart.widget.GridWrapper.datePatternFormat" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.endDate}" width="108" height="24" field="cellCustomerBankAccountEndDate" noresize="true" formatter="maskat.intramart.widget.GridWrapper.datePatternFormat" sortable="false"/>
+                </intramart:row>
+              </intramart:view>
+              <intramart:view width="1015" noscroll="false" autoWidth="true">
+                <intramart:row>
+                  <intramart:sanitizeCell name="#{FMS.FC.deleteFlg}" width="81" height="24" field="cellCustomerAccountDeleteFlg" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.mainBankAccount}" width="66" height="24" cellStyles="text-align:center;" field="cellCustomerBankAccountMainBankAccount" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.virtualDebitBankAccount}" width="95" height="24" cellStyles="text-align:center;" field="cellVirtualBankAccount" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.bank}" width="81" height="24" field="cellCustomerBankAccountBank" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.branch}" width="81" height="24" field="cellCustomerBankAccountBranch" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.depositClass}" width="81" height="24" field="cellCustomerBankAccountDepositClass" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.currency}" width="81" height="24" field="cellCustomerAccountCurrency" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.bankAccountNo}" width="78" height="24" field="cellCustomerBankAccountNo" noresize="false" sortable="false"/>
+                  <intramart:sanitizeCell name="#{FMS.FC.bankAccntNominee}" width="371" height="24" field="cellCustomerBankAccntNominee" noresize="false" sortable="false"/>
+                </intramart:row>
+              </intramart:view>
+            </intramart:structure>
+            <intramart:model query="{cellCustomerBankAccountMainBankAccount:&apos;*&apos;}" store="itmFlWrtStrCustomerBankAccountResult"/>
+          </intramart:grid>
+        </intramart:contentPane>
+        <intramart:button name="btnCustomerBankAccountLineDelete" top="216" left="216" width="85" height="24" label="#{FMS.FC.sf9LineDelete}"/>
+      </intramart:contentPane>
+      <intramart:contentPane name="tabCtnrOverseasRemittanceInformation" top="0" left="0" width="0" height="0" title="#{FMS.FC.mtOverseasRemittance}">
+        <intramart:contentPane name="cntPnNew22" top="4" left="4" width="1228" height="632" title="" selected="true" cssClass="dijitContentPaneNBD">
+          <intramart:label name="lblOverseasRemittanceMessage" top="416" left="0" width="168" text="#{FMS.FC.mtMessage}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblOverseasRemittanceClientPersonName" top="390" left="0" width="168" text="#{FMS.FC.mtClientPersonName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblCustomerReferenceNo" top="364" left="0" width="168" text="#{FMS.FC.mtCustomerReferenceNo}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblOverseasRemittanceAim" top="338" left="0" width="168" text="#{FMS.FC.mtRemittanceAim}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblGlobalBalanceItem" top="312" left="0" width="168" text="#{FMS.FC.mtGlobalBalanceItem}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblQuotationClass" top="286" left="0" width="168" text="#{FMS.FC.mtQuotationType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblOverseasRemittanceCurrency" top="260" left="0" width="168" text="#{FMS.FC.mtRemittanceCurrency}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblYenCurrencyValueTargetFlg" top="234" left="0" width="168" text="#{FMS.FC.mtYenCurrencyValueTargetFlag}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblThroughBankAddress" top="208" left="0" width="168" text="#{FMS.FC.mtThroughBankAdress}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblThroughBankBranchName" top="182" left="0" width="168" text="#{FMS.FC.mtThroughBankBranchName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblThroughBankName" top="156" left="0" width="168" text="#{FMS.FC.mtThroughBankName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIncomingBankAccountNo" top="130" left="0" width="168" text="#{FMS.FC.mtIncomingBankAccountNo}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIncomingBankAddress" top="104" left="0" width="168" text="#{FMS.FC.mtIncomingBankAdress}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIncomingBankBranchName" top="78" left="0" width="168" text="#{FMS.FC.mtIncomingBankBranchName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblIncomingBankName" top="52" left="0" width="168" text="#{FMS.FC.mtIncomingBankName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblBeneficiaryAddress" top="26" left="0" width="168" text="#{FMS.FC.mtBeneficiaryAddress}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblBeneficiaryName" top="0" left="0" width="168" text="#{FMS.FC.mtBeneficiaryName}" cssClass="inputLabelOption"/>
+          <intramart:textBox name="txtBxOverseasRemittanceClientPersonName" top="390" left="170" width="488" height="24" tabIndex="1330" maxlength="40" imeMode="disabled"/>
+          <intramart:textBox name="txtBxCustomerReferenceNo" top="364" left="170" width="240" height="24" tabIndex="1320" maxlength="16" imeMode="active"/>
+          <intramart:textBox name="txtBxOverseasRemittanceAim" top="338" left="170" width="327" height="24" tabIndex="1310" maxlength="22" imeMode="active"/>
+          <intramart:textBox name="txtBxGlobalBalanceItem" top="312" left="170" width="56" height="24" tabIndex="1290" maxlength="4" imeMode="disabled"/>
+          <intramart:textBox name="txtBxThroughBankAddress" top="208" left="170" width="848" height="24" tabIndex="1240" maxlength="70" imeMode="disabled"/>
+          <intramart:textBox name="txtBxThroughBankBranchName" top="182" left="170" width="428" height="24" tabIndex="1230" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtBxThroughBankName" top="156" left="170" width="428" height="24" tabIndex="1220" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtBxIncomingBankAccountNo" top="130" left="170" width="416" height="24" tabIndex="1210" maxlength="34" imeMode="disabled"/>
+          <intramart:textBox name="txtBxIncomingBankAddress" top="104" left="170" width="848" height="24" tabIndex="1200" maxlength="70" imeMode="disabled"/>
+          <intramart:textBox name="txtBxIncomingBankName" top="52" left="170" width="428" height="24" tabIndex="1180" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtBxIncomingBankBranchName" top="78" left="170" width="428" height="24" tabIndex="1190" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtBxBeneficiaryAddress" top="26" left="170" width="848" height="24" tabIndex="1170" maxlength="70" imeMode="disabled"/>
+          <intramart:textBox name="txtBxBeneficiaryName" top="0" left="170" width="848" height="24" tabIndex="1160" maxlength="70" imeMode="disabled"/>
+          <intramart:radioButton name="rdoBtnYenCurrencyValueFlgNontarget" top="234" left="170" tabIndex="1250" label="#{FMS.FC.nontarget}" group="YenCurrencyValueFlg" value="false" checked="true"/>
+          <intramart:radioButton name="rdoBtnYenCurrencyValueFlgTarget" top="234" left="270" tabIndex="1260" label="#{FMS.FC.target}" group="YenCurrencyValueFlg" value="true" checked="false"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrOverseasRemittanceCurrency"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrQuotationClass"/>
+          <intramart:filteringSelect name="flrSlctOverseasRemittanceCurrency" top="260" left="170" width="177" height="24" tabIndex="1270" store="itmFlWrtStrOverseasRemittanceCurrency"/>
+          <intramart:filteringSelect name="flrSlctQuotationClass" top="286" left="170" width="177" height="24" tabIndex="1280" store="itmFlWrtStrQuotationClass"/>
+          <intramart:textBox name="txtBxOverseasRemittanceMessage" top="416" left="170" width="848" height="24" tabIndex="1340" maxlength="140" imeMode="disabled"/>
+        </intramart:contentPane>
+      </intramart:contentPane>
+      <intramart:contentPane name="tabCtnrMxOverseasRemittanceInformation" top="0" left="0" width="0" height="940" title="#{FMS.FC.overseasRemittance}">
+        <intramart:contentPane name="cntPnrMxOverseasRemittanceInformation" top="4" left="0" width="0" height="930" title="" selected="true" cssClass="dijitContentPaneNBD">
+          <intramart:label name="lblMxBeneficiaryName" top="4" left="4" width="211" text="#{FMS.FC.beneficiaryName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxBeneficiaryCountry" top="30" left="4" width="211" text="#{FMS.FC.beneficiaryCountry}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxBeneficiaryCountrySubDivision" top="56" left="4" width="211" text="#{FMS.FC.beneficiaryCountrySubDivision}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxBeneficiaryDistrictName" top="82" left="4" width="211" text="#{FMS.FC.beneficiaryDistrictName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxBeneficiaryTownLocationName" top="108" left="4" width="211" text="#{FMS.FC.beneficiaryTownLocationName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxBeneficiaryTownName" top="134" left="4" width="211" text="#{FMS.FC.beneficiaryTownName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxBeneficiaryPostCode" top="160" left="4" width="211" text="#{FMS.FC.beneficiaryPostCode}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxBeneficiaryRoom" top="186" left="4" width="211" text="#{FMS.FC.beneficiaryRoom}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxBeneficiaryFloor" top="212" left="4" width="211" text="#{FMS.FC.beneficiaryFloor}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxBeneficiaryBuildingName" top="238" left="4" width="211" text="#{FMS.FC.beneficiaryBuildingName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxBeneficiaryBuildingNumber" top="264" left="4" width="211" text="#{FMS.FC.beneficiaryBuildingNumber}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxBeneficiaryStreetName" top="290" left="4" width="211" text="#{FMS.FC.beneficiaryStreetName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxIncomingBankId" top="316" left="4" width="211" text="#{FMS.FC.incomingBankId}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxIncomingBankName" top="342" left="4" width="211" text="#{FMS.FC.incomingBankName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxIncomingBankCountry" top="368" left="4" width="211" text="#{FMS.FC.incomingBankCountry}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxIncomingBankTownName" top="394" left="4" width="211" text="#{FMS.FC.incomingBankTownName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxBeneficiaryBankAccountId" top="420" left="4" width="211" text="#{FMS.FC.beneficiaryBankAccountId}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxThroughBankId" top="446" left="4" width="211" text="#{FMS.FC.throughBankId}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxThroughBankName" top="472" left="4" width="211" text="#{FMS.FC.throughBankName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxThroughBankCountry" top="498" left="4" width="211" text="#{FMS.FC.throughBankCountry}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxThroughBankTownName" top="524" left="4" width="211" text="#{FMS.FC.throughBankTownName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxYenCurrencyValueTargetFlg" top="550" left="4" width="211" text="#{FMS.FC.yenCurrencyValueTargetFlag}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxOverseasRemittanceCurrency" top="576" left="4" width="211" text="#{FMS.FC.remittanceCurrency}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblRemittanceFeeBurdenType" top="602" left="4" width="211" text="#{FMS.FC.remittanceFeeBurdenType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxQuotationClass" top="628" left="4" width="211" text="#{FMS.FC.quotationType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxTradeType" top="654" left="4" width="211" text="#{FMS.FC.tradeType}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxInfOrgn" top="680" left="4" width="211" text="#{FMS.FC.infOrgn}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxInfLoad" top="706" left="4" width="211" text="#{FMS.FC.infLoad}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxInfDest" top="732" left="4" width="211" text="#{FMS.FC.infDest}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxGlobalBalanceItem" top="758" left="4" width="211" text="#{FMS.FC.globalBalanceItem}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxInfItem" top="784" left="4" width="211" text="#{FMS.FC.infItem}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxOverseasRemittanceAim" top="810" left="4" width="211" text="#{FMS.FC.remittanceAim}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxCustomerReferenceNo" top="836" left="4" width="211" text="#{FMS.FC.customerReferenceNo}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxOverseasRemittanceClientPersonName" top="862" left="4" width="211" text="#{FMS.FC.clientPersonName}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblMxOverseasRemittanceMessage" top="888" left="4" width="211" text="#{FMS.FC.message}" cssClass="inputLabelOption"/>
+          <intramart:textBox name="txtBxMxBeneficiaryName"  top="4" left="213" width="355" height="24" tabIndex="2210" maxlength="140" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxBeneficiaryCountry" top="30" left="213" width="32" height="24" tabIndex="2220" maxlength="2" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxBeneficiaryCountrySubDivision" top="56" left="213" width="428" height="24" tabIndex="2230" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxBeneficiaryDistrictName" top="82" left="213" width="428" height="24" tabIndex="2240" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxBeneficiaryTownLocationName" top="108" left="213" width="428" height="24" tabIndex="2250" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxBeneficiaryTownName" top="134" left="213" width="428" height="24" tabIndex="2260" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxBeneficiaryPostCode" top="160" left="213" width="200" height="24" tabIndex="2270" maxlength="16" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxBeneficiaryRoom" top="186" left="213" width="848" height="24" tabIndex="2280" maxlength="70" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxBeneficiaryFloor" top="212" left="213" width="848" height="24" tabIndex="2290" maxlength="70" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxBeneficiaryBuildingName" top="238" left="213" width="355" height="24" tabIndex="2300" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxBeneficiaryBuildingNumber" top="264" left="213" width="200" height="24" tabIndex="2310" maxlength="16" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxBeneficiaryStreetName" top="290" left="213" width="848" height="24" tabIndex="2320" maxlength="70" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxIncomingBankId" top="316" left="213" width="428" height="24" tabIndex="2330" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxIncomingBankName" top="342" left="213" width="355" height="24" tabIndex="2340" maxlength="140" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxIncomingBankCountry" top="368" left="213" width="32" height="24" tabIndex="2350" maxlength="2" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxIncomingBankTownName" top="394" left="213" width="355" height="24" tabIndex="2360" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtMxBxBeneficiaryBankAccountId" top="420" left="213" width="428" height="24" tabIndex="2370" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtMxBxThroughBankId" top="446" left="213" width="428" height="24" tabIndex="2380" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxThroughBankName" top="472" left="213" width="355" height="24" tabIndex="2390" maxlength="140" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxThroughBankCountry" top="498" left="213" width="32" height="24" tabIndex="2400" maxlength="2" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxThroughBankTownName" top="524" left="213" width="355" height="24" tabIndex="2410" maxlength="35" imeMode="disabled"/>
+          <intramart:radioButton name="rdoBtnMxYenCurrencyValueFlgNontarget" top="550" left="213" tabIndex="2420" label="#{FMS.FC.nontarget}" group="MxYenCurrencyValueFlg" value="false" checked="true"/>
+          <intramart:radioButton name="rdoBtnMxYenCurrencyValueFlgTarget" top="550" left="313" tabIndex="2430" label="#{FMS.FC.target}" group="MxYenCurrencyValueFlg" value="true" checked="false"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrMxOverseasRemittanceCurrency"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrRemittanceFeeBurdenType"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrMxQuotationClass"/>
+          <intramart:itemFileWriteStore name="itmFlWrtStrMxTradeType"/>
+          <intramart:filteringSelect name="flrSlctMxOverseasRemittanceCurrency" top="576" left="213" width="177" height="24" tabIndex="2440" store="itmFlWrtStrMxOverseasRemittanceCurrency"/>
+          <intramart:filteringSelect name="flrSlctRemittanceFeeBurdenType" top="602" left="213" width="177" height="24" tabIndex="2450" store="itmFlWrtStrRemittanceFeeBurdenType"/>
+          <intramart:filteringSelect name="flrSlctMxQuotationClass" top="628" left="213" width="217" height="24" tabIndex="2460" store="itmFlWrtStrMxQuotationClass"/>
+          <intramart:filteringSelect name="flrMxTradeType" top="654" left="213" width="86" height="24" tabIndex="2470" store="itmFlWrtStrMxTradeType"/>
+          <intramart:textBox name="txtBxMxInfOrgn" top="680" left="213" width="368" height="24" tabIndex="2480" maxlength="30" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxInfLoad" top="706" left="213" width="368" height="24" tabIndex="2490" maxlength="30" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxInfDest" top="732" left="213" width="368" height="24" tabIndex="2500" maxlength="30" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxGlobalBalanceItem" top="758" left="213" width="45" height="24" tabIndex="2510" maxlength="4" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxInfItem" top="784" left="213" width="368" height="24" tabIndex="2520" maxlength="30" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxOverseasRemittanceAim" top="810" left="213" width="355" height="24" tabIndex="2530" maxlength="35" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxCustomerReferenceNo" top="836" left="213" width="165" height="24" tabIndex="2540" maxlength="16" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxOverseasRemittanceClientPersonName" top="862" left="213" width="526" height="24" tabIndex="2550" maxlength="140" imeMode="disabled"/>
+          <intramart:textBox name="txtBxMxOverseasRemittanceMessage" top="888" left="213" width="705" height="24" tabIndex="2560" maxlength="140" imeMode="disabled"/>
+        </intramart:contentPane>
+      </intramart:contentPane>
+      <intramart:contentPane name="tabCtnReserveItemInformation" top="0" left="0" width="0" height="810" title="#{FMS.FC.reserveItem}">
+        <intramart:contentPane name="cntPnReserveItemInformation" top="4" left="0" width="0" height="800" title="" selected="true" cssClass="dijitContentPaneNBD">
+          <intramart:label name="lblReserveItem1" top="4" left="4" width="123" text="#{FMS.FC.reserveItem1}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem2" top="30" left="4" width="123" text="#{FMS.FC.reserveItem2}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem3" top="56" left="4" width="123" text="#{FMS.FC.reserveItem3}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem4" top="82" left="4" width="123" text="#{FMS.FC.reserveItem4}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem5" top="108" left="4" width="123" text="#{FMS.FC.reserveItem5}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem6" top="134" left="4" width="123" text="#{FMS.FC.reserveItem6}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem7" top="160" left="4" width="123" text="#{FMS.FC.reserveItem7}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem8" top="186" left="4" width="123" text="#{FMS.FC.reserveItem8}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem9" top="212" left="4" width="123" text="#{FMS.FC.reserveItem9}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem10" top="238" left="4" width="123" text="#{FMS.FC.reserveItem10}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem11" top="264" left="4" width="123" text="#{FMS.FC.reserveItem11}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem12" top="290" left="4" width="123" text="#{FMS.FC.reserveItem12}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem13" top="316" left="4" width="123" text="#{FMS.FC.reserveItem13}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem14" top="342" left="4" width="123" text="#{FMS.FC.reserveItem14}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem15" top="368" left="4" width="123" text="#{FMS.FC.reserveItem15}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem16" top="394" left="4" width="123" text="#{FMS.FC.reserveItem16}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem17" top="420" left="4" width="123" text="#{FMS.FC.reserveItem17}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem18" top="446" left="4" width="123" text="#{FMS.FC.reserveItem18}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem19" top="472" left="4" width="123" text="#{FMS.FC.reserveItem19}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem20" top="498" left="4" width="123" text="#{FMS.FC.reserveItem20}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem21" top="524" left="4" width="123" text="#{FMS.FC.reserveItem21}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem22" top="550" left="4" width="123" text="#{FMS.FC.reserveItem22}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem23" top="576" left="4" width="123" text="#{FMS.FC.reserveItem23}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem24" top="602" left="4" width="123" text="#{FMS.FC.reserveItem24}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem25" top="628" left="4" width="123" text="#{FMS.FC.reserveItem25}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem26" top="654" left="4" width="123" text="#{FMS.FC.reserveItem26}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem27" top="680" left="4" width="123" text="#{FMS.FC.reserveItem27}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem28" top="706" left="4" width="123" text="#{FMS.FC.reserveItem28}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem29" top="732" left="4" width="123" text="#{FMS.FC.reserveItem29}" cssClass="inputLabelOption"/>
+          <intramart:label name="lblReserveItem30" top="758" left="4" width="123" text="#{FMS.FC.reserveItem30}" cssClass="inputLabelOption"/>
+          <intramart:textBox name="txtBxReserveItem1" top="4" left="129" width="248" height="24" tabIndex="1910" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem2" top="30" left="129" width="248" height="24" tabIndex="1920" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem3" top="56" left="129" width="248" height="24" tabIndex="1930" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem4" top="82" left="129" width="248" height="24" tabIndex="1940" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem5" top="108" left="129" width="248" height="24" tabIndex="1950" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem6" top="134" left="129" width="248" height="24" tabIndex="1960" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem7" top="160" left="129" width="248" height="24" tabIndex="1970" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem8" top="186" left="129" width="248" height="24" tabIndex="1980" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem9" top="212" left="129" width="248" height="24" tabIndex="1990" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem10" top="238" left="129" width="248" height="24" tabIndex="2000" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem11" top="264" left="129" width="248" height="24" tabIndex="2010" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem12" top="290" left="129" width="248" height="24" tabIndex="2020" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem13" top="316" left="129" width="248" height="24" tabIndex="2030" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem14" top="342" left="129" width="248" height="24" tabIndex="2040" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem15" top="368" left="129" width="248" height="24" tabIndex="2050" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem16" top="394" left="129" width="248" height="24" tabIndex="2060" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem17" top="420" left="129" width="248" height="24" tabIndex="2070" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem18" top="446" left="129" width="248" height="24" tabIndex="2080" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem19" top="472" left="129" width="248" height="24" tabIndex="2090" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem20" top="498" left="129" width="248" height="24" tabIndex="2100" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem21" top="524" left="129" width="248" height="24" tabIndex="2110" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem22" top="550" left="129" width="248" height="24" tabIndex="2120" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem23" top="576" left="129" width="248" height="24" tabIndex="2130" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem24" top="602" left="129" width="248" height="24" tabIndex="2140" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem25" top="628" left="129" width="248" height="24" tabIndex="2150" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem26" top="654" left="129" width="248" height="24" tabIndex="2160" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem27" top="680" left="129" width="248" height="24" tabIndex="2170" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem28" top="706" left="129" width="248" height="24" tabIndex="2180" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem29" top="732" left="129" width="248" height="24" tabIndex="2190" maxlength="600" imeMode="active"/>
+          <intramart:textBox name="txtBxReserveItem30" top="758" left="129" width="248" height="24" tabIndex="2200" maxlength="600" imeMode="active"/>
+        </intramart:contentPane>
+      </intramart:contentPane>
+    </intramart:tabContainer>
+  </layout>
+</layoutDef>

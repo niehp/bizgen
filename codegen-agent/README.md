@@ -247,7 +247,7 @@ SQL 生成与 Java flowGen 使用同一套路：确定性前置 → 模型用 fu
 | 2 | 模型 + tool | 用 `list_tables` / `load_table_schema` 取表结构、`translate_terms` 取日英对訳、`lookup_variable` 取变量，然后生成 SQL（`sql-flow-02-generate`）；工具调用预算 4 次，最后一轮代码侧禁用工具强制输出 SQL |
 | 3 | 代码 | 写盘，并记录模型实际读过的表用于人工审核（`04-write-sql`） |
 
-- 表结构：一表一 md，放在 `spec/schema`（由 `path.specRoot` 派生），**子目录也递归读取**，见 `spec/schema/受注.md`、`spec/schema/顧客.md`；`md/schema` 不再使用，模板见 `md/template/table-schema.md`。外层仍用简单表名（如 `受注`）引用；不同子目录出现同名表名会明确报错，需用相对路径（如 `order/受注`）区分
+- 表结构：一表一 md，放在 `spec/schema`（由 `path.specRoot` 派生），**子目录也递归读取**，见 `spec/schema/受注.md`、`spec/schema/顧客.md`；`md/schema` 不再使用，模板见 `md/template/table-schema.md`。外层仍用简单表名（如 `受注`）引用；不同子目录出现同名表名时按相对路径升序取**第一个**（确定性，不报错），想指定具体文件可用相对路径（如 `order/受注`）
 - SQL 功能 md 模板见 `md/template/sql-feature.md`；`sql-gen` 也支持 `--fields "受注.受注ID,顧客.顧客名"`
 - flow prompt：`md/prompt/sql-flow.md`（知识全部由模型 tool 获取，不再静态注入表结构）；旧的 `select-sql.md`（支持多表 JOIN）、`update-sql.md`、`delete-sql.md` 仍保留供 `preview` 与旧链路使用
 - 只把 SQL 中用到的表结构喂给模型：模型自己按需要调用 `load_table_schema`，超过 `gen.maxTables` 时工具报错而非静默截断

@@ -1,26 +1,41 @@
 {
   "meta": {
-    "generatedAt": "2026-11-25T13:26:28.664Z",
+    "generatedAt": "2026-12-02T13:26:39.597Z",
     "sourceFiles": [
       {
-        "file": "bindingConfiguration_maskat.txt",
+        "file": "bindingConfiguration_intramarta-all.json",
+        "bytes": 81686,
+        "definitions": 53,
+        "nsPrefix": "intramart",
+        "namespaceURI": "http://intra_mart.co.jp/maskat/1.0.0"
+      },
+      {
+        "file": "bindingConfiguration_maskat.json",
         "bytes": 985,
-        "definitions": 5
+        "definitions": 5,
+        "nsPrefix": "maskat",
+        "namespaceURI": ""
       },
       {
-        "file": "bindingConfiguration_event.txt",
+        "file": "bindingConfiguration_event.json",
         "bytes": 9638,
-        "definitions": 21
+        "definitions": 21,
+        "nsPrefix": "event",
+        "namespaceURI": ""
       },
       {
-        "file": "bindingConfiguration_intramart.txt",
-        "bytes": 81620,
-        "definitions": 53
+        "file": "bindingConfiguration_intramartx.json",
+        "bytes": 45452,
+        "definitions": 25,
+        "nsPrefix": "intramartx",
+        "namespaceURI": "http://biz-integral.com/intramartx/2.0.0"
       },
       {
-        "file": "bindingConfiguration_intramartx.txt",
-        "bytes": 45362,
-        "definitions": 25
+        "file": "bindingConfiguration_intramart.json",
+        "bytes": 63929,
+        "definitions": 35,
+        "nsPrefix": "intramart",
+        "namespaceURI": "http://intra_mart.co.jp/maskat/1.0.0"
       }
     ],
     "tagCount": 85,
@@ -45,6 +60,23 @@
         ]
       }
     },
+    "namespace": {
+      "prefix": "intramart",
+      "uri": "http://intra_mart.co.jp/maskat/1.0.0",
+      "source": "bindingConfiguration_intramarta-all.json"
+    },
+    "namespaces": [
+      {
+        "prefix": "intramart",
+        "uri": "http://intra_mart.co.jp/maskat/1.0.0",
+        "source": "bindingConfiguration_intramarta-all.json"
+      },
+      {
+        "prefix": "intramartx",
+        "uri": "http://biz-integral.com/intramartx/2.0.0",
+        "source": "bindingConfiguration_intramartx.json"
+      }
+    ],
     "eventStructure": {
       "root": "eventDef",
       "children": [
@@ -98,18 +130,16 @@
       "label": "单行文本",
       "control": "input",
       "tag": "textBox",
-      "className": "maskat.intramartx.widget.TextBoxWrapper",
+      "className": "maskat.intramart.widget.TextBoxWrapper",
       "attrs": {
-        "maxlength": "100",
-        "field": ""
+        "maxlength": "100"
       },
       "spec": {
         "requiredAttributes": [
           "top",
           "left",
           "name",
-          "maxlength",
-          "field"
+          "maxlength"
         ],
         "attributeNames": [
           "top",
@@ -143,16 +173,9 @@
           "dialogClosed",
           "keybindEnabled",
           "onEdit",
+          "onEditEventType",
           "caret",
-          "triggerEventIfEmpty",
-          "styleFormatter",
-          "field",
-          "sequence",
-          "scaleWidth",
-          "minWidth",
-          "maxWidth",
-          "fieldGroup",
-          "delaySelectInputText"
+          "triggerEventIfEmpty"
         ],
         "eventAttributes": [
           "validating_leave",
@@ -161,7 +184,7 @@
           "dialogSelected",
           "dialogClosed",
           "onEdit",
-          "styleFormatter"
+          "onEditEventType"
         ],
         "defaults": {
           "cssStyle": "",
@@ -176,18 +199,13 @@
           "intermediateChanges": false,
           "tabIndex": 0,
           "imeMode": "auto",
-          "validating_leave": "maskat.lang.EmptyFunction",
-          "validating_previous": "maskat.lang.EmptyFunction",
           "useDefaultOnErrorTele": true,
           "keybindEnabled": false,
           "caret": "select",
-          "triggerEventIfEmpty": false,
-          "sequence": 0,
-          "scaleWidth": "1",
-          "delaySelectInputText": "delaySelectInputText.toJSON"
+          "triggerEventIfEmpty": false
         },
         "children": [],
-        "source": "bindingConfiguration_intramartx.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": true
@@ -197,18 +215,16 @@
       "label": "数值输入",
       "control": "input",
       "tag": "numberTextBox",
-      "className": "maskat.intramartx.widget.NumberTextBoxWrapper",
+      "className": "maskat.intramart.widget.NumberTextBoxWrapper",
       "attrs": {
-        "maxlength": "100",
-        "field": ""
+        "maxlength": "100"
       },
       "spec": {
         "requiredAttributes": [
           "top",
           "left",
           "name",
-          "maxlength",
-          "field"
+          "maxlength"
         ],
         "attributeNames": [
           "top",
@@ -246,17 +262,9 @@
           "dialogClosed",
           "keybindEnabled",
           "onEdit",
+          "onEditEventType",
           "caret",
-          "triggerEventIfEmpty",
-          "styleFormatter",
-          "field",
-          "sequence",
-          "scaleWidth",
-          "minWidth",
-          "maxWidth",
-          "fieldGroup",
-          "_defaultComparator",
-          "delaySelectInputText"
+          "triggerEventIfEmpty"
         ],
         "eventAttributes": [
           "validating_leave",
@@ -265,8 +273,7 @@
           "dialogSelected",
           "dialogClosed",
           "onEdit",
-          "styleFormatter",
-          "_defaultComparator"
+          "onEditEventType"
         ],
         "defaults": {
           "cssStyle": "",
@@ -281,19 +288,13 @@
           "tabIndex": 0,
           "tooltipPosition": "after,before",
           "imeMode": "inactive",
-          "validating_leave": "maskat.lang.EmptyFunction",
-          "validating_previous": "maskat.lang.EmptyFunction",
           "useDefaultOnErrorTele": true,
           "keybindEnabled": false,
           "caret": "select",
-          "triggerEventIfEmpty": false,
-          "sequence": 0,
-          "scaleWidth": "1",
-          "_defaultComparator": "maskat.intramartx.util.WidgetUtil.NUMBER_SORTER",
-          "delaySelectInputText": "delaySelectInputText.toJSON"
+          "triggerEventIfEmpty": false
         },
         "children": [],
-        "source": "bindingConfiguration_intramartx.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": true
@@ -303,18 +304,16 @@
       "label": "日期输入",
       "control": "input",
       "tag": "dateTextBox",
-      "className": "maskat.intramartx.widget.DateTextBoxWrapper",
+      "className": "maskat.intramart.widget.DateTextBoxWrapper",
       "attrs": {
-        "maxlength": "100",
-        "field": ""
+        "maxlength": "100"
       },
       "spec": {
         "requiredAttributes": [
           "top",
           "left",
           "name",
-          "maxlength",
-          "field"
+          "maxlength"
         ],
         "attributeNames": [
           "top",
@@ -354,18 +353,9 @@
           "dialogClosed",
           "keybindEnabled",
           "onEdit",
+          "onEditEventType",
           "caret",
-          "triggerEventIfEmpty",
-          "_suppressMoveRow",
-          "styleFormatter",
-          "field",
-          "sequence",
-          "scaleWidth",
-          "minWidth",
-          "maxWidth",
-          "fieldGroup",
-          "calendarOpenShortcutKey",
-          "delaySelectInputText"
+          "triggerEventIfEmpty"
         ],
         "eventAttributes": [
           "validating_leave",
@@ -374,7 +364,7 @@
           "dialogSelected",
           "dialogClosed",
           "onEdit",
-          "styleFormatter"
+          "onEditEventType"
         ],
         "defaults": {
           "cssStyle": "",
@@ -390,20 +380,13 @@
           "tabIndex": 0,
           "tooltipPosition": "after,before",
           "imeMode": "inactive",
-          "validating_leave": "maskat.lang.EmptyFunction",
-          "validating_previous": "maskat.lang.EmptyFunction",
           "useDefaultOnErrorTele": true,
           "keybindEnabled": false,
           "caret": "select",
-          "triggerEventIfEmpty": false,
-          "_suppressMoveRow": true,
-          "sequence": 0,
-          "scaleWidth": "1",
-          "calendarOpenShortcutKey": "F4",
-          "delaySelectInputText": "delaySelectInputText.toJSON"
+          "triggerEventIfEmpty": false
         },
         "children": [],
-        "source": "bindingConfiguration_intramartx.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": true
@@ -413,7 +396,7 @@
       "label": "多行文本",
       "control": "input",
       "tag": "textarea",
-      "className": "maskat.intramartx.widget.TextAreaWrapper",
+      "className": "maskat.intramart.widget.TextAreaWrapper",
       "attrs": {},
       "spec": {
         "requiredAttributes": [
@@ -440,49 +423,29 @@
           "wrap",
           "disabled",
           "imeMode",
-          "validating_leave",
-          "validating_previous",
           "caret",
           "funcOnLeave",
           "funcOnPrevious",
-          "triggerEventIfEmpty",
-          "_suppressMoveRow",
-          "_suppressKeyMoveRow",
-          "styleFormatter",
-          "field",
-          "sequence",
-          "scaleWidth",
-          "minWidth",
-          "maxWidth",
-          "fieldGroup"
+          "triggerEventIfEmpty"
         ],
         "eventAttributes": [
-          "validating_leave",
-          "validating_previous",
           "funcOnLeave",
-          "funcOnPrevious",
-          "styleFormatter"
+          "funcOnPrevious"
         ],
         "defaults": {
           "rows": 1,
           "cols": 1,
           "readonly": false,
           "readOnly": false,
-          "tabIndex": 0,
+          "tabIndex": -1,
           "wrap": "soft",
           "disabled": false,
           "imeMode": "auto",
-          "validating_leave": "maskat.lang.EmptyFunction",
-          "validating_previous": "maskat.lang.EmptyFunction",
           "caret": "end",
-          "triggerEventIfEmpty": false,
-          "_suppressMoveRow": true,
-          "_suppressKeyMoveRow": true,
-          "sequence": 0,
-          "scaleWidth": "1"
+          "triggerEventIfEmpty": false
         },
         "children": [],
-        "source": "bindingConfiguration_intramartx.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": true
@@ -492,18 +455,16 @@
       "label": "密码输入",
       "control": "input",
       "tag": "textBox",
-      "className": "maskat.intramartx.widget.TextBoxWrapper",
+      "className": "maskat.intramart.widget.TextBoxWrapper",
       "attrs": {
-        "maxlength": "100",
-        "field": ""
+        "maxlength": "100"
       },
       "spec": {
         "requiredAttributes": [
           "top",
           "left",
           "name",
-          "maxlength",
-          "field"
+          "maxlength"
         ],
         "attributeNames": [
           "top",
@@ -537,16 +498,9 @@
           "dialogClosed",
           "keybindEnabled",
           "onEdit",
+          "onEditEventType",
           "caret",
-          "triggerEventIfEmpty",
-          "styleFormatter",
-          "field",
-          "sequence",
-          "scaleWidth",
-          "minWidth",
-          "maxWidth",
-          "fieldGroup",
-          "delaySelectInputText"
+          "triggerEventIfEmpty"
         ],
         "eventAttributes": [
           "validating_leave",
@@ -555,7 +509,7 @@
           "dialogSelected",
           "dialogClosed",
           "onEdit",
-          "styleFormatter"
+          "onEditEventType"
         ],
         "defaults": {
           "cssStyle": "",
@@ -570,18 +524,13 @@
           "intermediateChanges": false,
           "tabIndex": 0,
           "imeMode": "auto",
-          "validating_leave": "maskat.lang.EmptyFunction",
-          "validating_previous": "maskat.lang.EmptyFunction",
           "useDefaultOnErrorTele": true,
           "keybindEnabled": false,
           "caret": "select",
-          "triggerEventIfEmpty": false,
-          "sequence": 0,
-          "scaleWidth": "1",
-          "delaySelectInputText": "delaySelectInputText.toJSON"
+          "triggerEventIfEmpty": false
         },
         "children": [],
-        "source": "bindingConfiguration_intramartx.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": true
@@ -591,16 +540,13 @@
       "label": "下拉选择",
       "control": "choice",
       "tag": "filteringSelect",
-      "className": "maskat.intramartx.widget.FilteringSelectWrapper",
-      "attrs": {
-        "field": ""
-      },
+      "className": "maskat.intramart.widget.FilteringSelectWrapper",
+      "attrs": {},
       "spec": {
         "requiredAttributes": [
           "name",
           "top",
-          "left",
-          "field"
+          "left"
         ],
         "attributeNames": [
           "name",
@@ -644,20 +590,11 @@
           "executeOnChange",
           "validate",
           "funcOnLeave",
-          "funcOnPrevious",
-          "_suppressMoveRow",
-          "styleFormatter",
-          "field",
-          "sequence",
-          "scaleWidth",
-          "minWidth",
-          "maxWidth",
-          "fieldGroup"
+          "funcOnPrevious"
         ],
         "eventAttributes": [
           "funcOnLeave",
-          "funcOnPrevious",
-          "styleFormatter"
+          "funcOnPrevious"
         ],
         "defaults": {
           "value": "",
@@ -677,15 +614,18 @@
           "queryExpr": "${0}*",
           "fetchProperties": "{}",
           "executeOnChange": false,
-          "validate": false,
-          "_suppressMoveRow": true,
-          "sequence": 0,
-          "scaleWidth": "1"
+          "validate": false
         },
         "children": [
+          "filteringSelectItem",
+          "xmlStore",
+          "csvStore",
+          "opmlStore",
+          "htmlTableStore",
+          "itemFileReadStore",
           "itemFileWriteStore"
         ],
-        "source": "bindingConfiguration_intramartx.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": true
@@ -740,7 +680,7 @@
           "tabIndex": 0
         },
         "children": [],
-        "source": "bindingConfiguration_intramart.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": true
@@ -750,23 +690,18 @@
       "label": "复选框",
       "control": "choice",
       "tag": "checkBox",
-      "className": "maskat.intramartx.widget.CheckBoxWrapper",
-      "attrs": {
-        "field": ""
-      },
+      "className": "maskat.intramart.widget.CheckBoxWrapper",
+      "attrs": {},
       "spec": {
         "requiredAttributes": [
           "top",
           "left",
-          "name",
-          "field"
+          "name"
         ],
         "attributeNames": [
           "top",
           "left",
           "name",
-          "width",
-          "height",
           "tooltip",
           "contextMenu",
           "cssStyle",
@@ -779,21 +714,11 @@
           "intermediateChanges",
           "tabIndex",
           "funcOnLeave",
-          "funcOnPrevious",
-          "styleFormatter",
-          "field",
-          "sequence",
-          "forceEditable",
-          "scaleWidth",
-          "minWidth",
-          "maxWidth",
-          "align",
-          "fieldGroup"
+          "funcOnPrevious"
         ],
         "eventAttributes": [
           "funcOnLeave",
-          "funcOnPrevious",
-          "styleFormatter"
+          "funcOnPrevious"
         ],
         "defaults": {
           "cssStyle": "",
@@ -804,14 +729,10 @@
           "disabled": false,
           "readOnly": false,
           "intermediateChanges": false,
-          "tabIndex": 0,
-          "sequence": 0,
-          "forceEditable": false,
-          "scaleWidth": "1",
-          "align": "middle center"
+          "tabIndex": 0
         },
         "children": [],
-        "source": "bindingConfiguration_intramartx.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": true
@@ -856,7 +777,7 @@
           "align": "middle center"
         },
         "children": [],
-        "source": "bindingConfiguration_intramartx.txt"
+        "source": "bindingConfiguration_intramartx.json"
       },
       "enabled": true,
       "focusable": true
@@ -866,7 +787,7 @@
       "label": "项目名/标签",
       "control": "other",
       "tag": "label",
-      "className": "maskat.intramartx.widget.LabelWrapper",
+      "className": "maskat.intramart.widget.LabelWrapper",
       "attrs": {
         "text": ""
       },
@@ -885,25 +806,17 @@
           "height",
           "cssStyle",
           "cssClass",
-          "styleFormatter",
           "text",
-          "field",
-          "required",
-          "scaleWidth",
-          "minWidth",
-          "maxWidth"
+          "required"
         ],
-        "eventAttributes": [
-          "styleFormatter"
-        ],
+        "eventAttributes": [],
         "defaults": {
           "cssStyle": "",
           "cssClass": "",
-          "required": false,
-          "scaleWidth": "1"
+          "required": false
         },
         "children": [],
-        "source": "bindingConfiguration_intramartx.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": false
@@ -913,7 +826,7 @@
       "label": "按钮",
       "control": "other",
       "tag": "button",
-      "className": "maskat.intramartx.widget.ButtonWrapper",
+      "className": "maskat.intramart.widget.ButtonWrapper",
       "attrs": {},
       "spec": {
         "requiredAttributes": [
@@ -941,17 +854,10 @@
           "optionsTitle",
           "keyCode",
           "hiddenButtonKeyBind",
-          "styleFormatter",
-          "field",
-          "sequence",
-          "forceEditable",
-          "scaleWidth",
-          "minWidth",
-          "maxWidth",
-          "fieldGroup"
+          "labelFormatter"
         ],
         "eventAttributes": [
-          "styleFormatter"
+          "labelFormatter"
         ],
         "defaults": {
           "label": "",
@@ -965,12 +871,10 @@
           "type": "button",
           "optionsTitle": "",
           "hiddenButtonKeyBind": false,
-          "sequence": 0,
-          "forceEditable": false,
-          "scaleWidth": "1"
+          "labelFormatter": "maskat.intramart.widget.ButtonWrapper.defaultLabelFormatter"
         },
         "children": [],
-        "source": "bindingConfiguration_intramartx.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": true
@@ -1021,7 +925,7 @@
           "scaleWidth": "1"
         },
         "children": [],
-        "source": "bindingConfiguration_intramartx.txt"
+        "source": "bindingConfiguration_intramartx.json"
       },
       "enabled": true,
       "focusable": false
@@ -1031,7 +935,7 @@
       "label": "页面标题",
       "control": "other",
       "tag": "label",
-      "className": "maskat.intramartx.widget.LabelWrapper",
+      "className": "maskat.intramart.widget.LabelWrapper",
       "attrs": {
         "text": ""
       },
@@ -1050,25 +954,17 @@
           "height",
           "cssStyle",
           "cssClass",
-          "styleFormatter",
           "text",
-          "field",
-          "required",
-          "scaleWidth",
-          "minWidth",
-          "maxWidth"
+          "required"
         ],
-        "eventAttributes": [
-          "styleFormatter"
-        ],
+        "eventAttributes": [],
         "defaults": {
           "cssStyle": "",
           "cssClass": "",
-          "required": false,
-          "scaleWidth": "1"
+          "required": false
         },
         "children": [],
-        "source": "bindingConfiguration_intramartx.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": false
@@ -1160,7 +1056,7 @@
           "structure",
           "model"
         ],
-        "source": "bindingConfiguration_intramart.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": false
@@ -1214,7 +1110,7 @@
           "tabIndex": -1
         },
         "children": [],
-        "source": "bindingConfiguration_intramart.txt"
+        "source": "bindingConfiguration_intramart.json"
       },
       "enabled": true,
       "focusable": false

@@ -1,51 +1,5 @@
         {
-            accordionContainer: {
-                type:  maskat.intramart.widget.AccordionContainerWrapper,
-                extend: "dijit._Container",
-                attributes: {
-                    name: { type: "string", required: true },
-                    top: { type: "length", required: true },
-                    left: { type: "length", required: true },
-                    width: { type: "length", defaultValue: "100%" },
-                    height: { type: "length", defaultValue: "100%" },
-                    title: { type: "string", defaultValue: "" },
-                    duration: { type: "number", defaultValue: 250 },
-                    cssStyle: { type: "string", defaultValue: "" },
-                    cssClass: { type: "string", defaultValue: "" },
-                    contextMenu: { type: "string" },
-                    tooltip: { type: "string" }
-                },
-                children: {
-                    accordionPane: { property: "children", repeat: true },
-                    contentPane: { property: "children", repeat: true }
-                }
-            },
-
-            accordionPane: {
-                type:  maskat.intramart.widget.ContentPaneWrapper,
-                attributes: {
-                    name: { type: "string", required: true },
-                    title: { type: "string", required: true },
-                    errorMessage: { type: "string" },
-                    extractContent: { type: "boolean", defaultValue: false },
-                    href: { type: "string" },
-                    isLoaded: { type: "boolean" },
-                    loadingMessage: { type: "string" },
-                    parseOnLoad: { type: "boolean", defaultValue: true },
-                    preload: { type: "boolean", defaultValue: false },
-                    preventCache: { type: "boolean", defaultValue: false },
-                    refreshOnShow: { type: "boolean", defaultValue: false },
-                    closable: { type: "boolean", defaultValue: false },
-                    selected: { type: "boolean", defaultValue: false },
-                    cssStyle: { type: "string", defaultValue:""},
-                    cssClass: { type: "string", defaultValue:""},
-                    contextMenu: { type: "string" },
-                    tooltip: { type: "string" }
-                },
-                children: {
-                    "*": { property: "children", repeat: true }
-                }
-            },
+            namespaceURI:"http://intra_mart.co.jp/maskat/1.0.0",
 
             gridContentPane: {
                 type:  maskat.intramart.widget.GridContentPaneWrapper,
@@ -250,20 +204,6 @@
                         defaultValue: "maskat.intramart.widget.ButtonWrapper.defaultLabelFormatter" }
                 }
             },
-
-            calendar: {
-                type:  maskat.intramart.widget.CalendarWrapper,
-                attributes: {
-                    name: { type: "string", required: true },
-                    top: { type: "length", required: true },
-                    left: { type: "length", required: true },
-                    width: { type: "length", defaultValue: "100%" },
-                    editable: { type: "boolean", defaultValue: true },
-                    weekends: { type: "boolean", defaultValue: true },
-                    theme: { type: "boolean", defaultValue: true },
-                    tabIndex: { type: "number", defaultValue: -1 }
-                }
-            },
    
             checkBox: {
                 type: maskat.intramart.widget.CheckBoxWrapper,
@@ -361,21 +301,6 @@
                 }
             },
 
-            fileUpload: {
-                type:  maskat.intramart.widget.FileUploadWrapper,
-                attributes: {
-                    name: { type: "string", required: true },
-                    top: { type: "length", required: true },
-                    left: { type: "length", required: true },
-                    width: { type: "length", defaultValue: "100px" },
-                    action: { type: "string" },
-                    tabIndex: { type: "number", defaultValue: -1 }
-                },
-                children: {
-                    hidden: { property: "children", repeat: true }
-                }
-            },
-
             hidden: {
                 attributes: {
                     key: { type: "string", required: true, defaultValue: "key" },
@@ -428,67 +353,6 @@
                     validate: {type: "boolean", defaultValue: false },
                     funcOnLeave: { type: "function", property: "leave"},
                     funcOnPrevious: { type: "function", property: "previous"}
-                },
-                children: {
-                    filteringSelectItem: { property: "items", repeat: true },
-                    xmlStore: { property: "storeWrapper", repeat: false },
-                    csvStore: { property: "storeWrapper", repeat: false },
-                    opmlStore: { property: "storeWrapper", repeat: false },
-                    htmlTableStore: { property: "storeWrapper", repeat: false },
-                    itemFileReadStore: { property: "storeWrapper", repeat: false },
-                    itemFileWriteStore: { property: "storeWrapper", repeat: false }
-                }
-            },
-
-            /* 入力補助 */
-            suggestFilteringSelect: {
-                type: maskat.intramart.widget.SuggestFilteringSelectWrapper,
-                attributes: {
-                    name: { type: "string", required: true },
-                    top: { type: "length", required: true },
-                    left: { type: "length", required: true },
-                    value: { type: "string", defaultValue: "" },
-                    width: {type: "length" },
-                    height: { type: "length" },
-                    lowercase: {type: "boolean"},
-                    maxlength: { type: "number", defaultValue: Infinity },
-                    propercase: {type: "boolean"},
-                    trim: {type: "boolean"},
-                    uppercase: {type: "boolean"},
-                    autoComplete: { type: "boolean" },
-                    hasDownArrow: {type: "boolean", defaultValue: false },
-                    ignoreCase: {type: "boolean"},
-                    labelAttr: { type: "string" },
-                    labelType: { type: "string", defaultValue: "text" },
-                    pageSize: {type: "number", defaultValue: 32767 },
-                    query: { type: "json", defaultValue: "{}"},
-                    searchAttr: { type: "string", defaultValue: "name" },
-                    searchDelay: { type: "number" },
-                    constraints: { type: "string"},
-                    invalidMessage: { type: "string"},
-                    promptMessage: {type: "string"},
-                    rangeMessage: {type: "string"},
-                    required: {type: "boolean"},
-                    store: { type: "string" },
-                    intermediateChanges: {type: "boolean", defaultValue: false },
-                    readOnly: {type: "boolean", defaultValue: false },
-                    disabled: {type: "boolean", defaultValue: false },
-                    tabIndex: { type: "number", defaultValue: 0 },
-                    cssStyle: { type: "string", defaultValue:""},
-                    cssClass: { type: "string", defaultValue:""},
-                    contextMenu: { type: "string" },
-                    tooltip: { type: "string" },
-                    identifier: { type: "string", defaultValue: "value" },
-                    tooltipPosition: { type: "Array" },
-                    queryExpr: { type: "string", defaultValue: "${0}*" },
-                    fetchProperties: { type: "json", defaultValue: "{}" },
-                    executeOnChange: {type: "boolean", defaultValue: false },
-                    validate: {type: "boolean", defaultValue: false },
-                    funcOnLeave: { type: "function", property: "leave"},
-                    funcOnPrevious: { type: "function", property: "previous"},
-                    imeMode:{type: "enum",
-                          values: [ "auto", "active", "inactive", "disabled"],
-                          defaultValue: "auto"}
                 },
                 children: {
                     filteringSelectItem: { property: "items", repeat: true },
@@ -672,25 +536,9 @@
                 }
             },
 
-            typeMap: {
-                attributes: {
-                    type: { type: "string", required: true },
-                    attribute: {type: "string", requierd: true },
-                    deserialize: { type: "function", required: true },
-                    serialize: { type: "function", required: true }
-                }
-            },
-
             item: {
                 attributes: {
                     "*": { type: "string" }
-                }
-            },
-
-            comparatorMap: {
-                attributes: {
-                    field: { type: "string", required: true },
-                    comparator: { type: "function", required: true }
                 }
             },
 
@@ -1165,34 +1013,6 @@
                 }
             },
 
-            simpleTextarea: {
-                type: maskat.intramart.widget.SimpleTextareaWrapper,
-                attributes: {
-                    top: { type: "length", required: true },
-                    left: { type: "length", required: true },
-                    width: { type: "length"},
-                    height: { type: "length"},
-                    name: { type: "string", required: true },
-                    rows: { type: "number", defaultValue: 3 },
-                    cols: { type: "number", defaultValue: 20 },
-                    tooltip: { type: "string" },
-                    contextMenu: { type: "string" },
-                    cssStyle: { type: "string", defaultValue:""},
-                    cssClass: { type: "string" },
-                    maxlength: { type: "number", defaultValue: Infinity },
-                    lowercase: {type: "boolean"},
-                    propercase: {type: "boolean"},
-                    uppercase: {type: "boolean"},
-                    disabled: {type: "boolean", defaultValue: false },
-                    readOnly: {type: "boolean", defaultValue: false },
-                    intermediateChanges: {type: "boolean"},
-                    tabIndex: { type: "number", defaultValue: 0 }
-                },
-                children: {
-                    "#cdata-section": { property: "value" }
-                }
-            },
-
             titleBar: {
                 type:  maskat.intramart.widget.TitleBarWrapper,
                 attributes: {
@@ -1309,175 +1129,6 @@
                   iconButton: { property: "children", repeat: true },
                     button: { property: "children", repeat: true },
                     toolbarSeparator: { property: "children", repeat: true }
-                }
-            },
-
-            toolbarSeparator: {
-                type: maskat.intramart.widget.ToolbarSeparatorWrapper,
-                attributes: {
-                    name: { type: "string", required: true },
-                    top: { type: "length", required: true },
-                    left: { type: "length", required: true },
-                    height: { type: "length", defaultValue: "100%" },
-                    width: { type: "length" },
-                    tooltip: { type: "string" },
-                    contextMenu: { type: "string" },
-                    cssStyle: { type: "string", defaultValue:""},
-                    cssClass: { type: "string", defaultValue:""}
-                }
-            },
-            /* tree start */
-            tree: {
-                type: maskat.intramart.widget.TreeWrapper,
-                attributes: {
-                    name: { type: "string", required: true },
-                    top: { type: "length", required: true },
-                    left: { type: "length", required: true },
-                    persist: { type: "boolean", defaultValue: true },
-                    openIcon: { type: "string", defaultValue: "dijitFolderOpened" },
-                    closeIcon: { type: "string", defaultValue: "dijitFolderClosed" },
-                    leafIcon: { type: "string", defaultValue: "dijitLeaf" },
-                    tooltip: { type: "string" },
-                    contextMenu: { type: "string" },
-                    cssStyle: { type: "string", defaultValue:""},
-                    cssClass: { type: "string", defaultValue:""},
-                    label: { type: "string" },
-                    store: { type: "string" },
-                    labelAttr: { type: "string", defaultValue: "label" },
-                    identifier: { type: "string", defaultValue: "name" },
-                    showRoot: { type: "boolean", defaultValue: true },
-                    openOnClick: { type: "boolean", defaultValue: false },
-                    openOnDblClick: { type: "boolean", defaultValue: false }
-                },
-                children: {
-                    forestStoreModel: { property: "model", repeat:false },
-                    treeStoreModel: { property: "model", repeat:false },
-                    treeDndSource: { property: "dndController", repeat:false },
-                    treeNode: { property: "treeNodes", repeat: true },
-                    childrenAttr: { property: "childrenAttr", repeat: true },
-                    query: { property: "query", repeat: true },
-                    xmlStore: { property: "storeWrapper", repeat: false },
-                    csvStore: { property: "storeWrapper", repeat: false },
-                    opmlStore: { property: "storeWrapper", repeat: false },
-                    htmlTableStore: { property: "storeWrapper", repeat: false },
-                    itemFileReadStore: { property: "storeWrapper", repeat: false },
-                    itemFileWriteStore: { property: "storeWrapper", repeat: false }
-                }
-            },
-            
-            forestStoreModel: {
-                attributes: {
-                    store: { type: "string" },
-                    labelAttr: { type: "string" },
-                    rootId: { type: "string" , defaultValue: "root"  },
-                    rootLabel: { type: "string", defaultValue: "ROOT" },
-                    onAddToRoot: { type: "function" },
-                    onLeaveRoot: { type: "function" }
-                },
-                children: {
-                    query: { property: "query", repeat: true },
-                     childrenAttr: { property: "childrenAttr", repeat: true },
-                    xmlStore: { property: "storeWrapper", repeat: false },
-                    csvStore: { property: "storeWrapper", repeat: false },
-                    opmlStore: { property: "storeWrapper", repeat: false },
-                    htmlTableStore: { property: "storeWrapper", repeat: false },
-                    itemFileReadStore: { property: "storeWrapper", repeat: false },
-                    itemFileWriteStore: { property: "storeWrapper", repeat: false }
-                }
-            },
-
-            treeStoreModel: {
-                attributes: {
-                    store: { type: "string" },
-                    labelAttr: { type: "string" }
-                },
-                children: {
-                    query: { property: "query", repeat: true },
-                     childrenAttr: { property: "childrenAttr", repeat: true },
-                    xmlStore: { property: "storeWrapper", repeat: false },
-                    csvStore: { property: "storeWrapper", repeat: false },
-                    opmlStore: { property: "storeWrapper", repeat: false },
-                    htmlTableStore: { property: "storeWrapper", repeat: false },
-                    itemFileReadStore: { property: "storeWrapper", repeat: false },
-                    itemFileWriteStore: { property: "storeWrapper", repeat: false }
-                }
-            },
-            childrenAttr: {
-                attributes: {
-                    attrName: { type: "string", required: true }
-                }
-            },
-            
-            query: {
-                attributes: {
-                    "*": { type: "string" }
-                }
-            },
-            
-            treeNode: {
-                type: maskat.widget.dojo.DojoWidgetWrapper,
-                attributes: {
-                    parentNode: { type: "string" },
-                    openIcon: { type: "string", defaultValue: "dijitFolderOpened" },
-                    closeIcon: { type: "string", defaultValue: "dijitFolderClosed" },
-                    leafIcon: { type: "string", defaultValue: "dijitLeaf" },
-                    tooltip: { type: "string" },
-                    contextMenu: { type: "string" },
-                    label: { type: "string" },
-                    name: { type: "string", required: true },
-                    type: { type: "string" }
-                },
-                children: {
-                    item: { property: "item", repeat: false },
-                    treeNode: { property: "treeNodes", repeat: true }
-                }
-            },
-            
-            item: {
-                attributes: {
-                    "*": { type: "string" }
-                }
-            },
-            
-            treeDndSource: {
-                type: maskat.intramart.widget.TreeDndSourceWrapper,
-                attributes: {
-                    name: { type: "string", required: true },
-                    skipForm: { type: "boolean" },
-                    isSource: { type: "boolean", defaultValue: true },
-                    horizontal: { type: "boolean" },
-                    copyOnly: { type: "boolean" },
-                    onDndDrop: { type: "function" },
-                    itemCreator: { type: "function" },
-                    onDndCancel: { type: "function" },
-                    checkAcceptance: { type: "function" },
-                    checkItemAcceptance: { type: "function" },
-                    dragThreshold: { type: "number", defaultValue: 0 },
-                    betweenThreshold: { type: "number", defaultValue: 0 }
-                },
-                children: {
-                    dndType: { property: "accepts", repeat: true }
-                }
-            },
-            
-            dndType: {
-                attributes: {
-                    value: { type: "string", required: true }
-                }
-            },
-            /* tree end */
-            
-            simpleImage: {
-                type: maskat.widget.intramart.SimpleImageWrapper,
-                attributes: {
-                    name: { type: "string", required: true },
-                    top: { type: "length" },
-                    left: { type: "length" },
-                    width: { type: "length" },
-                    height: { type: "length" },
-                    cssClass: {type: "string"},
-                    cssStyle: {type: "string"}
-                        
                 }
             }
         }
