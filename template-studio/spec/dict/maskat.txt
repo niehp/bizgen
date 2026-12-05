@@ -1,0 +1,56 @@
+# Maskat 页面生成器 日英词典（示例）
+# 格式：日文<TAB>英文；# 开头的行与空行会被忽略
+# 英文值可以是 camelCase / snake_case / PascalCase / 大写，生成名称时统一转 PascalCase：
+#   customerCode / customer_code / CUSTOMER_CODE / CustomerCode → CustomerCode
+# 可以放多个字典文件，按文件名升序读取，同一日文先出现的优先
+
+得意先	customer
+顧客	customer
+受注	order
+注文	order
+見積	quote
+請求	INVOICE
+入金	payment
+商品	product
+品目	item
+在庫	stock
+数量	quantity
+金額	amount
+単価	unit_price
+日付	date
+期間	period
+開始	start
+終了	end
+検索	search
+一覧	list
+明細	detail
+ヘッダ	header
+フッタ	footer
+画面	screen
+名称	name
+コード	code
+番号	number
+区分	category
+種別	type
+状態	status
+担当者	staff
+部署	department
+会社	company
+住所	address
+電話	phone
+メール	mail
+ボタン	button
+テキスト	text
+入力	input
+出力	output
+削除	delete
+登録	register
+更新	update
+参照	reference
+タイトル	title
+ツールバー	toolbar
+コンテナ	container
+初期化	initialize
+グループ	group
+メッセージ	message
+エラー	error

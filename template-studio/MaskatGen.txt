@@ -4,10 +4,14 @@ react+nodejs+sqllit技术栈
   页面排版
     header：页面信息。applicationId，moduleId，usecaseId,featureId,画面名称,普通页面还是对话框
       缩短宽度，一行显示
-    body：widget列表。widget类型 日文名称 英文名称 字数
-      输入日文名字，自动翻译到英文名字，字典在spec/dict下txt文件，
-      英文名字是camecase的，自动转化到casecase 首字母大写。
-      字典的格式是 [日文	英文]，无视 #开头的行 
+      可调节高度，能隐藏
+    body：widget列表。
+      有如下这些列。从左到右显示 widget日文名称 widget英文名称 widget类型 入力桁数 幅 tabIndex
+      输入widget日文名字，自动翻译到英文名字，字典在spec/dict下txt文件，
+      widget英文名字是camecase的，自动转化到casecase 首字母大写。
+        字典的格式是 [日文	英文(snakecase，PascalCase，大小写都有可能)]，无视 #开头的行
+        字典文件有多个，按文件名排序，先出现的优先
+        没有找到翻译，widget英文名称=widget日文名称
       
       widget行 可以复制 可以删除 可以当前位置新规 可以上移下移，可以拖动
       每行的widget类型 ，加个过滤器 可以模糊检索 移除 body头部的widget类型过滤
@@ -19,8 +23,10 @@ react+nodejs+sqllit技术栈
           该contentPane下有名为 hidBtnInitializeLayout 的hiddenButton
       每行，根据widget类型的不同，显示不同的属性。哪些属性 有maskat widget spec决定
       
-    footer：根据spec生成页面的xml
-  页面的文件名是 {{featureId}}.xml
+    footer：根据spec生成页面的xml.文件名为{{featureId}}.xml
+      可调节高度，能隐藏
+      
+
   Maskat的widget定义在这里文件里 maskat-spec/bindingConfiguration_intramart.json，maskat-spec/bindingConfiguration_intramartx.json
   普通页面 示例widget文件放在maskat-spec/sampleLayout.xml 普通页面生成时，可以参考这个示例。
     必须有 <?xml version="1.0" encoding="UTF-8"?>

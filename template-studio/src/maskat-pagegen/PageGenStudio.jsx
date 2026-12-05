@@ -18,6 +18,7 @@ const layoutNameOf = (header) => ['applicationId', 'moduleId', 'usecaseId', 'fea
 export default function PageGenStudio({ onStatus }) {
   const [options, setOptions] = useState([]);
   const [nestRules, setNestRules] = useState({});
+  const [dict, setDict] = useState({});
   const [header, setHeader] = useState(DEFAULT_HEADER);
   const [widgets, setWidgets] = useState([]);
   const [result, setResult] = useState({ xml: '', errors: [], warnings: [], layoutName: '' });
@@ -41,10 +42,15 @@ export default function PageGenStudio({ onStatus }) {
     let alive = true;
     (async () => {
       try {
-        const specRes = await api.getSpec();
+        const [specRes, dictRes] = await Promise.all([
+          api.getSpec(),
+          // 字典缺失不应阻塞页面生成
+          api.getDict().catch(() => ({ entries: {} })),
+        ]);
         if (!alive) return;
         setOptions(specRes.widgets || []);
         setNestRules(specRes.nestRules || {});
+        setDict(dictRes.entries || {});
         const defaults = specRes.defaultHeader || DEFAULT_HEADER;
 
         // 起動時は SQLite の最新レコードを復元する（保存ボタン不要）
@@ -210,7 +216,7 @@ export default function PageGenStudio({ onStatus }) {
       </div>
 
       <HeaderForm header={header} onChange={setHeader} />
-      <WidgetTable widgets={widgets} options={options} nestRules={nestRules} onChange={setWidgets} />
+      <WidgetTable widgets={widgets} options={options} nestRules={nestRules} dict={dict} onChange={setWidgets} />
       <XmlFooter
         xml={result.xml}
         errors={result.errors}

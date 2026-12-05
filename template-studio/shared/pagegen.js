@@ -94,6 +94,7 @@ export function initialRows(header, options, pageType = header?.pageType || 'pag
     uid: `r_${stamp}_${index}`,
     tag,
     name,
+    nameJa: '',
     level,
     hidden,
     attrs: { ...attrs },
@@ -123,9 +124,12 @@ export function normalizeWidgetRow(raw, spec, index = 0) {
   const tag = str(r.tag);
   const def = spec?.widgets?.[tag];
   const maxlength = str(r.maxlength).trim();
+  // 英文名只允许 XML 属性安全字符；若用户误把日文留在英文列，回退默认名
+  const rawName = str(r.name).replace(/[^A-Za-z0-9_\-.]/g, '').slice(0, 80);
   return {
     tag,
-    name: str(r.name || defaultWidgetName(tag, index + 1, spec)).replace(/[^A-Za-z0-9_\-.]/g, '').slice(0, 80),
+    name: rawName || defaultWidgetName(tag, index + 1, spec),
+    nameJa: str(r.nameJa).slice(0, 120),
     maxlength: /^\d{1,4}$/.test(maxlength) ? String(clampInt(maxlength, 1, 9999, 0)) : '',
     level: clampInt(r.level, 0, 4, 0),
     attrs: r.attrs && typeof r.attrs === 'object' && !Array.isArray(r.attrs)
@@ -152,7 +156,9 @@ function geometry(row, siblingIndex, level, spec) {
   const top = 10 + siblingIndex * 30;
   const left = (labelLike ? 10 : 140) - Math.min(level, 3) * 5;
   const container = (def?.children || []).length > 0;
-  const width = labelLike ? 120 : (wide || container ? 560 : 300);
+  // 骨架类 widget 默认佔满整幅宽度，与 sampleLayout 保持一致
+  const fullWidth = /titlebar|toolbar|contentpane|dialog/i.test(row.tag);
+  const width = fullWidth ? 1244 : (labelLike ? 120 : (wide || container ? 560 : 300));
   const height = container ? 120 : (/grid/i.test(row.tag) ? 160 : (/textarea/i.test(row.tag) ? 60 : 24));
   return {
     top: attrs.includes('top') ? String(top) : '',
@@ -200,25 +206,30 @@ function renderNode(node, spec, usedNs, indent, warnings, siblingIndex) {
   const def = spec.widgets[row.tag];
   const g = geometry(row, siblingIndex, node.level, spec);
   const allowed = def.attributeNames || [];
-  const attrs = [];
-  const used = new Set();
-  if (allowed.includes('name') && row.name) { attrs.push(['name', row.name]); used.add('name'); }
+  const values = new Map();
+  if (allowed.includes('name') && row.name) values.set('name', row.name);
   // 属性集合完全由 Maskat spec 决定：只输出 spec 允许且用户有值的属性
   for (const k of allowed) {
     if (k === 'name') continue;
     const v = row.attrs?.[k];
     // 显式设置的空值（如 title=""）也要输出，以匹配 Maskat 固定契约
     if (v !== undefined && Object.prototype.hasOwnProperty.call(row.attrs || {}, k)) {
-      attrs.push([k, String(v)]); used.add(k);
+      values.set(k, String(v));
     }
   }
+  // 未指定几何值时补默认值
   for (const k of ['top', 'left', 'width', 'height']) {
-    if (!used.has(k) && g[k]) attrs.push([k, g[k]]);
+    if (!values.has(k) && g[k]) values.set(k, g[k]);
   }
-  if (row.maxlength && !used.has('maxlength')) {
-    if (allowed.includes('maxlength')) attrs.push(['maxlength', row.maxlength]);
+  if (row.maxlength && !values.has('maxlength')) {
+    if (allowed.includes('maxlength')) values.set('maxlength', row.maxlength);
     else warnings.push(`${row.name}: <${row.tag}> 的 spec 不支持 maxlength，已忽略字数 ${row.maxlength}`);
   }
+  // 固定顺序：name / top / left / width / height 在前，其余按 spec 声明顺序
+  const head = ['name', 'top', 'left', 'width', 'height'];
+  const attrs = [...head, ...allowed.filter((k) => !head.includes(k))]
+    .filter((k) => values.has(k))
+    .map((k) => [k, values.get(k)]);
   const prefix = def.nsPrefix || spec.namespace?.prefix || 'intramart';
   usedNs.set(prefix, def.nsUri || spec.namespaces?.find((n) => n.prefix === prefix)?.uri || '');
   const attrText = attrs.map(([k, v]) => `${k}="${xmlEscape(v)}"`).join(' ');

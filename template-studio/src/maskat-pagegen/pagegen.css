@@ -113,7 +113,7 @@
 .pg-outline-name { flex: 0 1 auto; color: var(--hint); overflow: hidden; text-overflow: ellipsis; }
 .pg-table-wrap { overflow: auto; flex: 1; min-height: 0; min-width: 0; }
 .pg-table tbody tr.is-selected > td:first-child { box-shadow: inset 3px 0 var(--blue); }
-.pg-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.pg-table { width: 100%; min-width: 1020px; border-collapse: collapse; font-size: 12px; }
 .pg-table th, .pg-table td {
   text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border);
   vertical-align: middle;
@@ -121,15 +121,36 @@
 .pg-table th { font-size: 10px; color: var(--muted); font-weight: 600;
   position: sticky; top: 0; background: var(--surface-soft, var(--surface)); z-index: 1; }
 .pg-table td .pg-input, .pg-table td .pg-select { width: 100%; }
-.pg-col-no { width: 58px; text-align: center !important; color: var(--hint); }
-.pg-col-len { width: 92px; }
-.pg-col-ops { width: 118px; white-space: nowrap; }
+.pg-col-no { width: 74px; text-align: center !important; color: var(--hint); }
+.pg-col-level { width: 64px; }
+.pg-col-ja { width: 124px; }
+.pg-col-en { width: 130px; }
+.pg-col-type { width: 140px; }
+.pg-col-len { width: 74px; }
+.pg-col-width { width: 68px; }
+.pg-col-tab { width: 68px; }
+.pg-col-ops { width: 176px; white-space: nowrap; }
+/* 列が多いので操作列は右に固定し、横スクロールしても常に押せるようにする */
+.pg-table th.pg-col-ops, .pg-table td.pg-col-ops {
+  position: sticky; right: 0; background: var(--surface);
+  box-shadow: inset 1px 0 var(--border);
+}
+.pg-table th.pg-col-ops { z-index: 2; background: var(--surface-soft, var(--surface)); }
+.pg-drag {
+  display: inline-block; width: 14px; margin-right: 2px; font-size: 10px;
+  letter-spacing: -2px; color: var(--hint); cursor: grab; user-select: none;
+  vertical-align: middle;
+}
+.pg-drag:active { cursor: grabbing; }
+.pg-table tbody tr.is-drop-before > td { border-top: 2px solid var(--blue); }
+.pg-table tbody tr.is-drop-after > td { border-bottom: 2px solid var(--blue); }
 .pg-mini {
   width: 26px; height: 26px; margin-right: 3px; cursor: pointer;
   background: var(--surface); border: 1px solid var(--border-strong);
   border-radius: 6px; color: var(--text); font-size: 12px; line-height: 1;
 }
-.pg-mini:hover { border-color: var(--blue); color: var(--blue); }
+.pg-mini:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+.pg-mini:disabled { opacity: .35; cursor: not-allowed; }
 .pg-mini.is-on { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
 .pg-mini-danger:hover { border-color: var(--red); color: var(--red); }
 .pg-hidden-tag {

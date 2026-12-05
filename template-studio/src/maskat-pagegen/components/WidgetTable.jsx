@@ -1,6 +1,7 @@
-/** widget 行：大纲树 / 容器折叠 / 固定表头滚动 / 类型模糊检索 / spec 驱动的嵌套与属性。 */
+/** widget 行：日英名称 / 大纲树 / 容器折叠 / 固定表头滚动 / 类型模糊检索 / 上下移动与拖拽。 */
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { allowsNest } from '../../../shared/pagegen.js';
+import { translateJaName } from '../../../shared/name-dict.js';
 
 const uid = () => `r_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
 const levelOf = (w) => Number(w?.level || 0);
@@ -116,14 +117,17 @@ function SearchableSelect({ value, options, onChange, title }) {
   );
 }
 
-export default function WidgetTable({ widgets, options, nestRules, onChange }) {
+export default function WidgetTable({ widgets, options, nestRules, dict, onChange }) {
   const [showHidden, setShowHidden] = useState(false);
   const [expandedUid, setExpandedUid] = useState('');
   const [selectedUid, setSelectedUid] = useState('');
   const [collapsedUids, setCollapsedUids] = useState(() => new Set());
+  const [dragUid, setDragUid] = useState('');
+  const [dropHint, setDropHint] = useState(null);
   const collapseTouched = useRef(false);
   const tableRef = useRef(null);
   const byTag = Object.fromEntries((options || []).map((o) => [o.tag, o]));
+  const dictCount = Object.keys(dict || {}).length;
   const specLike = useMemo(() => ({
     widgets: Object.fromEntries(Object.entries(nestRules || {})
       .map(([tag, children]) => [tag, { children }])),
@@ -131,17 +135,16 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
 
   const isContainer = (index) => levelOf(widgets[index + 1]) > levelOf(widgets[index]);
 
-  // 折叠状态：被折叠容器的所有后代都不进表格，但仍完整参与 XML 生成
+  // 折叠状态：折叠任一祖先都要隐藏整棵子树，但仍完整参与 XML 生成
   const { hiddenByCollapse, ancestorsOf } = useMemo(() => {
     const hiddenSet = new Set();
     const ancestors = new Map();
     const stack = [];
-    widgets.forEach((w, i) => {
+    widgets.forEach((w) => {
       const level = levelOf(w);
       while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
       const ancestorUids = stack.map((s) => s.uid);
       ancestors.set(w.uid, ancestorUids);
-      // 折叠任一祖先都要隐藏整棵子树，而不只是直接子节点
       if (ancestorUids.some((a) => collapsedUids.has(a))) hiddenSet.add(w.uid);
       stack.push({ uid: w.uid, level });
     });
@@ -171,15 +174,67 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
     .filter(({ w }) => (showHidden || !w.hidden) && !hiddenByCollapse.has(w.uid));
 
   const setRow = (rowUid, patch) => onChange(widgets.map((w) => (w.uid === rowUid ? { ...w, ...patch } : w)));
-  const subtree = (index) => {
-    const base = levelOf(widgets[index]);
-    const rows = [widgets[index]];
-    for (let j = index + 1; j < widgets.length; j += 1) {
-      if (levelOf(widgets[j]) <= base) break;
-      rows.push(widgets[j]);
-    }
-    return rows;
+
+  /** 幅 / tabIndex 等列直接写 attrs；清空即删除该属性，交回生成侧的几何默认值 */
+  const setAttr = (rowUid, key, value) => {
+    const text = String(value ?? '').trim();
+    onChange(widgets.map((w) => {
+      if (w.uid !== rowUid) return w;
+      const attrs = { ...(w.attrs || {}) };
+      if (text === '') delete attrs[key];
+      else attrs[key] = text;
+      return { ...w, attrs };
+    }));
   };
+
+  // 日文名変更 → 词典最长匹配 → PascalCase；未命中时保留原英文名
+  const setJaName = (rowUid, value) => {
+    const translated = translateJaName(value, dict);
+    setRow(rowUid, translated ? { nameJa: value, name: translated } : { nameJa: value });
+  };
+
+  /** [start, end) 覆盖当前行及其所有后代 */
+  const blockRange = (index) => {
+    const base = levelOf(widgets[index]);
+    let end = index + 1;
+    while (end < widgets.length && levelOf(widgets[end]) > base) end += 1;
+    return [index, end];
+  };
+  const prevSibling = (index) => {
+    const base = levelOf(widgets[index]);
+    for (let i = index - 1; i >= 0; i -= 1) {
+      const level = levelOf(widgets[i]);
+      if (level < base) return -1;
+      if (level === base) return i;
+    }
+    return -1;
+  };
+  const nextSibling = (index) => {
+    const [, end] = blockRange(index);
+    if (end >= widgets.length) return -1;
+    return levelOf(widgets[end]) === levelOf(widgets[index]) ? end : -1;
+  };
+  const moveUp = (index) => {
+    const prev = prevSibling(index);
+    if (prev < 0) return;
+    const [start, end] = blockRange(index);
+    const next = [...widgets];
+    const block = next.splice(start, end - start);
+    next.splice(prev, 0, ...block);
+    onChange(next);
+  };
+  const moveDown = (index) => {
+    const sibling = nextSibling(index);
+    if (sibling < 0) return;
+    const [start, end] = blockRange(index);
+    const [, siblingEnd] = blockRange(sibling);
+    const next = [...widgets];
+    const block = next.splice(start, end - start);
+    next.splice(siblingEnd - block.length, 0, ...block);
+    onChange(next);
+  };
+
+  const subtree = (index) => widgets.slice(...blockRange(index));
   const insertAt = (index, rows) => {
     const next = [...widgets];
     next.splice(index, 0, ...rows);
@@ -195,6 +250,7 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
       level,
       hidden: false,
       attrs: {},
+      nameJa: '',
       name: `${opt.namePrefix || 'wdg'}${String(widgets.length + 1).padStart(3, '0')}`,
       maxlength: '',
     };
@@ -210,8 +266,10 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
     }
     return false;
   };
-  // 属性集合完全来自 spec：name / maxlength 已有独立列，这里展示其余属性
-  const attrFields = (opt) => (opt?.attributes || []).filter((a) => a !== 'name' && a !== 'maxlength');
+  // 属性集合完全来自 spec：name / maxlength / width / tabIndex 已有独立列，属性面板展示其余属性
+  const attrFields = (opt) => (opt?.attributes || [])
+    .filter((a) => !['name', 'maxlength', 'width', 'tabIndex'].includes(a));
+  const hasAttr = (opt, key) => (opt?.attributes || []).includes(key);
 
   const toggleCollapse = (rowUid) => {
     collapseTouched.current = true;
@@ -242,6 +300,44 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
     setCollapsedUids(new Set(widgets.filter((_, i) => isContainer(i)).map((w) => w.uid)));
   };
 
+  // 拖拽：整棵子树跟随；层级对齐目标行，spec 不允许该父节点时回退顶层
+  const dropOn = (targetIndex, position) => {
+    if (!dragUid) return;
+    const sourceIndex = widgets.findIndex((w) => w.uid === dragUid);
+    if (sourceIndex < 0) return;
+    const [start, end] = blockRange(sourceIndex);
+    if (targetIndex >= start && targetIndex < end) { setDragUid(''); setDropHint(null); return; }
+
+    const block = widgets.slice(start, end);
+    const targetLevel = levelOf(widgets[targetIndex]);
+    let shift = targetLevel - levelOf(block[0]);
+    const minLevel = Math.min(...block.map(levelOf));
+    if (minLevel + shift < 0) shift = -minLevel;
+
+    if (shift > 0) {
+      let parent = null;
+      for (let i = targetIndex - 1; i >= 0; i -= 1) {
+        const level = levelOf(widgets[i]);
+        if (level < targetLevel) {
+          if (level === targetLevel - 1) parent = widgets[i];
+          break;
+        }
+      }
+      if (!parent || !allowsNest(specLike, parent.tag, block[0].tag)) shift = -levelOf(block[0]);
+    }
+
+    let dest = position === 'before' ? targetIndex : blockRange(targetIndex)[1];
+    const moved = block.map((w) => ({ ...w, level: Math.max(0, levelOf(w) + shift) }));
+    if (dest > start) dest -= block.length;
+    const next = [...widgets];
+    next.splice(start, block.length);
+    next.splice(dest, 0, ...moved);
+    onChange(next);
+    setSelectedUid(block[0].uid);
+    setDragUid('');
+    setDropHint(null);
+  };
+
   const renderOutline = (nodes, depth = 0) => nodes.map(({ w, index, children }) => {
     const container = isContainer(index);
     const collapsed = collapsedUids.has(w.uid);
@@ -249,7 +345,7 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
       <Fragment key={w.uid}>
         <div className={`pg-outline-item${selectedUid === w.uid ? ' is-selected' : ''}`}
           style={{ paddingLeft: 6 + depth * 12 }} onClick={() => focusRow(w.uid, index)}
-          title={`${w.tag} · ${w.name}`}>
+          title={`${w.tag} · ${w.nameJa ? `${w.nameJa} / ` : ''}${w.name}`}>
           {container ? (
             <button type="button" className="pg-outline-toggle"
               onClick={(e) => { e.stopPropagation(); toggleCollapse(w.uid); }}>
@@ -257,7 +353,7 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
             </button>
           ) : <span className="pg-outline-dot" />}
           <span className="pg-outline-tag mono">{w.tag}</span>
-          <span className="pg-outline-name mono">{w.name}</span>
+          <span className="pg-outline-name mono">{w.nameJa || w.name}</span>
           {w.hidden ? <span className="pg-hidden-tag">隐</span> : null}
         </div>
         {children.length > 0 ? renderOutline(children, depth + 1) : null}
@@ -272,7 +368,7 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
       <div className="pg-card-head">
         <div>
           <h2>body · widget 列表</h2>
-          <p>左侧大纲定位 · 容器可折叠 · 種別クリックで模糊検索 · 属性は Maskat spec で決まります</p>
+          <p>输入日文名称自动翻译为英文（字典 {dictCount} 词 · 多文件按文件名排序，先出现的优先）· 左侧大纲定位 · 容器折叠 · 行可拖拽/上下移动</p>
         </div>
         <span className="pg-badge">{visible.length} / {widgets.length} 行</span>
       </div>
@@ -287,9 +383,12 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
               <tr>
                 <th className="pg-col-no">#</th>
                 <th className="pg-col-level">层级</th>
-                <th>widget 类型</th>
-                <th>名称（name）</th>
-                <th className="pg-col-len">字数</th>
+                <th className="pg-col-ja">widget日文名称</th>
+                <th className="pg-col-en">widget英文名称</th>
+                <th className="pg-col-type">widget类型</th>
+                <th className="pg-col-len">入力桁数</th>
+                <th className="pg-col-width">幅</th>
+                <th className="pg-col-tab">tabIndex</th>
                 <th className="pg-col-ops">操作</th>
               </tr>
             </thead>
@@ -301,11 +400,39 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
                 if (!levels.includes(level)) levels.push(level);
                 const expanded = expandedUid === w.uid;
                 const fields = attrFields(opt);
+                const dropClass = dropHint?.uid === w.uid ? ` is-drop-${dropHint.pos}` : '';
                 return (
                   <Fragment key={w.uid}>
-                    <tr data-uid={w.uid} className={selectedUid === w.uid ? 'is-selected' : ''}
-                      onClick={() => setSelectedUid(w.uid)}>
+                    <tr data-uid={w.uid} draggable="false"
+                      className={`${selectedUid === w.uid ? 'is-selected' : ''}${dropClass}`}
+                      onClick={() => setSelectedUid(w.uid)}
+                      onDragOver={(e) => {
+                        if (!dragUid || dragUid === w.uid) return;
+                        e.preventDefault();
+                        e.dataTransfer.dropEffect = 'move';
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const pos = e.clientY < rect.top + rect.height / 2 ? 'before' : 'after';
+                        if (dropHint?.uid !== w.uid || dropHint?.pos !== pos) setDropHint({ uid: w.uid, pos });
+                      }}
+                      onDragLeave={(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget)) setDropHint(null);
+                      }}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const pos = e.clientY < rect.top + rect.height / 2 ? 'before' : 'after';
+                        dropOn(i, pos);
+                      }}>
                       <td className="pg-col-no mono">
+                        <span className="pg-drag" draggable
+                          title="拖动调整顺序（含子 widget）"
+                          onDragStart={(e) => {
+                            e.stopPropagation();
+                            setDragUid(w.uid);
+                            e.dataTransfer.effectAllowed = 'move';
+                            e.dataTransfer.setData('text/plain', w.uid);
+                          }}
+                          onDragEnd={() => { setDragUid(''); setDropHint(null); }}>⋮⋮</span>
                         {isContainer(i) ? (
                           <button type="button" className="pg-outline-toggle"
                             title={collapsedUids.has(w.uid) ? '展开子 widget' : '折叠子 widget'}
@@ -330,7 +457,17 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
                           ))}
                         </select>
                       </td>
-                      <td>
+                      <td className="pg-col-ja">
+                        <input className="pg-input" value={w.nameJa || ''}
+                          placeholder="例：得意先コード"
+                          onChange={(e) => setJaName(w.uid, e.target.value)} />
+                      </td>
+                      <td className="pg-col-en">
+                        <input className="pg-input mono" value={w.name || ''}
+                          placeholder="CustomerCode"
+                          onChange={(e) => setRow(w.uid, { name: e.target.value })} />
+                      </td>
+                      <td className="pg-col-type">
                         <SearchableSelect value={w.tag} options={options || []}
                           title="クリックして widget 種別を模糊検索"
                           onChange={(tag) => {
@@ -343,17 +480,29 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
                             });
                           }} />
                       </td>
-                      <td>
-                        <input className="pg-input mono" value={w.name || ''}
-                          onChange={(e) => setRow(w.uid, { name: e.target.value })} />
-                      </td>
                       <td className="pg-col-len">
                         <input className="pg-input mono" type="number" min="1" max="9999"
                           disabled={!opt?.hasMaxlength}
-                          title={opt?.hasMaxlength ? 'maxlength 属性' : 'この widget は spec 上 maxlength 非対応'}
+                          title={opt?.hasMaxlength ? 'maxlength 属性（入力桁数）' : 'この widget は spec 上 maxlength 非対応'}
                           placeholder={opt?.hasMaxlength ? '' : '—'}
                           value={w.maxlength || ''}
                           onChange={(e) => setRow(w.uid, { maxlength: e.target.value })} />
+                      </td>
+                      <td className="pg-col-width">
+                        <input className="pg-input mono" type="number" min="1" max="9999"
+                          disabled={!hasAttr(opt, 'width')}
+                          title={hasAttr(opt, 'width') ? 'width 属性（空欄なら自動算出）' : 'この widget は spec 上 width 非対応'}
+                          placeholder={hasAttr(opt, 'width') ? '自動' : '—'}
+                          value={w.attrs?.width ?? ''}
+                          onChange={(e) => setAttr(w.uid, 'width', e.target.value)} />
+                      </td>
+                      <td className="pg-col-tab">
+                        <input className="pg-input mono" type="number" min="-1" max="9999"
+                          disabled={!hasAttr(opt, 'tabIndex')}
+                          title={hasAttr(opt, 'tabIndex') ? 'tabIndex 属性' : 'この widget は spec 上 tabIndex 非対応'}
+                          placeholder={hasAttr(opt, 'tabIndex') ? '' : '—'}
+                          value={w.attrs?.tabIndex ?? ''}
+                          onChange={(e) => setAttr(w.uid, 'tabIndex', e.target.value)} />
                       </td>
                       <td className="pg-col-ops">
                         <button type="button" className={`pg-mini${expanded ? ' is-on' : ''}`}
@@ -362,8 +511,17 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
                         <button type="button" className="pg-mini" title="当前位置新规（同じ层级で下に挿入）"
                           onClick={() => insertAt(i + 1, [newRow(level)])}>＋</button>
                         <button type="button" className="pg-mini" title="复制此行（含子 widget）"
-                          onClick={() => insertAt(i + subtree(i).length,
-                            subtree(i).map((r) => ({ ...r, uid: uid(), name: `${r.name}_copy` })))}>⧉</button>
+                          onClick={() => insertAt(blockRange(i)[1],
+                            subtree(i).map((r) => ({
+                              ...r,
+                              uid: uid(),
+                              name: `${r.name}_copy`,
+                              nameJa: r.nameJa ? `${r.nameJa}コピー` : '',
+                            })))}>⧉</button>
+                        <button type="button" className="pg-mini" title="上移（含子 widget）"
+                          disabled={prevSibling(i) < 0} onClick={() => moveUp(i)}>↑</button>
+                        <button type="button" className="pg-mini" title="下移（含子 widget）"
+                          disabled={nextSibling(i) < 0} onClick={() => moveDown(i)}>↓</button>
                         <button type="button" className="pg-mini pg-mini-danger" title="删除此行（含子 widget）"
                           onClick={() => {
                             const removed = new Set(subtree(i).map((r) => r.uid));
@@ -373,7 +531,7 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
                     </tr>
                     {expanded && (
                       <tr className="pg-attr-row">
-                        <td colSpan="6">
+                        <td colSpan="9">
                           <div className="pg-attr-head">
                             <strong className="mono">{w.tag}</strong>
                             <span>spec 属性（{fields.length}）</span>
@@ -398,7 +556,7 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
                 );
               })}
               {!visible.length && (
-                <tr><td colSpan="6" className="pg-empty">widget 行がありません。下の「行を追加」から追加してください。</td></tr>
+                <tr><td colSpan="9" className="pg-empty">widget 行がありません。下の「行を追加」から追加してください。</td></tr>
               )}
             </tbody>
           </table>
@@ -412,7 +570,7 @@ export default function WidgetTable({ widgets, options, nestRules, onChange }) {
           <input type="checkbox" checked={showHidden} onChange={(e) => setShowHidden(e.target.checked)} />
           显示隐藏行（{hiddenCount}）
         </label>
-        <span className="pg-hint">大纲点击定位 / 容器折叠 / ⚙ 属性 / 種別クリックで模糊検索 / 层级は spec.children で制限</span>
+        <span className="pg-hint">⋮⋮ 拖动 / ↑↓ 移动 / ⚙ 属性 / 日文名入力で英文名自動生成 / 幅は空欄なら自動算出</span>
       </div>
     </section>
   );

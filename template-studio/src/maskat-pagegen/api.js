@@ -11,6 +11,7 @@ async function request(path, options = {}) {
 }
 
 export const getSpec = () => request('/spec');
+export const getDict = () => request('/dict');
 export const generate = (definition) => request('/generate', {
   method: 'POST', body: JSON.stringify({ definition }),
 });

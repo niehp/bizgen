@@ -29,6 +29,7 @@ import { loadSpec } from './spec-loader.js';
 import * as maskatStore from './maskat-store.js';
 // Maskat 页面生成器：概要定义 → layout.xml，方案用 node:sqlite 持久化
 import * as pagegenStore from './pagegen-store.js';
+import { loadDictionary } from './dict-loader.js';
 import {
   pagegenOptions, normalizeHeader, normalizeWidgetRow, generatePageXml, DEFAULT_HEADER,
 } from '../shared/pagegen.js';
@@ -546,6 +547,19 @@ app.get('/api/pagegen/spec', wrap(() => ({
   nestRules: Object.fromEntries(Object.entries(MASKAT_SPEC.widgets || {})
     .map(([tag, def]) => [tag, def.children || []])),
 })));
+
+// 日英词典：spec/dict 下的 txt（日文<TAB>英文），多个文件按文件名升序、先出现优先
+app.get('/api/pagegen/dict', wrap(() => {
+  const dict = loadDictionary(path.join(__dirname, '..'));
+  return {
+    ok: true,
+    entries: dict.entries,
+    files: dict.files,
+    dirs: dict.dirs,
+    warnings: dict.warnings,
+    count: Object.keys(dict.entries).length,
+  };
+}));
 
 app.post('/api/pagegen/generate', wrap((req) => {
   const raw = req.body?.definition || req.body || {};
