@@ -9,6 +9,7 @@ import * as api from './api.js';
 import HeaderForm from './components/HeaderForm.jsx';
 import WidgetTable from './components/WidgetTable.jsx';
 import XmlFooter from './components/XmlFooter.jsx';
+import { getLayout, updateLayout, subscribeLayout } from './layout-state.js';
 import './pagegen.css';
 
 const uid = () => `r_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -27,12 +28,24 @@ export default function PageGenStudio({ onStatus }) {
   const [ready, setReady] = useState(false);
   const [saveState, setSaveState] = useState({ text: 'SQLite 自動保存の準備中…', type: 'info' });
   const [busy, setBusy] = useState(false);
+  const [layout, setLayout] = useState(getLayout);
   const generateTimer = useRef(null);
   const saveTimer = useRef(null);
   const skipNextSave = useRef(false);
   const prevPageType = useRef(null);
 
   const tell = useCallback((text, type = 'info') => onStatus?.({ type, text }), [onStatus]);
+
+  // 布局状态（顶部导航折叠由 App 订阅同一 store）
+  useEffect(() => subscribeLayout(setLayout), []);
+  const setPanel = (patch) => updateLayout(patch);
+  const toggleFocus = () => {
+    const next = !layout.focus;
+    // 专注模式：强制收起 header/footer 与顶部导航；退出时三者各自恢复默认收起
+    setPanel(next
+      ? { focus: true, headerCollapsed: true, footerCollapsed: true, topbarCollapsed: true }
+      : { focus: false, headerCollapsed: true, footerCollapsed: true, topbarCollapsed: true });
+  };
 
   const refreshPages = useCallback(() => {
     api.listPages().then((r) => setPages(r.pages || [])).catch(() => {});
@@ -197,7 +210,7 @@ export default function PageGenStudio({ onStatus }) {
   };
 
   return (
-    <div className="pg-studio">
+    <div className={`pg-studio${layout.focus ? ' is-focus' : ''}`}>
       <div className="pg-toolbar">
         <label className="pg-inline">自动保存名
           <span className="pg-save-name mono">{layoutNameOf(header) || '—'}</span>
@@ -212,11 +225,20 @@ export default function PageGenStudio({ onStatus }) {
           </select>
         </label>
         <button type="button" className="pg-btn pg-btn-danger" disabled={busy || !currentId} onClick={handleDelete}>删除保存</button>
+        <button type="button" className={`pg-btn${layout.focus ? ' pg-btn-primary' : ''}`}
+          title={layout.focus ? '退出专注模式（恢复各面板）' : '专注模式（折叠 header/footer/导航，表格吃满全屏）'}
+          onClick={toggleFocus}>{layout.focus ? '退出专注' : '专注模式'}</button>
         <span className="pg-spec-note">{options.length} 个 spec widget · SQLite 自动保存</span>
       </div>
 
-      <HeaderForm header={header} onChange={setHeader} />
-      <WidgetTable widgets={widgets} options={options} nestRules={nestRules} dict={dict} onChange={setWidgets} />
+      <HeaderForm header={header} onChange={setHeader}
+        collapsed={layout.focus || layout.headerCollapsed}
+        onToggle={(v) => setPanel({ headerCollapsed: v })}
+        height={layout.headerHeight}
+        onHeightChange={(v) => setPanel({ headerHeight: v })} />
+      <WidgetTable widgets={widgets} options={options} nestRules={nestRules} dict={dict} onChange={setWidgets}
+        focus={layout.focus} bodyHeight={layout.bodyHeight}
+        onBodyHeightChange={(v) => setPanel({ bodyHeight: v })} />
       <XmlFooter
         xml={result.xml}
         errors={result.errors}
@@ -224,7 +246,10 @@ export default function PageGenStudio({ onStatus }) {
         busy={busy}
         onCopy={handleCopy}
         onDownload={handleDownload}
-      />
+        collapsed={layout.focus || layout.footerCollapsed}
+        onToggle={(v) => setPanel({ footerCollapsed: v })}
+        height={layout.footerHeight}
+        onHeightChange={(v) => setPanel({ footerHeight: v })} />
     </div>
   );
 }

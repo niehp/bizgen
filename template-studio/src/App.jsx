@@ -13,6 +13,7 @@ import PageItemStudio from './pageitem/PageItemStudio.jsx';
 import WidgetSpacingStudio from './widget/WidgetSpacingStudio.jsx';
 import MaskatStudio from './maskat-studio/MaskatStudio.jsx';
 import PageGenStudio from './maskat-pagegen/PageGenStudio.jsx';
+import { getLayout, updateLayout, subscribeLayout } from './maskat-pagegen/layout-state.js';
 
 const viewFromHash = () => {
   const hash = window.location.hash.replace(/^#\/?/, '');
@@ -69,12 +70,16 @@ export default function App() {
   const [status, setStatus] = useState({ type: 'info', text: '準備中…' });
   const [saving, setSaving] = useState(false);
   const [view, setView] = useState(viewFromHash);
+  const [layout, setLayout] = useState(getLayout);
 
   useEffect(() => {
     const onHash = () => setView(viewFromHash());
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
+
+  // 顶部导航折叠状态与页面生成器共享（专注模式下强制收起）
+  useEffect(() => subscribeLayout(setLayout), []);
 
   const go = useCallback((next) => {
     window.location.hash = next === 'db' ? '#db'
@@ -253,9 +258,16 @@ export default function App() {
     }
   };
 
+  const topbarCollapsed = layout.topbarCollapsed || layout.focus;
+  const VIEW_LABELS = {
+    template: 'テンプレート生成', db: 'DB メタデータ / SQL 生成', excel: 'Excel 取込 / INSERT 生成',
+    java: 'Java 代码索引 / 检索', pageitem: '页面项目 → Maskat widget', spacing: 'Widget 间距计算',
+    'maskat-editor': 'Maskat Widget 编辑器', 'maskat-pagegen': 'Maskat 页面生成器',
+  };
+
   return (
     <div className="app">
-      <header className="topbar">
+      <header className={`topbar${topbarCollapsed ? ' is-collapsed' : ''}`}>
         <div className="brand">
           <span className="brand-mark" />
           <div>
@@ -263,6 +275,11 @@ export default function App() {
             <p>テンプレート変数 → 動的フォーム → コード生成</p>
           </div>
         </div>
+        <button type="button" className="topbar-toggle"
+          title={topbarCollapsed ? '展开导航' : '收起导航'}
+          onClick={() => updateLayout({ topbarCollapsed: !topbarCollapsed })}>
+          {topbarCollapsed ? `▸ ${VIEW_LABELS[view] || ''}` : '▾ 收起导航'}
+        </button>
 
         <nav className="main-nav" aria-label="機能切替">
           <button

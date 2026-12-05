@@ -4,7 +4,26 @@ import { allowsNest } from '../../../shared/pagegen.js';
 import { translateJaName } from '../../../shared/name-dict.js';
 
 const uid = () => `r_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-const levelOf = (w) => Number(w?.level || 0);
+const levelOf = (w) => {
+  const n = Number(w?.level);
+  return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+};
+/** 同层粗边框按层级循环取色，层数不限 */
+const SIBLING_COLORS = ['blue', 'amber', 'green', 'red', 'purple', 'teal'];
+
+/** 复制名：剥掉旧的数字/コピー后缀，从 _2 开始找全局未占用的名字 */
+function copiedName(name, used) {
+  const raw = String(name || '').trim();
+  const base = raw.replace(/_copy(?:_\d+)?$/i, '').replace(/_\d+$/i, '') || 'wdg';
+  let n = 2;
+  let candidate = `${base}_${n}`;
+  while (used.has(candidate)) {
+    n += 1;
+    candidate = `${base}_${n}`;
+  }
+  used.add(candidate);
+  return candidate;
+}
 
 /** 模糊匹配：子序列命中即可，连续命中得分更低；用于逐行 widget 类型过滤 */
 function fuzzyScore(value, query) {
@@ -32,6 +51,7 @@ function SearchableSelect({ value, options, onChange, title }) {
   const rootRef = useRef(null);
   const buttonRef = useRef(null);
   const inputRef = useRef(null);
+  const popRef = useRef(null);
 
   const matches = useMemo(() => options
     .map((o) => ({
@@ -52,7 +72,11 @@ function SearchableSelect({ value, options, onChange, title }) {
   useEffect(() => {
     if (!open) return undefined;
     const onDown = (e) => { if (!rootRef.current?.contains(e.target)) setOpen(false); };
-    const onScroll = () => setOpen(false);
+    // only close on scrolls OUTSIDE the popup; scrolling the option list itself must keep it open
+    const onScroll = (e) => {
+      if (popRef.current?.contains(e.target)) return;
+      setOpen(false);
+    };
     document.addEventListener('mousedown', onDown);
     window.addEventListener('scroll', onScroll, true);
     window.addEventListener('resize', onScroll);
@@ -94,7 +118,7 @@ function SearchableSelect({ value, options, onChange, title }) {
         <span className="pg-combo-caret">▾</span>
       </button>
       {open && (
-        <div className="pg-combo-pop" style={{ left: place.left, top: place.top, width: place.width }}>
+        <div className="pg-combo-pop" ref={popRef} style={{ left: place.left, top: place.top, width: place.width }}>
           <input ref={inputRef} className="pg-input pg-combo-search" value={query}
             placeholder="模糊检索 widget 类型…" aria-label="模糊检索 widget 类型"
             onChange={(e) => { setQuery(e.target.value); setActive(0); }}
@@ -117,15 +141,23 @@ function SearchableSelect({ value, options, onChange, title }) {
   );
 }
 
-export default function WidgetTable({ widgets, options, nestRules, dict, onChange }) {
+const clampBody = (v, lo, hi) => Math.min(hi, Math.max(lo, Number(v) || lo));
+
+export default function WidgetTable({ widgets, options, nestRules, dict, onChange, focus, bodyHeight, onBodyHeightChange }) {
   const [showHidden, setShowHidden] = useState(false);
   const [expandedUid, setExpandedUid] = useState('');
   const [selectedUid, setSelectedUid] = useState('');
+  // 多选：checkedUids 与「单击聚焦行 selectedUid」互不干扰；Shift 点击按可见行范围勾选
+  const [checkedUids, setCheckedUids] = useState(() => new Set());
+  const [bulkLevel, setBulkLevel] = useState(1);
+  const lastCheckRef = useRef(-1);
   const [collapsedUids, setCollapsedUids] = useState(() => new Set());
   const [dragUid, setDragUid] = useState('');
   const [dropHint, setDropHint] = useState(null);
+  const [outlineMenu, setOutlineMenu] = useState(null);
   const collapseTouched = useRef(false);
   const tableRef = useRef(null);
+  const bodyRef = useRef(null);
   const byTag = Object.fromEntries((options || []).map((o) => [o.tag, o]));
   const dictCount = Object.keys(dict || {}).length;
   const specLike = useMemo(() => ({
@@ -157,6 +189,25 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
     setCollapsedUids(new Set(widgets.filter((_, i) => isContainer(i)).map((w) => w.uid)));
   }, [widgets]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Outline 右键菜单：点击别处 / 滚动 / Esc 关闭
+  useEffect(() => {
+    if (!outlineMenu) return undefined;
+    const close = () => setOutlineMenu(null);
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    window.addEventListener('mousedown', close);
+    window.addEventListener('contextmenu', close);
+    window.addEventListener('scroll', close, true);
+    window.addEventListener('resize', close);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('mousedown', close);
+      window.removeEventListener('contextmenu', close);
+      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('resize', close);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [outlineMenu]);
+
   const outline = useMemo(() => {
     const roots = [];
     const stack = [];
@@ -175,6 +226,39 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
 
   const setRow = (rowUid, patch) => onChange(widgets.map((w) => (w.uid === rowUid ? { ...w, ...patch } : w)));
 
+  // ---- 多选：Shift 范围按「可见行」计算，符合用户屏幕上看到的范围 ----
+  const toggleCheck = (index, shiftKey) => {
+    const target = widgets[index];
+    if (!target) return;
+    if (shiftKey && lastCheckRef.current >= 0) {
+      const vis = visible.findIndex((v) => v.w.uid === target.uid);
+      const anchorRow = widgets[lastCheckRef.current];
+      const anchor = visible.findIndex((v) => v.w.uid === anchorRow?.uid);
+      if (vis >= 0 && anchor >= 0) {
+        const [a, b] = [Math.min(vis, anchor), Math.max(vis, anchor)];
+        const ids = visible.slice(a, b + 1).map((v) => v.w.uid);
+        setCheckedUids((prev) => {
+          const next = new Set(prev);
+          ids.forEach((id) => next.add(id));
+          return next;
+        });
+        lastCheckRef.current = index;
+        return;
+      }
+    }
+    setCheckedUids((prev) => {
+      const next = new Set(prev);
+      if (next.has(target.uid)) next.delete(target.uid);
+      else next.add(target.uid);
+      return next;
+    });
+    lastCheckRef.current = index;
+  };
+  const selectAll = () => setCheckedUids(new Set(widgets.map((w) => w.uid)));
+  const invertSelect = () => setCheckedUids((prev) => new Set(
+    widgets.map((w) => w.uid).filter((u) => !prev.has(u))));
+  const clearCheck = () => { setCheckedUids(new Set()); lastCheckRef.current = -1; };
+
   /** 幅 / tabIndex 等列直接写 attrs；清空即删除该属性，交回生成侧的几何默认值 */
   const setAttr = (rowUid, key, value) => {
     const text = String(value ?? '').trim();
@@ -187,10 +271,10 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
     }));
   };
 
-  // 日文名変更 → 词典最长匹配 → PascalCase；未命中时保留原英文名
+  // 日文名変更 → 词典最长匹配 → PascalCase；未命中时「英文名 = 日文名」（契约要求）
   const setJaName = (rowUid, value) => {
     const translated = translateJaName(value, dict);
-    setRow(rowUid, translated ? { nameJa: value, name: translated } : { nameJa: value });
+    setRow(rowUid, { nameJa: value, name: translated || value });
   };
 
   /** [start, end) 覆盖当前行及其所有后代 */
@@ -240,10 +324,16 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
     next.splice(index, 0, ...rows);
     onChange(next);
   };
-  const newRow = (level = 0) => {
-    const first = (options || []).some((o) => o.tag === 'textBox')
-      ? 'textBox' : (options?.[0]?.tag || 'textBox');
+  const newRow = (level = 0, preferredTag = '') => {
+    const first = preferredTag && byTag[preferredTag]
+      ? preferredTag
+      : ((options || []).some((o) => o.tag === 'textBox')
+        ? 'textBox' : (options?.[0]?.tag || 'textBox'));
     const opt = byTag[first] || {};
+    const prefix = opt.namePrefix || 'wdg';
+    const used = new Set(widgets.map((w) => String(w.name || '')));
+    let n = 1;
+    while (used.has(`${prefix}${String(n).padStart(3, '0')}`)) n += 1;
     return {
       uid: uid(),
       tag: first,
@@ -251,7 +341,7 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
       hidden: false,
       attrs: {},
       nameJa: '',
-      name: `${opt.namePrefix || 'wdg'}${String(widgets.length + 1).padStart(3, '0')}`,
+      name: `${prefix}${String(n).padStart(3, '0')}`,
       maxlength: '',
     };
   };
@@ -266,6 +356,56 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
     }
     return false;
   };
+
+  /**
+   * 批量改层级。两种语义：
+   * - 层级 ±1（delta）：勾选块连同子树整体平移，保持内部相对层级。
+   * - 设为指定层级（set）：块内「勾选行」直接落到目标层级（全选时所有行同层）；
+   *   块内未勾选行按父块 delta 平移，仍跟随父节点。
+   * 父子同时勾选时只从顶层块出发，避免子树被处理两次。
+   * 层级不设上限（仅钳制为非负整数）；非法嵌套交由生成侧 buildTree 降级并告警。
+   */
+  const applyBulkLevel = (mode, value) => {
+    if (!checkedUids.size) return 0;
+    const next = [...widgets];
+    const clampLevel = (n) => Math.max(0, Math.round(Number(n) || 0));
+    const targetOf = (base) => clampLevel(mode === 'delta' ? base + value : value);
+    const touched = new Set();
+    const blockEnd = (i) => {
+      const base = levelOf(widgets[i]);
+      let end = i + 1;
+      while (end < widgets.length && levelOf(widgets[end]) > base) end += 1;
+      return end;
+    };
+    const ancestorChecked = (i) => {
+      const base = levelOf(widgets[i]);
+      for (let j = i - 1; j >= 0; j -= 1) {
+        if (levelOf(widgets[j]) < base) return checkedUids.has(widgets[j].uid);
+      }
+      return false;
+    };
+
+    widgets.forEach((w, i) => {
+      if (!checkedUids.has(w.uid) || ancestorChecked(i)) return;
+      const base = levelOf(w);
+      const delta = targetOf(base) - base;
+      const end = blockEnd(i);
+      for (let k = i; k < end; k += 1) {
+        if (touched.has(widgets[k].uid)) continue;
+        const picked = checkedUids.has(widgets[k].uid);
+        const newLevel = mode === 'set' && picked
+          ? targetOf(base)
+          : clampLevel(levelOf(next[k]) + delta);
+        if (newLevel === levelOf(next[k])) continue;
+        next[k] = { ...next[k], level: newLevel };
+        touched.add(widgets[k].uid);
+      }
+    });
+
+    if (touched.size) onChange(next);
+    return touched.size;
+  };
+
   // 属性集合完全来自 spec：name / maxlength / width / tabIndex 已有独立列，属性面板展示其余属性
   const attrFields = (opt) => (opt?.attributes || [])
     .filter((a) => !['name', 'maxlength', 'width', 'tabIndex'].includes(a));
@@ -338,6 +478,24 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
     setDropHint(null);
   };
 
+  /** container 追加时优先取 spec.children 里第一个可定位子 widget */
+  const preferredChildTag = (parentTag) => {
+    const children = nestRules?.[parentTag] || [];
+    const found = children.find((tag) => tag !== '*' && byTag[tag]);
+    return found || 'textBox';
+  };
+
+  const openOutlineMenu = (e, w, index) => {
+    e.preventDefault();
+    setSelectedUid(w.uid);
+    setOutlineMenu({
+      index,
+      x: Math.min(e.clientX, window.innerWidth - 188),
+      // 菜单最多 3 项（删除/追加/折叠展开），据此钳制避免超出视口下沿
+      y: Math.min(e.clientY, window.innerHeight - 130),
+    });
+  };
+
   const renderOutline = (nodes, depth = 0) => nodes.map(({ w, index, children }) => {
     const container = isContainer(index);
     const collapsed = collapsedUids.has(w.uid);
@@ -345,7 +503,8 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
       <Fragment key={w.uid}>
         <div className={`pg-outline-item${selectedUid === w.uid ? ' is-selected' : ''}`}
           style={{ paddingLeft: 6 + depth * 12 }} onClick={() => focusRow(w.uid, index)}
-          title={`${w.tag} · ${w.nameJa ? `${w.nameJa} / ` : ''}${w.name}`}>
+          onContextMenu={(e) => openOutlineMenu(e, w, index)}
+          title={`${w.tag} · ${w.nameJa ? `${w.nameJa} / ` : ''}${w.name}（右击可删除/追加）`}>
           {container ? (
             <button type="button" className="pg-outline-toggle"
               onClick={(e) => { e.stopPropagation(); toggleCollapse(w.uid); }}>
@@ -363,8 +522,31 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
 
   const hiddenCount = widgets.filter((w) => w.hidden).length;
 
+  // body 高度拖拽（专注模式下 body 吃满，禁用拖拽）
+  const startBodyResize = (e) => {
+    if (focus) return;
+    e.preventDefault();
+    const startY = e.clientY;
+    const startH = bodyHeight || bodyRef.current?.getBoundingClientRect().height || 440;
+    const move = (ev) => onBodyHeightChange?.(clampBody(startH + ev.clientY - startY, 160, 1200));
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      document.body.style.userSelect = '';
+    };
+    document.body.style.userSelect = 'none';
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  // 层级下拉随数据动态扩展，不再固定 0~4
+  const maxLevel = widgets.reduce((m, w) => Math.max(m, levelOf(w)), 0);
+  const levelOptions = Array.from({ length: maxLevel + 2 }, (_, i) => i);
+  const bulkOptions = Array.from(new Set([...levelOptions, bulkLevel])).sort((a, b) => a - b);
+
   return (
-    <section className="pg-card pg-body">
+    <section ref={bodyRef} className={`pg-card pg-body${focus ? ' is-focus' : ''}`}
+      style={!focus && bodyHeight ? { height: bodyHeight, flex: 'none' } : undefined}>
       <div className="pg-card-head">
         <div>
           <h2>body · widget 列表</h2>
@@ -383,28 +565,33 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
               <tr>
                 <th className="pg-col-no">#</th>
                 <th className="pg-col-level">层级</th>
-                <th className="pg-col-ja">widget日文名称</th>
-                <th className="pg-col-en">widget英文名称</th>
-                <th className="pg-col-type">widget类型</th>
-                <th className="pg-col-len">入力桁数</th>
+                <th className="pg-col-ja" title="widget日文名称">日</th>
+                <th className="pg-col-en" title="widget英文名称">英</th>
+                <th className="pg-col-type" title="widget类型">类型</th>
+                <th className="pg-col-len" title="入力桁数">桁数</th>
                 <th className="pg-col-width">幅</th>
-                <th className="pg-col-tab">tabIndex</th>
+                <th className="pg-col-tab" title="tabIndex">tab</th>
                 <th className="pg-col-ops">操作</th>
               </tr>
             </thead>
             <tbody>
-              {visible.map(({ w, index: i }) => {
+              {visible.map(({ w, index: i }, vi) => {
                 const opt = byTag[w.tag];
                 const level = levelOf(w);
-                const levels = [0, 1, 2, 3];
-                if (!levels.includes(level)) levels.push(level);
+                // 同层相邻行（按当前可见行判断）加粗分隔线，颜色按层级循环
+                const nextSameLevel = Boolean(visible[vi + 1] && levelOf(visible[vi + 1].w) === level);
+                const levels = levelOptions;
+                const dialogOn = w.dialog === undefined ? Boolean(w.openDialog) : Boolean(w.dialog);
+                const fromToOn = Boolean(w.fromTo);
                 const expanded = expandedUid === w.uid;
                 const fields = attrFields(opt);
                 const dropClass = dropHint?.uid === w.uid ? ` is-drop-${dropHint.pos}` : '';
                 return (
                   <Fragment key={w.uid}>
-                    <tr data-uid={w.uid} draggable="false"
-                      className={`${selectedUid === w.uid ? 'is-selected' : ''}${dropClass}`}
+                    <tr data-uid={w.uid} data-level={level} draggable="false"
+                      data-sibling={nextSameLevel ? 'true' : undefined}
+                      style={{ '--pg-sibling-color': `var(--pg-line-${level % SIBLING_COLORS.length})` }}
+                      className={`${selectedUid === w.uid ? 'is-selected' : ''}${checkedUids.has(w.uid) ? ' is-checked' : ''}${dropClass}`}
                       onClick={() => setSelectedUid(w.uid)}
                       onDragOver={(e) => {
                         if (!dragUid || dragUid === w.uid) return;
@@ -424,6 +611,11 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
                         dropOn(i, pos);
                       }}>
                       <td className="pg-col-no mono">
+                        <input type="checkbox" className="pg-row-check"
+                          checked={checkedUids.has(w.uid)}
+                          title="勾选以批量改层级（Shift 点击可范围选择）"
+                          onClick={(e) => e.stopPropagation()}
+                          onChange={(e) => toggleCheck(i, e.nativeEvent?.shiftKey)} />
                         <span className="pg-drag" draggable
                           title="拖动调整顺序（含子 widget）"
                           onDragStart={(e) => {
@@ -477,8 +669,30 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
                               attrs: {},
                               name: w.name || `${o.namePrefix || 'wdg'}${String(i + 1).padStart(3, '0')}`,
                               maxlength: o.hasMaxlength ? w.maxlength : '',
+                              dialog: tag === 'textBox' ? dialogOn : false,
+                              fromTo: (tag === 'textBox' || tag === 'dateTextBox') ? fromToOn : false,
                             });
                           }} />
+                        <div className="pg-row-flags">
+                          {w.tag === 'textBox' && (
+                            <label className="pg-opendialog"
+                              title="dialog=ON：自动生成 24×24 iconButton(name=widget名) 与 nameF4Text 的 readTextBox">
+                              <input type="checkbox" checked={dialogOn}
+                                onClick={(e) => e.stopPropagation()}
+                                onChange={(e) => setRow(w.uid, { dialog: e.target.checked })} />
+                              dialog
+                            </label>
+                          )}
+                          {(w.tag === 'textBox' || w.tag === 'dateTextBox') && (
+                            <label className="pg-opendialog"
+                              title="From/To=ON：原 widget 不生成，改为同类型 name+From / name+To；label 只生成一个，name=原 widget 名">
+                              <input type="checkbox" checked={fromToOn}
+                                onClick={(e) => e.stopPropagation()}
+                                onChange={(e) => setRow(w.uid, { fromTo: e.target.checked })} />
+                              From/To
+                            </label>
+                          )}
+                        </div>
                       </td>
                       <td className="pg-col-len">
                         <input className="pg-input mono" type="number" min="1" max="9999"
@@ -510,14 +724,16 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
                           onClick={() => setExpandedUid(expanded ? '' : w.uid)}>⚙</button>
                         <button type="button" className="pg-mini" title="当前位置新规（同じ层级で下に挿入）"
                           onClick={() => insertAt(i + 1, [newRow(level)])}>＋</button>
-                        <button type="button" className="pg-mini" title="复制此行（含子 widget）"
-                          onClick={() => insertAt(blockRange(i)[1],
-                            subtree(i).map((r) => ({
+                        <button type="button" className="pg-mini" title="复制此行（含子 widget，name 自动数字计数保全局唯一）"
+                          onClick={() => {
+                            const used = new Set(widgets.map((r) => String(r.name || '')));
+                            insertAt(blockRange(i)[1], subtree(i).map((r) => ({
                               ...r,
                               uid: uid(),
-                              name: `${r.name}_copy`,
+                              name: copiedName(r.name, used),
                               nameJa: r.nameJa ? `${r.nameJa}コピー` : '',
-                            })))}>⧉</button>
+                            })));
+                          }}>⧉</button>
                         <button type="button" className="pg-mini" title="上移（含子 widget）"
                           disabled={prevSibling(i) < 0} onClick={() => moveUp(i)}>↑</button>
                         <button type="button" className="pg-mini" title="下移（含子 widget）"
@@ -564,6 +780,8 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
       </div>
       <div className="pg-table-foot">
         <button type="button" className="pg-btn" onClick={() => onChange([...widgets, newRow()])}>＋ 行を追加</button>
+        <button type="button" className="pg-mini" title="勾选全部行（含隐藏行）" onClick={selectAll}>全选</button>
+        <button type="button" className="pg-mini" title="反选全部行" onClick={invertSelect}>反选</button>
         <button type="button" className="pg-mini" title="展开全部容器" onClick={expandAll}>全展</button>
         <button type="button" className="pg-mini" title="折叠全部容器" onClick={collapseAll}>全折</button>
         <label className="pg-inline">
@@ -571,7 +789,69 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
           显示隐藏行（{hiddenCount}）
         </label>
         <span className="pg-hint">⋮⋮ 拖动 / ↑↓ 移动 / ⚙ 属性 / 日文名入力で英文名自動生成 / 幅は空欄なら自動算出</span>
+        {!focus && <span className="pg-hint pg-body-hint">下端 ⟷ 拖动可调整 body 高度</span>}
+        {!focus && bodyHeight > 0 && (
+          <button type="button" className="pg-btn" title="恢复 body 高度自适应"
+            onClick={() => onBodyHeightChange?.(0)}>自适应高度</button>
+        )}
       </div>
+      {checkedUids.size > 0 && (
+        <div className="pg-bulk-bar">
+          <span className="pg-bulk-count">已选 {checkedUids.size} 行</span>
+          <button type="button" className="pg-mini" title="勾选行（含子树）层级 -1"
+            onClick={() => applyBulkLevel('delta', -1)}>层级 −1</button>
+          <button type="button" className="pg-mini" title="勾选行（含子树）层级 +1"
+            onClick={() => applyBulkLevel('delta', 1)}>层级 +1</button>
+          <select className="pg-select pg-bulk-level" value={bulkLevel}
+            title="目标层级"
+            onChange={(e) => setBulkLevel(Number(e.target.value))}>
+            {bulkOptions.map((lv) => (
+              <option key={lv} value={lv}>{lv === 0 ? '顶层' : `└ ${lv}`}</option>
+            ))}
+          </select>
+          <button type="button" className="pg-btn" title="把勾选行（含子树）整体设为该层级"
+            onClick={() => applyBulkLevel('set', bulkLevel)}>应用层级</button>
+          <span className="pg-hint">子树跟随 · 非法嵌套由生成侧降级告警</span>
+          <button type="button" className="pg-mini" title="清空勾选" onClick={clearCheck}>清空</button>
+        </div>
+      )}
+      {outlineMenu && widgets[outlineMenu.index] && (() => {
+        const target = widgets[outlineMenu.index];
+        const container = Boolean(byTag[target.tag]?.container);
+        const level = levelOf(target);
+        return (
+          <div className="pg-outline-menu" style={{ left: outlineMenu.x, top: outlineMenu.y }}
+            onMouseDown={(e) => e.stopPropagation()} onContextMenu={(e) => e.preventDefault()}>
+            <div className="pg-outline-menu-title mono">{target.tag} · {target.name}</div>
+            <button type="button" onClick={() => {
+              const removed = new Set(subtree(outlineMenu.index).map((r) => r.uid));
+              onChange(widgets.filter((x) => !removed.has(x.uid)));
+              setOutlineMenu(null);
+            }}>删除该widget（含子树）</button>
+            <button type="button" title={container ? 'container：在该 widget 的下一层追加' : '非 container：在该 widget 的下一个位置追加'}
+              onClick={() => {
+                const row = container
+                  ? newRow(level + 1, preferredChildTag(target.tag))
+                  : newRow(level);
+                insertAt(container ? outlineMenu.index + 1 : blockRange(outlineMenu.index)[1], [row]);
+                setOutlineMenu(null);
+              }}>
+              追加widget{container ? '（下一层）' : '（下一个位置）'}
+            </button>
+            {container && (
+              <button type="button"
+                title={collapsedUids.has(target.uid) ? '展开该 container 的子 widget' : '折叠该 container 的子 widget'}
+                onClick={() => { toggleCollapse(target.uid); setOutlineMenu(null); }}>
+                {collapsedUids.has(target.uid) ? '展开该widget' : '折叠该widget'}
+              </button>
+            )}
+          </div>
+        );
+      })()}
+      {!focus && (
+        <div className="pg-resize-handle" title="拖动调整 body 高度"
+          onPointerDown={startBodyResize}><span /></div>
+      )}
     </section>
   );
 }

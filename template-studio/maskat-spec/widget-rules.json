@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-02T13:26:39.597Z",
+    "generatedAt": "2026-12-05T11:26:03.485Z",
     "sourceFiles": [
       {
         "file": "bindingConfiguration_intramarta-all.json",
@@ -25,21 +25,21 @@
       },
       {
         "file": "bindingConfiguration_intramartx.json",
-        "bytes": 45452,
-        "definitions": 25,
+        "bytes": 7108,
+        "definitions": 5,
         "nsPrefix": "intramartx",
         "namespaceURI": "http://biz-integral.com/intramartx/2.0.0"
       },
       {
         "file": "bindingConfiguration_intramart.json",
-        "bytes": 63929,
-        "definitions": 35,
+        "bytes": 63556,
+        "definitions": 33,
         "nsPrefix": "intramart",
         "namespaceURI": "http://intra_mart.co.jp/maskat/1.0.0"
       }
     ],
-    "tagCount": 85,
-    "positionableCount": 38,
+    "tagCount": 80,
+    "positionableCount": 35,
     "layoutStructure": {
       "root": "layoutDef",
       "children": [

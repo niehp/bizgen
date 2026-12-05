@@ -1,3 +1,5 @@
+import ResizableCard from './ResizableCard.jsx';
+
 const FIELDS = [
   { key: 'applicationId', label: 'applicationId', hint: 'アプリケーション ID' },
   { key: 'moduleId', label: 'moduleId', hint: 'モジュール ID' },
@@ -5,19 +7,21 @@ const FIELDS = [
   { key: 'featureId', label: 'featureId', hint: '機能 ID' },
 ];
 
-export default function HeaderForm({ header, onChange }) {
+export default function HeaderForm({ header, onChange, collapsed, onToggle, height, onHeightChange }) {
   const set = (key, value) => onChange({ ...header, [key]: value });
   const layoutName = ['applicationId', 'moduleId', 'usecaseId', 'featureId']
     .map((k) => header?.[k] || '').join('_');
   return (
-    <section className="pg-card pg-header">
-      <div className="pg-card-head">
-        <div>
-          <h2>header · 画面情報</h2>
-          <p>4 つの ID と画面名を入力し、普通页面 / 对话框を選択します</p>
-        </div>
-        <span className="pg-badge mono">layout name = {layoutName || '—'}</span>
-      </div>
+    <ResizableCard
+      id="header"
+      className="pg-header"
+      title="header · 画面情報"
+      subtitle="4 つの ID と画面名を入力し、普通页面 / 对话框を選択します（1 行表示・高さ調整可・隠す可）"
+      badge={<span className="pg-badge mono">layout name = {layoutName || '—'}</span>}
+      collapsed={collapsed} onToggle={onToggle}
+      height={height} onHeightChange={onHeightChange}
+      minHeight={56} maxHeight={320}
+    >
       <div className="pg-form-grid">
         {FIELDS.map((f) => (
           <label key={f.key} className="pg-field">
@@ -41,6 +45,6 @@ export default function HeaderForm({ header, onChange }) {
           </select>
         </label>
       </div>
-    </section>
+    </ResizableCard>
   );
 }

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-02T13:26:39.597Z",
+    "generatedAt": "2026-12-05T11:26:03.485Z",
     "sourceFiles": [
       {
         "file": "bindingConfiguration_intramarta-all.json",
@@ -25,21 +25,21 @@
       },
       {
         "file": "bindingConfiguration_intramartx.json",
-        "bytes": 45452,
-        "definitions": 25,
+        "bytes": 7108,
+        "definitions": 5,
         "nsPrefix": "intramartx",
         "namespaceURI": "http://biz-integral.com/intramartx/2.0.0"
       },
       {
         "file": "bindingConfiguration_intramart.json",
-        "bytes": 63929,
-        "definitions": 35,
+        "bytes": 63556,
+        "definitions": 33,
         "nsPrefix": "intramart",
         "namespaceURI": "http://intra_mart.co.jp/maskat/1.0.0"
       }
     ],
-    "tagCount": 85,
-    "positionableCount": 38,
+    "tagCount": 80,
+    "positionableCount": 35,
     "layoutStructure": {
       "root": "layoutDef",
       "children": [
@@ -128,7 +128,7 @@
     "accordionContainer": {
       "tag": "accordionContainer",
       "xmlTag": "accordionContainer",
-      "className": "maskat.intramartx.widget.AccordionContainer",
+      "className": "maskat.intramart.widget.AccordionContainerWrapper",
       "extend": "dijit._Container",
       "attributes": {
         "name": {
@@ -152,53 +152,56 @@
         "width": {
           "name": "width",
           "type": "length",
-          "required": true,
-          "property": ""
+          "required": false,
+          "property": "",
+          "defaultValue": "100%"
         },
         "height": {
           "name": "height",
           "type": "length",
-          "required": true,
+          "required": false,
+          "property": "",
+          "defaultValue": "100%"
+        },
+        "title": {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "duration": {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "property": "",
+          "defaultValue": 250
+        },
+        "cssStyle": {
+          "name": "cssStyle",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "cssClass": {
+          "name": "cssClass",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "contextMenu": {
+          "name": "contextMenu",
+          "type": "string",
+          "required": false,
           "property": ""
         },
-        "tabWidth": {
-          "name": "tabWidth",
-          "type": "length",
+        "tooltip": {
+          "name": "tooltip",
+          "type": "string",
           "required": false,
           "property": ""
-        },
-        "tabIndex": {
-          "name": "tabIndex",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 1
-        },
-        "expand": {
-          "name": "expand",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "none",
-            "bottom",
-            "right",
-            "both"
-          ]
-        },
-        "expandRightMargin": {
-          "name": "expandRightMargin",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 4
-        },
-        "expandBottomMargin": {
-          "name": "expandBottomMargin",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 4
         }
       },
       "attributeNames": [
@@ -207,31 +210,32 @@
         "left",
         "width",
         "height",
-        "tabWidth",
-        "tabIndex",
-        "expand",
-        "expandRightMargin",
-        "expandBottomMargin"
+        "title",
+        "duration",
+        "cssStyle",
+        "cssClass",
+        "contextMenu",
+        "tooltip"
       ],
       "eventAttributes": [],
       "children": [
-        "accordionInnerContainer"
+        "accordionPane",
+        "contentPane"
       ],
       "repeatChildren": [
-        "accordionInnerContainer"
+        "accordionPane",
+        "contentPane"
       ],
       "positionable": true,
       "hasSize": true,
       "requiredAttributes": [
         "name",
         "top",
-        "left",
-        "width",
-        "height"
+        "left"
       ],
-      "source": "bindingConfiguration_intramartx.json",
-      "nsPrefix": "intramartx",
-      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
+      "source": "bindingConfiguration_intramarta-all.json",
+      "nsPrefix": "intramart",
+      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
     "accordionPane": {
       "tag": "accordionPane",
@@ -2061,7 +2065,7 @@
       "requiredAttributes": [
         "key"
       ],
-      "source": "bindingConfiguration_intramart.json",
+      "source": "bindingConfiguration_intramarta-all.json",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -3706,7 +3710,7 @@
       "positionable": false,
       "hasSize": false,
       "requiredAttributes": [],
-      "source": "bindingConfiguration_intramart.json",
+      "source": "bindingConfiguration_intramarta-all.json",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -9623,349 +9627,6 @@
       "requiredAttributes": [
         "top",
         "left",
-        "name"
-      ],
-      "source": "bindingConfiguration_intramartx.json",
-      "nsPrefix": "intramartx",
-      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
-    },
-    "tabInnerContainer": {
-      "tag": "tabInnerContainer",
-      "xmlTag": "tabInnerContainer",
-      "className": "maskat.intramartx.widget.TabInnerContainer",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "label": {
-          "name": "label",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "selected": {
-          "name": "selected",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        }
-      },
-      "attributeNames": [
-        "name",
-        "label",
-        "selected"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "*"
-      ],
-      "repeatChildren": [
-        "*"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_intramartx.json",
-      "nsPrefix": "intramartx",
-      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
-    },
-    "groupBox": {
-      "tag": "groupBox",
-      "xmlTag": "groupBox",
-      "className": "maskat.intramartx.widget.GroupBox",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "label": {
-          "name": "label",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "labelCssClass": {
-          "name": "labelCssClass",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "useBorder": {
-          "name": "useBorder",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "expand": {
-          "name": "expand",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "none",
-            "bottom",
-            "right",
-            "both"
-          ]
-        },
-        "expandRightMargin": {
-          "name": "expandRightMargin",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 4
-        },
-        "expandBottomMargin": {
-          "name": "expandBottomMargin",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 4
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "width",
-        "height",
-        "label",
-        "labelCssClass",
-        "useBorder",
-        "expand",
-        "expandRightMargin",
-        "expandBottomMargin"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "*"
-      ],
-      "repeatChildren": [
-        "*"
-      ],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name",
-        "top",
-        "left",
-        "width",
-        "height"
-      ],
-      "source": "bindingConfiguration_intramartx.json",
-      "nsPrefix": "intramartx",
-      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
-    },
-    "accordionInnerContainer": {
-      "tag": "accordionInnerContainer",
-      "xmlTag": "accordionInnerContainer",
-      "className": "maskat.intramartx.widget.AccordionInnerContainer",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "label": {
-          "name": "label",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "selected": {
-          "name": "selected",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        }
-      },
-      "attributeNames": [
-        "name",
-        "label",
-        "selected"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "*"
-      ],
-      "repeatChildren": [
-        "*"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_intramartx.json",
-      "nsPrefix": "intramartx",
-      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
-    },
-    "suggestBox": {
-      "tag": "suggestBox",
-      "xmlTag": "suggestBox",
-      "className": "maskat.intramartx.widget.SuggestBox",
-      "extend": "",
-      "attributes": {
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "searchAttr": {
-          "name": "searchAttr",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "name"
-        },
-        "valueAttr": {
-          "name": "valueAttr",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "value"
-        },
-        "imeMode": {
-          "name": "imeMode",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "auto",
-            "active",
-            "inactive",
-            "disabled"
-          ],
-          "defaultValue": "auto"
-        }
-      },
-      "attributeNames": [
-        "top",
-        "left",
-        "name",
-        "width",
-        "height",
-        "searchAttr",
-        "valueAttr",
-        "imeMode"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "top",
-        "left",
-        "name"
-      ],
-      "source": "bindingConfiguration_intramartx.json",
-      "nsPrefix": "intramartx",
-      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
-    },
-    "lwc": {
-      "tag": "lwc",
-      "xmlTag": "lwc",
-      "className": "maskat.intramartx.widget.VariableWidget",
-      "extend": "",
-      "attributes": {
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "0px"
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "0px"
-        },
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "top",
-        "left",
-        "name"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": true,
-      "hasSize": false,
-      "requiredAttributes": [
         "name"
       ],
       "source": "bindingConfiguration_intramartx.json",

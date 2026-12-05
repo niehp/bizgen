@@ -301,13 +301,6 @@
                 }
             },
 
-            hidden: {
-                attributes: {
-                    key: { type: "string", required: true, defaultValue: "key" },
-                    value: { type: "string", defaultValue: "" }
-                }
-            },
-
             filteringSelect: {
                 type: maskat.intramart.widget.FilteringSelectWrapper,
                 attributes: {
@@ -533,12 +526,6 @@
                     typeMap: { property:"typeMaps", repeat: true },
                     item: { property: "items", repeat: true },
                     comparatorMap: { property: "comparatorMaps", repeat: true }
-                }
-            },
-
-            item: {
-                attributes: {
-                    "*": { type: "string" }
                 }
             },
 

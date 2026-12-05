@@ -4,6 +4,15 @@
   gap: 10px; padding: 12px 16px 16px;
   background: var(--bg); color: var(--text);
   font-family: var(--sans); overflow: hidden;
+  /* 同层粗边框按层级循环取色（无底色） */
+  --pg-line-0: var(--border-strong);
+  --pg-line-1: var(--blue);
+  --pg-line-2: var(--amber);
+  --pg-line-3: var(--teal);
+  --pg-line-4: var(--red);
+  --pg-line-5: #7c3aed;
+  /* 选中行底色：比勾选态（--blue-soft）更深，便于区分单击选中与批量勾选 */
+  --pg-selected-bg: color-mix(in srgb, var(--blue) 20%, var(--surface));
 }
 .pg-studio * { box-sizing: border-box; }
 .pg-studio h1, .pg-studio h2, .pg-studio p { margin: 0; }
@@ -48,6 +57,17 @@
 }
 .pg-card-head h2 { font-size: 13px; font-weight: 700; }
 .pg-card-head p { font-size: 10px; color: var(--hint); margin-top: 2px; }
+.pg-card-head-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.pg-collapse-btn { margin-right: 0; }
+.pg-card.is-collapsed { flex: none !important; height: auto !important; min-height: 0 !important; }
+/* 下端の高さ調整ハンドル：ドラッグでパネル高さを変更 */
+.pg-resize-handle {
+  flex: 0 0 9px; height: 9px; cursor: ns-resize; display: flex;
+  align-items: center; justify-content: center; touch-action: none;
+  border-top: 1px solid var(--border); background: var(--surface-soft, var(--surface));
+}
+.pg-resize-handle span { width: 34px; height: 2px; border-radius: 2px; background: var(--border-strong); }
+.pg-resize-handle:hover span { background: var(--blue); }
 .pg-badge {
   font-size: 10px; color: var(--blue); background: var(--blue-soft);
   border-radius: 999px; padding: 3px 9px; max-width: 420px;
@@ -55,7 +75,7 @@
 }
 .pg-actions { display: flex; gap: 6px; }
 
-/* header：表单 */
+/* header：表单（高さは ResizableCard が制御） */
 .pg-header { flex: none; }
 /* header 强制单行：字段等比压缩，窄屏时横向滚动而不是换行 */
 .pg-form-grid {
@@ -90,7 +110,10 @@
 .pg-combo-empty { padding: 10px; font-size: 11px; color: var(--hint); text-align: center; }
 
 /* body：左侧大纲 + 右侧可滚动 widget 表 */
-.pg-body { flex: 3 1 360px; min-height: 280px; }
+.pg-body { flex: 3 1 360px; min-height: 160px; }
+/* 专注模式：header/footer 已折叠，body 吃满剩余空间 */
+.pg-studio.is-focus { gap: 6px; padding-top: 8px; }
+.pg-studio.is-focus .pg-body { flex: 1 1 auto; }
 .pg-body-main { display: flex; flex: 1; min-height: 0; min-width: 0; }
 .pg-outline {
   flex: 0 0 190px; display: flex; flex-direction: column; min-height: 0;
@@ -111,31 +134,79 @@
 .pg-outline-dot { flex: 0 0 14px; text-align: center; color: var(--hint); }
 .pg-outline-tag { flex: 0 1 auto; max-width: 88px; overflow: hidden; text-overflow: ellipsis; }
 .pg-outline-name { flex: 0 1 auto; color: var(--hint); overflow: hidden; text-overflow: ellipsis; }
-.pg-table-wrap { overflow: auto; flex: 1; min-height: 0; min-width: 0; }
-.pg-table tbody tr.is-selected > td:first-child { box-shadow: inset 3px 0 var(--blue); }
-.pg-table { width: 100%; min-width: 1020px; border-collapse: collapse; font-size: 12px; }
-.pg-table th, .pg-table td {
-  text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border);
-  vertical-align: middle;
+/* Outline 右键菜单 */
+.pg-outline-menu {
+  position: fixed; z-index: 50; width: 180px; padding: 4px;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
 }
-.pg-table th { font-size: 10px; color: var(--muted); font-weight: 600;
-  position: sticky; top: 0; background: var(--surface-soft, var(--surface)); z-index: 1; }
+.pg-outline-menu-title {
+  padding: 4px 6px; margin-bottom: 2px; font-size: 10px; color: var(--muted);
+  border-bottom: 1px solid var(--border); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pg-outline-menu button {
+  display: block; width: 100%; padding: 6px; text-align: left;
+  background: transparent; border: 0; border-radius: 5px;
+  color: var(--text); font: inherit; font-size: 11px; cursor: pointer;
+}
+.pg-outline-menu button:hover { background: var(--blue-soft); color: var(--blue); }
+.pg-table-wrap { overflow: auto; flex: 1; min-height: 0; min-width: 0; }
+/* Excel 风格：横竖网格线齐全，单元格紧凑，行号列灰底类似行头 */
+.pg-table { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0;
+  font-size: 12px; border: 1px solid var(--border-strong); background: var(--surface); }
+.pg-table th, .pg-table td {
+  text-align: left; padding: 3px 5px; vertical-align: middle;
+  border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+}
+.pg-table th:last-child, .pg-table td:last-child { border-right: 0; }
+.pg-table tbody tr:last-child > td { border-bottom: 0; }
+/* 紧凑模式：行高 47px → 约 30px，输入框压薄但保持可录入 */
+.pg-table td .pg-input, .pg-table td .pg-select { padding: 3px 6px; font-size: 11px; line-height: 1.3; }
+.pg-table .pg-mini { width: 22px; height: 22px; }
+.pg-body-hint { margin-left: auto; }
+.pg-table th { font-size: 10px; color: var(--text); font-weight: 700;
+  position: sticky; top: 0; background: var(--teal-soft); z-index: 1; }
 .pg-table td .pg-input, .pg-table td .pg-select { width: 100%; }
-.pg-col-no { width: 74px; text-align: center !important; color: var(--hint); }
-.pg-col-level { width: 64px; }
-.pg-col-ja { width: 124px; }
-.pg-col-en { width: 130px; }
-.pg-col-type { width: 140px; }
-.pg-col-len { width: 74px; }
-.pg-col-width { width: 68px; }
-.pg-col-tab { width: 68px; }
-.pg-col-ops { width: 176px; white-space: nowrap; }
+.pg-col-no { width: 84px; text-align: center !important; color: var(--hint); }
+/* 多选：勾选框放在 # 列，保持既有 9 列顺序不变 */
+.pg-row-check {
+  width: 12px; height: 12px; margin: 0 3px 0 0; padding: 0;
+  vertical-align: middle; cursor: pointer; accent-color: var(--blue);
+}
+/* 同层相邻行用粗边框收口，颜色由 data-level 循环取；拖拽落点提示优先级更高 */
+.pg-table tbody tr[data-sibling="true"] > td { border-bottom: 2px solid var(--pg-sibling-color, var(--border-strong)); }
+.pg-table tbody tr.is-checked > td { background: var(--blue-soft); }
+/* Excel 风格选中行：整行变色 + 左侧强调条；优先级高于勾选态 */
+.pg-table tbody tr.is-selected > td { background: var(--pg-selected-bg); }
+.pg-table tbody tr.is-selected > td:first-child { box-shadow: inset 3px 0 var(--blue); }
+.pg-table tbody tr.is-selected > td.pg-col-ops { background: var(--pg-selected-bg); }
+.pg-bulk-bar {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  padding: 6px 12px; border-top: 1px solid var(--border);
+  background: var(--blue-soft);
+}
+.pg-bulk-count { font-size: 11px; font-weight: 700; color: var(--blue); }
+.pg-bulk-level { width: 82px; padding: 3px 5px !important; font-size: 11px !important; }
+.pg-col-level { width: 52px; }
+.pg-col-ja { width: 78px; }
+.pg-col-en { width: 92px; }
+.pg-col-type { width: 124px; }
+.pg-row-flags { display: flex; align-items: center; gap: 5px; margin-top: 2px; white-space: nowrap; }
+.pg-opendialog {
+  display: inline-flex; align-items: center; gap: 2px;
+  font-size: 9px; color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+.pg-opendialog input { width: 11px; height: 11px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+.pg-col-len { width: 52px; }
+.pg-col-width { width: 54px; }
+.pg-col-tab { width: 52px; }
+.pg-col-ops { width: 156px; white-space: nowrap; }
 /* 列が多いので操作列は右に固定し、横スクロールしても常に押せるようにする */
 .pg-table th.pg-col-ops, .pg-table td.pg-col-ops {
   position: sticky; right: 0; background: var(--surface);
   box-shadow: inset 1px 0 var(--border);
 }
-.pg-table th.pg-col-ops { z-index: 2; background: var(--surface-soft, var(--surface)); }
+.pg-table th.pg-col-ops { z-index: 2; background: var(--teal-soft); }
 .pg-drag {
   display: inline-block; width: 14px; margin-right: 2px; font-size: 10px;
   letter-spacing: -2px; color: var(--hint); cursor: grab; user-select: none;
@@ -171,8 +242,8 @@
 .pg-hint { font-size: 10px; color: var(--hint); }
 .pg-empty { text-align: center; color: var(--hint); padding: 24px !important; }
 
-/* footer：XML */
-.pg-footer { flex: 1 1 180px; min-height: 180px; }
+/* footer：XML（高さは ResizableCard が制御） */
+.pg-footer { flex: none; min-height: 96px; }
 .pg-messages { display: flex; flex-direction: column; gap: 3px; padding: 6px 12px; }
 .pg-msg { font-size: 11px; border-radius: 6px; padding: 4px 8px; }
 .pg-msg-error { color: var(--red); background: var(--red-soft); }

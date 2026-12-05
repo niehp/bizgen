@@ -20,6 +20,11 @@ const clampInt = (v, lo, hi, fallback) => {
   const n = Number(str(v).trim());
   return Number.isFinite(n) ? Math.min(hi, Math.max(lo, Math.round(n))) : fallback;
 };
+/** 层级不设上限：只要求非负整数 */
+const levelOf = (v) => {
+  const n = Number(str(v).trim());
+  return Number.isFinite(n) ? Math.max(0, Math.round(n)) : 0;
+};
 const xmlEscape = (v) => str(v)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
@@ -38,6 +43,100 @@ export const DEFAULT_HEADER = {
   pageType: 'page',
   dialogName: 'dlgAccountSearch',
 };
+
+/**
+ * 自动生成 widget（不进入 widget 列表，只写入 featureId.xml）。
+ * label 的 name 与被说明的 widget 同名（一个原始行只生成一个）；
+ * itemFileWriteStore 沿用 sampleLayout 的 itmFlWrtStr+stem，适用于 filteringSelect / grid。
+ */
+const LABEL_TAGS = new Set([
+  'textBox', 'dateTextBox', 'numberTextBox',
+  'readTextBox', 'readDateTextBox', 'readNumberTextBox', 'textarea',
+]);
+const STORE_TAGS = new Set(['filteringSelect', 'grid']);
+const TYPE_STEMS = ['nmbTxtBx', 'dtTxtBx', 'txtbx', 'txtBx', 'nmb', 'dt', 'stc', 'txa'];
+function stemOf(name) {
+  const s = String(name || '').trim();
+  for (const p of TYPE_STEMS) {
+    if (s.length > p.length && s.toLowerCase().startsWith(p.toLowerCase())) return s.slice(p.length);
+  }
+  return s;
+}
+function autoRow(tag, name, attrs, level) {
+  return {
+    tag, name, attrs, level, maxlength: '', hidden: false,
+    valid: true, nameJa: '', dialog: false, fromTo: false, auto: true,
+  };
+}
+
+/** From/To=ON：原 widget 不输出，替换为同类型的 +From / +To 两个自动 widget */
+function replacementRows(row) {
+  if (!row.fromTo) return [row];
+  return ['From', 'To'].map((suffix) => ({
+    ...row,
+    name: `${row.name}${suffix}`,
+    auto: true,
+    fromTo: false,
+  }));
+}
+
+/**
+ * 行前置自动项：
+ * - label：7 类输入 widget，一个原始行只生成一个，name = 该 widget 的 name。
+ * - itemFileWriteStore：filteringSelect / grid，name 仍沿用 sampleLayout 的 itmFlWrtStr+stem。
+ */
+function pushAutoBefore(out, row, labelName = row.name) {
+  if (LABEL_TAGS.has(row.tag)) {
+    out.push(autoRow('label', labelName, {
+      text: row.nameJa || row.name,
+      required: 'true',
+    }, row.level));
+  }
+  if (STORE_TAGS.has(row.tag)) {
+    out.push(autoRow('itemFileWriteStore', `itmFlWrtStr${stemOf(row.name)}`, {}, row.level));
+  }
+}
+
+/** 行后置项：dialog=ON 的任意 widget → 24×24 iconButton(name=widget名) + nameF4Text readTextBox */
+function pushAfter(out, row) {
+  if (!row.dialog) return;
+  out.push(autoRow('iconButton', row.name, {
+    width: '24', height: '24', label: 'F4', showLabel: 'false',
+  }, row.level));
+  out.push(autoRow('readTextBox', `${row.name}F4Text`, {
+    ...(row.attrs?.width ? { width: row.attrs.width } : {}),
+  }, row.level));
+}
+
+/**
+ * 展开自动生成项：按「原始行 + 子树」递归输出。
+ * 前置项紧跟每一行，后置项推迟到该行子树之后，避免抢走原有子树；
+ * From/To 只给原始行生成一个 label，From/To 替换行与 dialog 后置项都只进 XML。
+ */
+function expandAutoWidgets(rows) {
+  const out = [];
+  const emit = (i) => {
+    const row = rows[i];
+    const units = replacementRows(row);
+    if (row.fromTo) {
+      // 一个原始行只出一个 label，名字用原 widget 的 name，不带 From/To 后缀
+      pushAutoBefore(out, row, row.name);
+      units.forEach((unit) => out.push(unit));
+    } else {
+      units.forEach((unit) => {
+        pushAutoBefore(out, unit, unit.name);
+        out.push(unit);
+      });
+    }
+    let j = i + 1;
+    while (j < rows.length && rows[j].level > row.level) j = emit(j);
+    units.forEach((unit) => pushAfter(out, unit));
+    return j;
+  };
+  let i = 0;
+  while (i < rows.length) i = emit(i);
+  return out;
+}
 
 /** 新建一行的默认名称：分类前缀 + 3 位序号 */
 export function defaultWidgetName(tag, seq = 1, spec) {
@@ -124,19 +223,27 @@ export function normalizeWidgetRow(raw, spec, index = 0) {
   const tag = str(r.tag);
   const def = spec?.widgets?.[tag];
   const maxlength = str(r.maxlength).trim();
-  // 英文名只允许 XML 属性安全字符；若用户误把日文留在英文列，回退默认名
-  const rawName = str(r.name).replace(/[^A-Za-z0-9_\-.]/g, '').slice(0, 80);
+  // name 只允许 XML 属性值安全字符；词典未命中时英文名=日文名，故保留 Unicode 文字
+  // （XML 属性允许日文，xmlEscape 会转义引号等危险字符）
+  const rawName = str(r.name)
+    .replace(/[\u0000-\u001f<>"'&]/g, '')
+    .trim()
+    .slice(0, 80);
   return {
     tag,
     name: rawName || defaultWidgetName(tag, index + 1, spec),
     nameJa: str(r.nameJa).slice(0, 120),
     maxlength: /^\d{1,4}$/.test(maxlength) ? String(clampInt(maxlength, 1, 9999, 0)) : '',
-    level: clampInt(r.level, 0, 4, 0),
+    level: levelOf(r.level),
     attrs: r.attrs && typeof r.attrs === 'object' && !Array.isArray(r.attrs)
       ? Object.fromEntries(Object.entries(r.attrs)
         .filter(([k, v]) => /^[A-Za-z][A-Za-z0-9]*$/.test(k) && v !== null && v !== undefined)
         .map(([k, v]) => [k, str(v).slice(0, 200)])) : {},
     hidden: Boolean(r.hidden),
+    // dialog 兼容旧 openDialog：ON 时任意 widget 都追加 iconButton + readTextBox
+    dialog: r.dialog === undefined ? Boolean(r.openDialog) : Boolean(r.dialog),
+    // From/To：原 widget 不生成，替换为同名 +From / +To 两个同类型 widget
+    fromTo: Boolean(r.fromTo),
     valid: Boolean(def && def.positionable),
   };
 }
@@ -286,7 +393,8 @@ export function generatePageXml(input, spec) {
   }
   const body = [];
   const bodyIndent = header.pageType === 'dialog' ? '      ' : '    ';
-  const roots = buildTree(rows.filter((r) => r.valid), spec, warnings);
+  // 自动生成的 label / itemFileWriteStore / F4 关联 widget 只进入 XML，不进入 widget 列表
+  const roots = buildTree(expandAutoWidgets(rows).filter((r) => r.valid), spec, warnings);
   roots.forEach((node) => body.push(renderNode(node, spec, usedNs, bodyIndent, warnings, 0)));
   const nsDecl = [...usedNs.entries()]
     .filter(([, uri]) => uri)

@@ -57,6 +57,24 @@ body {
 
 .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
+/* 顶部导航折叠：默认收起为细条，只保留品牌 + 当前视图 + 展开按钮 */
+.topbar-toggle {
+  font-family: inherit; font-size: 12px; padding: 5px 12px; cursor: pointer;
+  border: 1px solid var(--border-strong); border-radius: 7px;
+  background: var(--surface); color: var(--muted); white-space: nowrap;
+}
+.topbar-toggle:hover { color: var(--blue); border-color: var(--blue); }
+.topbar.is-collapsed { padding: 5px 14px; gap: 10px; flex-wrap: nowrap; }
+.topbar.is-collapsed .brand h1 { font-size: 13px; }
+.topbar.is-collapsed .brand p,
+.topbar.is-collapsed .main-nav,
+.topbar.is-collapsed .topbar-actions { display: none; }
+.topbar.is-collapsed .brand-mark { width: 24px; height: 24px; }
+.topbar.is-collapsed .brand-mark::before { top: 7px; }
+.topbar.is-collapsed .brand-mark::after { top: 14px; }
+/* 展开态时折叠按钮靠右 */
+.topbar:not(.is-collapsed) .topbar-toggle { margin-left: auto; order: 9; }
+
 /* ---------- controls ---------- */
 .control {
   font-family: inherit; font-size: 13px; color: var(--text);
