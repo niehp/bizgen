@@ -86,7 +86,7 @@
 .pg-field { display: flex; flex-direction: column; gap: 3px; font-size: 10px; color: var(--muted); min-width: 0; }
 .pg-field > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pg-field .pg-input, .pg-field .pg-select { width: 100%; padding: 4px 6px; font-size: 11px; }
-.pg-col-level { width: 76px; }
+.pg-col-level { width: 64px; }
 /* 每行独立的 widget 类型模糊检索下拉 */
 .pg-combo { position: relative; width: 100%; }
 .pg-combo-btn { width: 100%; display: flex; align-items: center; gap: 6px; text-align: left; overflow: hidden; }
@@ -187,7 +187,32 @@
 }
 .pg-bulk-count { font-size: 11px; font-weight: 700; color: var(--blue); }
 .pg-bulk-level { width: 82px; padding: 3px 5px !important; font-size: 11px !important; }
-.pg-col-level { width: 52px; }
+/* 层级徽章：色块跟随同层粗边框配色，树形 └ 缩进直观显示深度 */
+.pg-level { width: 100%; }
+.pg-level-btn {
+  display: flex; align-items: center; gap: 3px; width: 100%;
+  padding: 2px 4px; font-size: 10px; line-height: 1.2;
+  color: var(--text); background: transparent; border: 1px solid transparent;
+  border-radius: 4px; cursor: pointer; text-align: left;
+}
+.pg-level-btn:hover { border-color: var(--border-strong); background: var(--surface-soft, var(--surface)); }
+.pg-level-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 2px; background: var(--pg-sibling-color, var(--blue)); }
+.pg-level-text { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-level-caret { color: var(--hint); font-size: 8px; }
+.pg-level-pop {
+  position: fixed; z-index: 1000; min-width: 92px; max-height: 260px; overflow: auto;
+  padding: 4px; background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 8px; box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+.pg-level-opt {
+  display: flex; align-items: center; gap: 6px; width: 100%;
+  padding: 4px 6px; font-size: 11px; color: var(--text);
+  background: transparent; border: 0; border-radius: 5px; cursor: pointer; text-align: left;
+}
+.pg-level-opt:hover:not(:disabled) { background: var(--blue-soft); }
+.pg-level-opt.is-current { color: var(--blue); font-weight: 700; }
+.pg-level-opt:disabled { opacity: .35; cursor: not-allowed; }
+.pg-level-hint { margin-left: auto; font-size: 9px; color: var(--hint); }
 .pg-col-ja { width: 78px; }
 .pg-col-en { width: 92px; }
 .pg-col-type { width: 124px; }

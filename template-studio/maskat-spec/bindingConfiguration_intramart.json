@@ -1,12 +1,200 @@
         {
             namespaceURI:"http://intra_mart.co.jp/maskat/1.0.0",
 
-            gridContentPane: {
-                type:  maskat.intramart.widget.GridContentPaneWrapper,
+            titleBar: {
+                type:  maskat.intramart.widget.TitleBarWrapper,
+                attributes: {
+                    title: { type: "string", defaultValue: "no title" },
+                    titleFlg: { type: "boolean", defaultValue: false },
+                    titleBgColor: { type: "string", defaultValue: "#f3f3f3" },
+                    titleColor: { type: "string", defaultValue: "#01278C" },
+                    top: { type: "length", defaultValue: "10" },
+                    left: { type: "length", defaultValue: "10" },
+                    name: { type: "string", required: true },
+                    width: { type: "length"},
+                    height: { type: "length"},
+                    tooltip: { type: "string" },
+                    contextMenu: { type: "string" },
+                    closable: { type: "boolean", defaultValue: false },
+                    selected: { type: "boolean", defaultValue: false },
+                    layoutAlign: { type: "enum",
+                                   values: [ "top", "left", "right", "bottom", "client", "none" ],
+                                   defaultValue: "none" },
+                    cssStyle: { type: "string", defaultValue: "" },
+                    cssClass: { type: "string", defaultValue:"dijitTitleBar"},
+                    sizeShare: { type: "number", defaultValue: 10 },
+                    sizeMin: { type: "number", defaultValue: 10 },
+                    dragFlg: { type: "boolean", defaultValue: false },
+                    titleName: { type: "string", defaultValue: "" },
+                    iconClass: { type: "enum",
+                          values: [
+                                  "titlebarIcon btnIconActive",
+                                  "titlebarIcon btnIconBlanketDeliberation",
+                                  "titlebarIcon btnIconClose",
+                                  "titlebarIcon btnIconComplete",
+                                  "titlebarIcon btnIconCopy",
+                                  "titlebarIcon btnIconDelete",
+                                  "titlebarIcon btnIconEdit",
+                                  "titlebarIcon btnIconFlow",
+                                  "titlebarIcon btnIconHelp", 
+                                  "titlebarIcon btnIconInfo",
+                                  "titlebarIcon btnIconList",
+                                  "titlebarIcon btnIconNew",
+                                  "titlebarIcon btnIconNext",
+                                  "titlebarIcon btnIconNextDown",
+                                  "titlebarIcon btnIconNextUp",
+                                  "titlebarIcon btnIconPrevious",
+                                  "titlebarIcon btnIconPrint",
+                                  "titlebarIcon btnIconRefresh",
+                                  "titlebarIcon btnIconSave",
+                                  "titlebarIcon btnIconSearch",
+                                  "titlebarIcon btnIconTitle",
+                                  "titlebarIcon bizBtnIconBizOrganization",
+                                  "titlebarIcon bizBtnIconBizOrganizationGroup",
+                                  "titlebarIcon bizBtnIconBeforeBlack",
+                                  "titlebarIcon bizBtnIconBlack",
+                                  "titlebarIcon bizBtnIconRed",
+                                  "titlebarIcon bizBtnIconPostable",
+                                  "titlebarIcon bizBtnIconNotPostable",
+                                  "titlebarIcon bizBtnIconHaveChild",
+                                  "titlebarIcon bizBtnIconNotHaveChild",
+                                  "titlebarIcon bizBtnIconDetail",
+                                  "titlebarIcon bizBtnIconDisplaySaved",
+                                  "titlebarIcon bizBtnIconEntry",
+                                  "titlebarIcon bizBtnIconReference"
+                                  ],
+                          defaultValue: "titlebarIcon btnIconTitle" }
+                }
+            },
+
+            toolbar: {
+                type: maskat.intramart.widget.ToolbarWrapper,
                 attributes: {
                     name: { type: "string", required: true },
-                    top: { type: "length", defaultValue: "0px" },
-                    left: { type: "length", defaultValue: "0px" },
+                    top: { type: "length", required: true },
+                    left: { type: "length", required: true },
+                    width: { type: "length", defaultValue: "100%" },
+                    height: { type: "length", defaultValue: "100%" },
+                    contextMenu: { type: "string" },
+                    tooltip: { type: "string" },
+                    title: { type: "string", defaultValue:""},
+                    cssStyle: { type: "string", defaultValue:""},
+                    cssClass: { type: "string", defaultValue:""}
+                },
+                children: {
+                    iconButton: { property: "children", repeat: true },
+                    button: { property: "children", repeat: true },
+                    toolbarSeparator: { property: "children", repeat: true }
+                }
+            },
+
+            tabContainer: {
+                type:  maskat.intramart.widget.TabContainerWrapper,
+                prefix: tabCtnr,
+                extend: "dijit._Container",
+                attributes: {
+                    name: { type: "string", required: true },
+                    top: { type: "length", required: true },
+                    left: { type: "length", required: true },
+                    width: { type: "length", defaultValue: "100%" },
+                    height: { type: "length", defaultValue: "100%" },
+                    title: { type: "string", defaultValue:""},
+                    tabPosition: { type: "enum",
+                                    values: [ "top", "bottom", "left-h", "right-h"],
+                                    defaultValue: "top" },
+                    cssStyle: { type: "string", defaultValue:""},
+                    cssClass: { type: "string", defaultValue:""},
+                    contextMenu: { type: "string" },
+                    doLayout: {type: "boolean", defaultValue: true },
+                    tabStrip: { type: "boolean", defaultValue: false },
+                    nested: { type: "boolean", defaultValue: false },
+                    tooltip: { type: "string" }
+                },
+                children: {
+                    "contentPane": { property: "children", repeat: true }
+                }
+            },
+
+            contentPane: {
+                type:  maskat.intramart.widget.ContentPaneWrapper,
+                prefix: cntPn,
+                attributes: {
+                    name: { type: "string", required: true },
+                    top: { type: "length", defaultValue: "0" },
+                    left: { type: "length", defaultValue: "0" },
+                    width: { type: "length" },
+                    height: { type: "length" },
+                    title: { type: "string", defaultValue: "no title" },
+                    errorMessage: { type: "string" },
+                    extractContent: { type: "boolean", defaultValue: false },
+                    href: { type: "string" },
+                    isLoaded: { type: "boolean" },
+                    loadingMessage: { type: "string" },
+                    parseOnLoad: { type: "boolean", defaultValue: true },
+                    refreshOnShow: { type: "boolean", defaultValue: false },
+                    closable: { type: "boolean", defaultValue: false },
+                    selected: { type: "boolean", defaultValue: false },
+                    layoutAlign: { type: "enum",
+                                   values: [ "top", "left", "right", "bottom", "client", "none" ],
+                                   defaultValue: "none" },
+                    cssStyle: { type: "string", defaultValue:""},
+                    cssClass: { type: "string", defaultValue:""},
+                    sizeShare: { type: "number", defaultValue: 10 },
+                    sizeMin: { type: "number", defaultValue: 10 },
+                    contextMenu: { type: "string" },
+                    tooltip: { type: "string" },
+                    titleFlg: { type: "boolean", defaultValue: false },
+                    preload: { type: "boolean", defaultValue: false },
+                    dragFlg: { type: "boolean", defaultValue: false },
+                    resizeSingleChild: { type: "boolean", defaultValue: false },
+                    titleBgColor: { type: "string", defaultValue: "#f3f3f3" },
+                    titleColor: { type: "string", defaultValue: "#01278C" }
+                },
+                children: {
+                    "*": { property: "children", repeat: true }
+                }
+            },
+
+            titlePane: {
+                type: maskat.intramart.widget.TitlePaneWrapper,
+                prefix: ttlPn,
+                attributes: {
+                    top: { type: "length" },
+                    left: { type: "length" },
+                    name: { type: "string", required: true },
+                    width: { type: "length", defaultValue: "100%" },
+                    height: { type: "length", defaultValue: "100%" },
+                    tooltip: { type: "string" },
+                    contextMenu: { type: "string" },
+                    title: { type: "string", defaultValue: "no title" },
+                    open: { type: "boolean", defaultValue: false },
+                    duration: { type: "number", defaultValue: 250 },
+                    errorMessage: { type: "string" },
+                    extractContent: { type: "boolean", defaultValue: false },
+                    href: { type: "string" },
+                    isLoaded: { type: "boolean" },
+                    loadingMessage: { type: "string" },
+                    parseOnLoad: { type: "boolean", defaultValue: true },
+                    preload: { type: "boolean", defaultValue: false },
+                    preventCache: { type: "boolean", defaultValue: false },
+                    refreshOnShow: { type: "boolean", defaultValue: false },
+                    cssStyle: { type: "string", defaultValue:""},
+                    cssClass: { type: "string", defaultValue:""},
+                    resizeSingleChild: { type: "boolean", defaultValue: false },
+                    doLayout: { type: "boolean", defaultValue: true }
+                },
+                children: {
+                    "*": { property: "children", repeat: true }
+                }
+            },
+
+            gridContentPane: {
+                type:  maskat.intramart.widget.GridContentPaneWrapper,
+                prefix: cntPn,
+                attributes: {
+                    name: { type: "string", required: true },
+                    top: { type: "length", defaultValue: "0" },
+                    left: { type: "length", defaultValue: "0" },
                     width: { type: "length" },
                     height: { type: "length" },
                     title: { type: "string", defaultValue: "no title" },
@@ -32,8 +220,8 @@
                     preload: { type: "boolean", defaultValue: false },
                     dragFlg: { type: "boolean", defaultValue: false },
                     resizeSingleChild: { type: "boolean", defaultValue: false },
-                    titleBgColor: { type: "string", defaultValue: maskat.intramart.core.Constants.GRIDCONTENTPANE_TITLEBGCOLOR },
-                    titleColor: { type: "string", defaultValue: maskat.intramart.core.Constants.GRIDCONTENTPANE_TITLECOLOR }
+                    titleBgColor: { type: "string", defaultValue: "#f3f3f3" },
+                    titleColor: { type: "string", defaultValue: "#01278C" }
                 },
                 children: {
                     "*": { property: "children", repeat: true }
@@ -42,6 +230,7 @@
 
             button: {
                 type: maskat.intramart.widget.ButtonWrapper,
+                prefix: btn,
                 attributes: {
                     name: { type: "string", required: true },
                     top: { type: "length" },
@@ -71,16 +260,17 @@
 
             hiddenButton: {
                 type: maskat.intramart.widget.HiddenButtonWrapper,
+                prefix: hidBtn,
                 attributes: {
                     name: { type: "string", required: true },
-                    top: { type: "length", defaultValue: "0px" },
-                    left: { type: "length", defaultValue: "0px" },
+                    top: { type: "length", defaultValue: "0" },
+                    left: { type: "length", defaultValue: "0" },
                     label: { type: "string", defaultValue:"" },
                     showLabel: { type: "boolean", defaultValue: true },
                     iconClass: { type: "string" },
                     disabled: {type: "boolean", defaultValue: false },
                     tabIndex: { type: "number", defaultValue: 0 },
-                    cssStyle: { type: "string", defaultValue: maskat.intramart.core.Constants.HIDDENBUTTON_STYLE },
+                    cssStyle: { type: "string", defaultValue: "display:none;" },
                     cssClass: { type: "string", defaultValue:""},
                     contextMenu: { type: "string" },
                     title: { type: "string", defaultValue:""},
@@ -95,6 +285,7 @@
 
             iconButton: {
                 type: maskat.intramart.widget.IconButtonWrapper,
+                prefix: iconBtn,
                 attributes: {
                     name: { type: "string", required: true },
                     top: { type: "length" },
@@ -189,7 +380,7 @@
                                  defaultValue: "btnIcon btnIconNew" },
                     disabled: {type: "boolean", defaultValue: false },
                     tabIndex: { type: "number", defaultValue: 0 },
-                    cssStyle: { type: "string", defaultValue: maskat.intramart.core.Constants.ICONBUTTON_STYLE },
+                    cssStyle: { type: "string", defaultValue: "" },
                     cssClass: { type: "string", defaultValue:"intramartIconButton"},
                     contextMenu: { type: "string" },
                     title: { type: "string", defaultValue:""},
@@ -207,6 +398,7 @@
    
             checkBox: {
                 type: maskat.intramart.widget.CheckBoxWrapper,
+                prefix: chkBx,
                 attributes: {
                     top: { type: "length", required: true },
                     left: { type: "length", required: true },
@@ -227,47 +419,9 @@
                 }
             },
 
-            contentPane: {
-                type:  maskat.intramart.widget.ContentPaneWrapper,
-                attributes: {
-                    name: { type: "string", required: true },
-                    top: { type: "length", defaultValue: "0px" },
-                    left: { type: "length", defaultValue: "0px" },
-                    width: { type: "length" },
-                    height: { type: "length" },
-                    title: { type: "string", defaultValue: "no title" },
-                    errorMessage: { type: "string" },
-                    extractContent: { type: "boolean", defaultValue: false },
-                    href: { type: "string" },
-                    isLoaded: { type: "boolean" },
-                    loadingMessage: { type: "string" },
-                    parseOnLoad: { type: "boolean", defaultValue: true },
-                    refreshOnShow: { type: "boolean", defaultValue: false },
-                    closable: { type: "boolean", defaultValue: false },
-                    selected: { type: "boolean", defaultValue: false },
-                    layoutAlign: { type: "enum",
-                                   values: [ "top", "left", "right", "bottom", "client", "none" ],
-                                   defaultValue: "none" },
-                    cssStyle: { type: "string", defaultValue:""},
-                    cssClass: { type: "string", defaultValue:""},
-                    sizeShare: { type: "number", defaultValue: 10 },
-                    sizeMin: { type: "number", defaultValue: 10 },
-                    contextMenu: { type: "string" },
-                    tooltip: { type: "string" },
-                    titleFlg: { type: "boolean", defaultValue: false },
-                    preload: { type: "boolean", defaultValue: false },
-                    dragFlg: { type: "boolean", defaultValue: false },
-                    resizeSingleChild: { type: "boolean", defaultValue: false },
-                    titleBgColor: { type: "string", defaultValue: maskat.intramart.core.Constants.CONTENTPANE_TITLEBGCOLOR },
-                    titleColor: { type: "string", defaultValue: maskat.intramart.core.Constants.CONTENTPANE_TITLECOLOR }
-                },
-                children: {
-                    "*": { property: "children", repeat: true }
-                }
-            },
-
             dialog: {
                 type:  maskat.intramart.widget.DialogWrapper,
+                prefix: dlg,
                 attributes: {
                     title: { type: "string", defaultValue: "no title" },
                     name: { type: "string", required: true },
@@ -303,6 +457,7 @@
 
             filteringSelect: {
                 type: maskat.intramart.widget.FilteringSelectWrapper,
+                prefix: flrSlct,
                 attributes: {
                     name: { type: "string", required: true },
                     top: { type: "length", required: true },
@@ -311,7 +466,7 @@
                     width: {type: "length" },
                     height: { type: "length" },
                     lowercase: {type: "boolean"},
-                    maxlength: { type: "number", defaultValue: Infinity },
+                    maxlength: { type: "number", defaultValue: 32767 },
                     propercase: {type: "boolean"},
                     trim: {type: "boolean"},
                     uppercase: {type: "boolean"},
@@ -361,6 +516,7 @@
             /* グリッド */
             grid: {
                 type: maskat.intramart.widget.GridWrapper,
+                prefix: grd,
                 attributes: {
                     name: { type: "string", required: true},
                     top: { type: "length", required: true },
@@ -403,35 +559,6 @@
                     tabIndex: { type: "number", defaultValue: 0 },
                     onCellContextMenuKeyCode: { type: "number" }
                 },
-                children: {
-                    structure: { property: "structure" },
-                    model: { property: "model" }
-                }
-            },
-
-            structure: {
-                children: {
-                    view: { property: "view", repeat: true }
-                }
-            },
-
-            view: {
-                attributes: {
-                    noscroll: {type: "boolean"},
-                    width: {type: "length"},/* 本来のDataGridのセルの仕様では、数値のみをemとして扱いますが、互換性のためにlength型(数値のみはpx)に変更してあります */
-                    type: {type: "string"},
-                    onBeforeRow: {type: "function"},
-                    onAfterRow: {type: "function"},
-                    rowPad: {type: "length"},       /* @deprecated */
-                    defaultWidth: {type: "length"}, /* @deprecated */
-                    autoWidth: { type: "boolean" , defaultValue: false}
-                },
-                children: {
-                    row: { property: "cells", repeat: true , value:"cell"}
-                }
-            },
-
-            row: {
                 children: {
                   iconCell: { property: "cell", repeat: true},
                   cell: { property: "cell", repeat: true},
@@ -491,28 +618,11 @@
                     value: { property: "value", type: "string" }
                 }
             },
-
-            model: {
-                attributes: {
-//                    clientSort: { type: "boolean", defaultValue: true },
-                    query: { type: "string" },
-                    rowsPerPage: { type: "number", defaultValue: 100 },
-                    store: { type: "string" },
-                    identifier: { type: "string" }
-                },
-                children: {
-                    xmlStore: { property: "storeWrapper", repeat: false },
-                    csvStore: { property: "storeWrapper", repeat: false },
-                    opmlStore: { property: "storeWrapper", repeat: false },
-                    htmlTableStore: { property: "storeWrapper", repeat: false },
-                    itemFileReadStore: { property: "storeWrapper", repeat: false },
-                    itemFileWriteStore: { property: "storeWrapper", repeat: false }
-                }
-            },
             /* end グリッド */
 
             itemFileWriteStore: {
                 type:  maskat.intramart.widget.ItemFileWriteStoreWrapper,
+                prefix: itmFlWrtStr,
                 attributes: {
                     name: { type: "string" },
                     url: { type: "string" },
@@ -531,6 +641,7 @@
 
             label: {
                 type: maskat.intramart.widget.LabelWrapper,
+                prefix: lbl,
                 attributes: {
                     name: { type: "string", required: true },
                     top: { type: "length", required: true },
@@ -546,6 +657,7 @@
 
             pager: {
                 type: maskat.intramart.widget.PagerWrapper,
+                prefix: pg,
                 attributes: {
                     top: { type: "length", required: true },
                     left: { type: "length", required: true },
@@ -559,6 +671,7 @@
 
             radioButton: {
                 type: maskat.intramart.widget.RadioButtonWrapper,
+                prefix: rdoBtn,
                 attributes: {
                     top: { type: "length", required: true },
                     left: { type: "length", required: true },
@@ -719,34 +832,9 @@
                 }
             },
 
-            tabContainer: {
-                type:  maskat.intramart.widget.TabContainerWrapper,
-                extend: "dijit._Container",
-                attributes: {
-                    name: { type: "string", required: true },
-                    top: { type: "length", required: true },
-                    left: { type: "length", required: true },
-                    width: { type: "length", defaultValue: "100%" },
-                    height: { type: "length", defaultValue: "100%" },
-                    title: { type: "string", defaultValue:""},
-                    tabPosition: { type: "enum",
-                                    values: [ "top", "bottom", "left-h", "right-h"],
-                                    defaultValue: "top" },
-                    cssStyle: { type: "string", defaultValue:""},
-                    cssClass: { type: "string", defaultValue:""},
-                    contextMenu: { type: "string" },
-                    doLayout: {type: "boolean", defaultValue: true },
-                    tabStrip: { type: "boolean", defaultValue: false },
-                    nested: { type: "boolean", defaultValue: false },
-                    tooltip: { type: "string" }
-                },
-                children: {
-                    "contentPane": { property: "children", repeat: true }
-                }
-            },
-
             textBox: {
                 type: maskat.intramart.widget.TextBoxWrapper,
+                prefix: txtBx,
                 attributes: {
                     top: { type: "length", required: true },
                     left: { type: "length", required: true },
@@ -793,6 +881,7 @@
 
             dateTextBox: {
                 type: maskat.intramart.widget.DateTextBoxWrapper,
+                prefix: dtTxtBx,
                 attributes: {
                     top: { type: "length", required: true },
                     left: { type: "length", required: true },
@@ -804,7 +893,7 @@
                     cssStyle: { type: "string", defaultValue: "" },
                     cssClass: { type: "string", defaultValue: "" },
                     maxlength: { type: "number", required: true },
-                    constraints: { type: "string", defaultValue: maskat.intramart.core.Constants.DATETEXTBOX_PATTERNS },
+                    constraints: { type: "string", defaultValue: "{datePatterns:['yyyyMMdd','yyyy-MM-dd','yyyy/MM/dd']}" },
                     displayPattern: { type: "string" },
                     defaultDisplayPattern: { type: "string" },
                     invalidMessage: { type: "string"},
@@ -843,6 +932,7 @@
 
             numberTextBox: {
                 type: maskat.intramart.widget.NumberTextBoxWrapper,
+                prefix: nmTxtBx,
                 attributes: {
                     top: { type: "length", required: true },
                     left: { type: "length", required: true },
@@ -891,6 +981,7 @@
 
             readTextBox: {
                 type: maskat.intramart.widget.ReadTextBoxWrapper,
+                prefix: rdTxtBx,
                 attributes: {
                     top: { type: "length", required: true },
                     left: { type: "length", required: true },
@@ -918,6 +1009,7 @@
 
             readDateTextBox: {
                 type: maskat.intramart.widget.ReadDateTextBoxWrapper,
+                prefix: rdDtTxtBx,
                 attributes: {
                     top: { type: "length", required: true },
                     left: { type: "length", required: true },
@@ -929,7 +1021,7 @@
                     cssStyle: { type: "string", defaultValue: "" },
                     cssClass: { type: "string", defaultValue:"dijitTextBoxReadOnly"},
                     maxlength: { type: "number" , defaultValue: 10  },
-                    constraints: { type: "string", defaultValue: maskat.intramart.core.Constants.DATETEXTBOX_PATTERNS },
+                    constraints: { type: "string", defaultValue: "{datePatterns:['yyyyMMdd','yyyy-MM-dd','yyyy/MM/dd']}" },
                     displayPattern: { type: "string" },
                     defaultDisplayPattern: { type: "string" },
                     value: { type: "string" },
@@ -945,6 +1037,7 @@
 
             readNumberTextBox: {
                 type: maskat.intramart.widget.ReadNumberTextBoxWrapper,
+                prefix: rdNmTxtBx,
                 attributes: {
                     top: { type: "length", required: true },
                     left: { type: "length", required: true },
@@ -970,6 +1063,7 @@
 
             textarea: {
                 type: maskat.intramart.widget.TextAreaWrapper,
+                prefix: txtArea,
                 attributes: {
                     name: { type: "string" , required: true  },
                     top: { type: "length" , required: true },
@@ -997,125 +1091,6 @@
                     funcOnLeave: { type: "function", property: "leave"},
                     funcOnPrevious: { type: "function", property: "previous"},
                     triggerEventIfEmpty: { type: "boolean", defaultValue: false }
-                }
-            },
-
-            titleBar: {
-                type:  maskat.intramart.widget.TitleBarWrapper,
-                attributes: {
-                    title: { type: "string", defaultValue: "no title" },
-                    titleFlg: { type: "boolean", defaultValue: false },
-                    titleBgColor: { type: "string", defaultValue: maskat.intramart.core.Constants.TITLEBAR_TITLEBGCOLOR },
-                    titleColor: { type: "string", defaultValue: maskat.intramart.core.Constants.TITLEBAR_TITLECOLOR },
-                    top: { type: "length", defaultValue: "10px" },
-                    left: { type: "length", defaultValue: "10px" },
-                    name: { type: "string", required: true },
-                    width: { type: "length"},
-                    height: { type: "length"},
-                    tooltip: { type: "string" },
-                    contextMenu: { type: "string" },
-                    closable: { type: "boolean", defaultValue: false },
-                    selected: { type: "boolean", defaultValue: false },
-                    layoutAlign: { type: "enum",
-                                   values: [ "top", "left", "right", "bottom", "client", "none" ],
-                                   defaultValue: "none" },
-                    cssStyle: { type: "string", defaultValue: "" },
-                    cssClass: { type: "string", defaultValue:"dijitTitleBar"},
-                    sizeShare: { type: "number", defaultValue: 10 },
-                    sizeMin: { type: "number", defaultValue: 10 },
-                    dragFlg: { type: "boolean", defaultValue: false },
-                    titleName: { type: "string", defaultValue: "" },
-                    iconClass: { type: "enum",
-                          values: [
-                                  "titlebarIcon btnIconActive",
-                                  "titlebarIcon btnIconBlanketDeliberation",
-                                  "titlebarIcon btnIconClose",
-                                  "titlebarIcon btnIconComplete",
-                                  "titlebarIcon btnIconCopy",
-                                  "titlebarIcon btnIconDelete",
-                                  "titlebarIcon btnIconEdit",
-                                  "titlebarIcon btnIconFlow",
-                                  "titlebarIcon btnIconHelp", 
-                                  "titlebarIcon btnIconInfo",
-                                  "titlebarIcon btnIconList",
-                                  "titlebarIcon btnIconNew",
-                                  "titlebarIcon btnIconNext",
-                                  "titlebarIcon btnIconNextDown",
-                                  "titlebarIcon btnIconNextUp",
-                                  "titlebarIcon btnIconPrevious",
-                                  "titlebarIcon btnIconPrint",
-                                  "titlebarIcon btnIconRefresh",
-                                  "titlebarIcon btnIconSave",
-                                  "titlebarIcon btnIconSearch",
-                                  "titlebarIcon btnIconTitle",
-                                  "titlebarIcon bizBtnIconBizOrganization",
-                                  "titlebarIcon bizBtnIconBizOrganizationGroup",
-                                  "titlebarIcon bizBtnIconBeforeBlack",
-                                  "titlebarIcon bizBtnIconBlack",
-                                  "titlebarIcon bizBtnIconRed",
-                                  "titlebarIcon bizBtnIconPostable",
-                                  "titlebarIcon bizBtnIconNotPostable",
-                                  "titlebarIcon bizBtnIconHaveChild",
-                                  "titlebarIcon bizBtnIconNotHaveChild",
-                                  "titlebarIcon bizBtnIconDetail",
-                                  "titlebarIcon bizBtnIconDisplaySaved",
-                                  "titlebarIcon bizBtnIconEntry",
-                                  "titlebarIcon bizBtnIconReference"
-                                  ],
-                          defaultValue: "titlebarIcon btnIconTitle" }
-                }
-            },
-
-            titlePane: {
-                type: maskat.intramart.widget.TitlePaneWrapper,
-                attributes: {
-                    top: { type: "length" },
-                    left: { type: "length" },
-                    name: { type: "string", required: true },
-                    width: { type: "length", defaultValue: "100%" },
-                    height: { type: "length", defaultValue: "100%" },
-                    tooltip: { type: "string" },
-                    contextMenu: { type: "string" },
-                    title: { type: "string", defaultValue: "no title" },
-                    open: { type: "boolean", defaultValue: false },
-                    duration: { type: "number", defaultValue: 250 },
-                    errorMessage: { type: "string" },
-                    extractContent: { type: "boolean", defaultValue: false },
-                    href: { type: "string" },
-                    isLoaded: { type: "boolean" },
-                    loadingMessage: { type: "string" },
-                    parseOnLoad: { type: "boolean", defaultValue: true },
-                    preload: { type: "boolean", defaultValue: false },
-                    preventCache: { type: "boolean", defaultValue: false },
-                    refreshOnShow: { type: "boolean", defaultValue: false },
-                    cssStyle: { type: "string", defaultValue:""},
-                    cssClass: { type: "string", defaultValue:""},
-                    resizeSingleChild: { type: "boolean", defaultValue: false },
-                    doLayout: { type: "boolean", defaultValue: true }
-                },
-                children: {
-                    "*": { property: "children", repeat: true }
-                }
-            },
-
-            toolbar: {
-                type: maskat.intramart.widget.ToolbarWrapper,
-                attributes: {
-                    name: { type: "string", required: true },
-                    top: { type: "length", required: true },
-                    left: { type: "length", required: true },
-                    width: { type: "length", defaultValue: "100%" },
-                    height: { type: "length", defaultValue: "100%" },
-                    contextMenu: { type: "string" },
-                    tooltip: { type: "string" },
-                    title: { type: "string", defaultValue:""},
-                    cssStyle: { type: "string", defaultValue:""},
-                    cssClass: { type: "string", defaultValue:""}
-                },
-                children: {
-                  iconButton: { property: "children", repeat: true },
-                    button: { property: "children", repeat: true },
-                    toolbarSeparator: { property: "children", repeat: true }
                 }
             }
         }

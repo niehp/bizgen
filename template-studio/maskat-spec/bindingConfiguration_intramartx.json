@@ -2,6 +2,7 @@
             namespaceURI:"http://biz-integral.com/intramartx/2.0.0",
             panelRepeatContainer: {
                 type: maskat.intramartx.widget.PanelRepeatContainer,
+                prefix: xprc,
                 attributes: {
                     name: { type: "string", required: true },
                     editable: { type: "boolean", defaultValue: true },
@@ -34,7 +35,7 @@
                     a2Spec: { type: "string", defaultValue: "1" },
                     a3Spec: { type: "string", defaultValue: "0" },
                     a4Spec: { type: "string", defaultValue: "none" },
-                    a5Spec: { type: "string", defaultValue:  (plugin.getProperty("xprc.a5Spec") || "1") },
+                    a5Spec: { type: "string", defaultValue:  "1" },
                     shortCutSpec: {type: "enum", values: [ "2.0", "compatible" ], defaultValue: "2.0" },
                     focusSpec: {type: "enum", values: [ "2.0", "grid_compatible" ], defaultValue: "grid_compatible" },
                     onEditorOpened: {
@@ -44,17 +45,17 @@
                     }
                 },
                 children: {
-                    "header": { property: "children", repeat: true },
-                    "rowPanel": { property: "children", repeat: true }
+                    "*": { property: "children", repeat: true }
                 }
             },
 
             header: {
                 type: maskat.intramartx.widget.HeaderPanel,
+                prefix: xh,
                 attributes: {
                     name: { type: "string", required: true },
-                    top: { type: "length", defaultValue: "0px" },
-                    left: { type: "length", defaultValue: "0px" },
+                    top: { type: "length", defaultValue: "0" },
+                    left: { type: "length", defaultValue: "0" },
                     width: { type: "length", defaultValue: "100%" },
                     height: { type: "length", required: true },
                     cssStyle: { type: "string", defaultValue:""},
@@ -68,10 +69,11 @@
 
             rowPanel: {
                 type: maskat.intramartx.widget.RowPanel,
+                prefix: rp,
                 attributes: {
                     name: { type: "string", required: true },
-                    top: { type: "length", defaultValue: "0px" },
-                    left: { type: "length", defaultValue: "0px" },
+                    top: { type: "length", defaultValue: "0" },
+                    left: { type: "length", defaultValue: "0" },
                     width: { type: "length", defaultValue: "100%" },
                     height: { type: "length", required: true },
                     cssStyle: { type: "string", defaultValue:""},
@@ -84,6 +86,7 @@
 
             headerLabel: {
                 type: maskat.intramartx.widget.HeaderLabel,
+                prefix: xhl,
                 attributes: {
                     name: { type: "string", required: true },
                     top: { type: "length", required: true },
@@ -107,6 +110,7 @@
 
             selectBox: {
                 type: maskat.intramartx.widget.SelectBox,
+                prefix: xsb,
                 attributes: {
                     top: { type: "length", required: true },
                     left: { type: "length", required: true },

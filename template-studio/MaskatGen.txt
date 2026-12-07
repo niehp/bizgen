@@ -11,7 +11,9 @@ react+nodejs+sqllit技术栈
       有如下这些列。从左到右显示 widget日文名称(显示为 日) widget英文名称(显示为 英) widget类型(显示为 类型) 入力桁数(显示为 桁数) 幅 tabIndex(显示为 tab)
         各列的长度，紧凑显示各列
         当是 textBox 的时候，显示 是否 dialog 的属性。checkbox型
+          当widget 位于intramartx:rowPanel下时，不显示该属性
         当是 textBox，dateTextBox 的时候，显示 是否 From/To 的属性。checkbox型
+          当widget 位于intramartx:rowPanel下时，不显示该属性
         dialog From/To并排显示
       输入widget日文名字，自动翻译到英文名字，字典在spec/dict下txt文件，
       widget英文名字是camecase的，自动转化到casecase 首字母大写。
@@ -57,14 +59,16 @@ react+nodejs+sqllit技术栈
     必须有 <intramart:dialog name="dlgAccountSearch" width="700" height="650" title="{{画面名称}}">
   
   生成xml的要求
+    widget的name属性 = widget spec的prefix + widget英文名称
     自动生成widget.widget列表不显示，只生成在{{featureId}}.xml
-      当是如下widget的时候，自动生成label widget。
+      当是如下widget的时候，自动生成label widget。intramartx:panelRepeatContainer 下的话，不自动生成
         textBox dateTextBox numberTextBox
         readTextBox readDateTextBox readNumberTextBox
         textarea 
-      如果是 filteringSelect widget，自动生成 itemFileWriteStore
-      如果是 grid widget，自动生成 itemFileWriteStore
-      如果是 widget的dialog的属性=ON 
+      如果是 filteringSelect widget，自动生成 itemFileWriteStore。
+        itemFileWriteStore的name= itemFileWriteStore的prefix + filteringSelect的name（剥掉对象自身前缀）
+        filteringSelect widget的store属性=生成的itemFileWriteStore
+      如果是 widget的dialog的属性=ON
         自动生成 24*24的iconButton，name= widget的name
         自动生成 readTextBox name= textBox的name+"F4Text"
       如果是 widget的From/To的属性=ON 
@@ -72,39 +76,45 @@ react+nodejs+sqllit技术栈
         自动生成 相同类型的widget，name= widget的name + [To]
         该widget 不生成。
         label只生成一个，name= widget的name
+      如果是 grid widget
+        自动生成 intramart:pager。name=[pg] + grid widget的name 和grid widget同层，放在grid widget之前
+        自动生成 itemFileWriteStore
+        自动生成intramart:model 放在 grid下面。 model的store属性=自动生成的itemFileWriteStore
+        自动生成intramart:structure 放在 grid下面
+        自动生成intramart:view 放在 structure下面
+        自动生成intramart:row 放在 view下面
+        grid下 原有的cell sanitizeCell iconCell，移动到 row下面
+      
+    intramartx:panelRepeatContainer 下widget
+      如果不是intramartx，自动变成intramartx
+      自动生成的 intramartx:rowPanel, 该widget 放在 <intramartx:rowPanel 下
+      自动生成对应的 intramartx:headerLabel
+      自动生成的 intramartx:headerLabel, 放在 <intramartx:header 下
+
+    根据widget spec生成widget属性。
+      widget列表有设定的属性，必须生成。
+      required的属性，必须生成。
+      有defaultValue的属性，不需生成。
+      label 按下面要求生成属性 
+        必须生成 top left width name text
+        必须生成 cssClass="inputLabelOption"
+      textBox 按下面要求生成属性
+        必须生成 top left width height name
+        必须生成 tabIndex maxlength 
+        必须生成 onEdit={{applicationId}}.{{moduleId}}.{{usecaseId}}.{{featureId}}.{{textBox的name}}.onEdit
+      numberTextBox 按下面要求生成属性
+        必须生成 tabIndex maxlength
+        必须生成constraints="{pattern:&apos;#,###,###,###,##0.#####&apos;}"属性
+      dateTextBox 按下面要求生成属性
+        必须生成 tabIndex maxlength
+        必须生成constraints="{datePattern:&apos;yyyy/MM/dd&apos;}"属性
+      cell,sanitizeCell 必须生成field属性
+      <intramartx:header, <intramartx:rowPanel下的widget，必须生成 field和fieldGroup属性 值为 name的首字母小写
+      <intramartx:header下的widget，必须生成text属性，必须生成 sortOrder=asc sortable=true属性
+      <intramartx:rowPanel下的widget，必须生成 readOnly=false ，sequence={{index}}属性
+      hiddenButton widget 必须生成 top="0" left="0" label="----" showLabel="false" 属性
       
   xml有命名空间，widget的xml tag名 命名空间:widget名
   header，body 实时保存到sqllit 保存名称={{applicationId}}_{{moduleId}}_{{usecaseId}}_{{featureId}}
   sqlite文件名是 maskatMeta.sqlite
   不需要显示保存 按钮
-  
-  
-  
-  
-  
-  
-  body栏 有很多widget，太长了。有什么好方法 页面一般有 title toolbar contentPane 3个部分
-  
-  根据maskat-spec,编辑maskat widget程序
-  
-  示例widget文件放在maskat-spec/sampleLayout.xml 按这个示例做。
-  支持widget增加 删除
-  支持widget属性的修改
-  支持widget拖曳，删除实时预览
-  支持widget拖曳到另外widget内，spec允许的情况下。
-  xml有命名空间，widget的xml tag名 命名空间:widget名
-  widget的name属性 带有前缀
-    textbox:txtbx
-  左侧栏 提供结构大纲Outline
-    outline 可以选中，可以删除 可以上移下移 可以复制
-  top left width height等 不需要加px，相对位置
-  生成的layout xml中，widget属性没有改变的 不要输出
-  画面画布 可以调整长宽高
-  左栏，右栏，下栏 可以隐藏
-  实时保存到sqllit
-    必须有 <intramart:titleBar name="titleBar" top="5" left="6" width="1244" height="35" titleName="{{画面名称}}"/>
-    必须有 <intramart:toolbar name="toolBar" top="40" left="6" width="1244" height="36">
-    必须有 <intramart:toolbar name="toolBar" top="40" left="6" width="1244" height="36">
-    必须有 <intramart:contentPane name="cntPnSearch" top="40" left="4" width="694" height="234" title="" selected="true" cssClass="dijitContentPaneNBD">
-    必须有 <intramart:contentPane name="cntPnHide" top="760" left="6" width="1244" height="100" title="" selected="true" cssStyle="display:none;">
-    必须有 <intramart:hiddenButton name="hidBtnInitializeLayout" top="14" left="4" label="Initialize" showLabel="false"/> 放在 cntPnHide下

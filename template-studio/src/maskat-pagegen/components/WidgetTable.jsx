@@ -1,6 +1,8 @@
 /** widget 行：日英名称 / 大纲树 / 容器折叠 / 固定表头滚动 / 类型模糊检索 / 上下移动与拖拽。 */
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { allowsNest } from '../../../shared/pagegen.js';
+import {
+  allowsNest, englishNameOf, widgetNamePrefix, withNamePrefix,
+} from '../../../shared/pagegen.js';
 import { translateJaName } from '../../../shared/name-dict.js';
 
 const uid = () => `r_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
@@ -141,6 +143,72 @@ function SearchableSelect({ value, options, onChange, title }) {
   );
 }
 
+/** 层级徽章：色块按层级循环取色，树形 └ 缩进表示深度（层数不限） */
+const levelLabel = (lv) => (lv === 0 ? '·0' : `${'└'.repeat(lv)}${lv}`);
+
+/** 层级徽章 + 浮层选择：替代原生 select，列宽紧凑且颜色与同层粗边框联动 */
+function LevelBadge({ value, levels, isDisabled, onChange, title }) {
+  const [open, setOpen] = useState(false);
+  const [place, setPlace] = useState({ left: 0, top: 0 });
+  const rootRef = useRef(null);
+  const buttonRef = useRef(null);
+  const popRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (e) => { if (!rootRef.current?.contains(e.target)) setOpen(false); };
+    const onScroll = (e) => { if (popRef.current?.contains(e.target)) return; setOpen(false); };
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', onDown);
+    window.addEventListener('scroll', onScroll, true);
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      window.removeEventListener('scroll', onScroll, true);
+      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const openPopup = () => {
+    const r = buttonRef.current?.getBoundingClientRect();
+    if (!r) return;
+    const width = Math.max(r.width, 96);
+    const top = r.bottom + 240 > window.innerHeight ? Math.max(4, r.top - 240) : r.bottom + 4;
+    setPlace({ left: Math.min(r.left, window.innerWidth - width - 8), top });
+    setOpen(true);
+  };
+  const choose = (lv) => { onChange(lv); setOpen(false); };
+
+  return (
+    <div className="pg-level" ref={rootRef}>
+      <button type="button" ref={buttonRef} className="pg-level-btn"
+        title={title || '点击选择层级'}
+        onClick={() => (open ? setOpen(false) : openPopup())}>
+        <i className="pg-level-dot" />
+        <span className="mono pg-level-text">{levelLabel(value)}</span>
+        <span className="pg-level-caret">▾</span>
+      </button>
+      {open && (
+        <div className="pg-level-pop" ref={popRef} style={{ left: place.left, top: place.top }}>
+          {levels.map((lv) => (
+            <button type="button" key={lv}
+              className={`pg-level-opt${lv === value ? ' is-current' : ''}`}
+              style={{ '--pg-sibling-color': `var(--pg-line-${lv % SIBLING_COLORS.length})` }}
+              disabled={Boolean(isDisabled?.(lv))}
+              onMouseDown={(e) => { e.preventDefault(); choose(lv); }}>
+              <i className="pg-level-dot" />
+              <span className="mono">{levelLabel(lv)}</span>
+              {lv === 0 ? <span className="pg-level-hint">顶层</span> : null}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const clampBody = (v, lo, hi) => Math.min(hi, Math.max(lo, Number(v) || lo));
 
 export default function WidgetTable({ widgets, options, nestRules, dict, onChange, focus, bodyHeight, onBodyHeightChange }) {
@@ -168,19 +236,25 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
   const isContainer = (index) => levelOf(widgets[index + 1]) > levelOf(widgets[index]);
 
   // 折叠状态：折叠任一祖先都要隐藏整棵子树，但仍完整参与 XML 生成
-  const { hiddenByCollapse, ancestorsOf } = useMemo(() => {
+  // underRepeatRow：rowPanel（以及会被自动生成 rowPanel 的 panelRepeatContainer）配下の行は
+  // dialog / From/To を表示しない。生成側でも同じスコープでフラグを無視する。
+  const { hiddenByCollapse, ancestorsOf, underRepeatRow } = useMemo(() => {
     const hiddenSet = new Set();
+    const repeatSet = new Set();
     const ancestors = new Map();
     const stack = [];
     widgets.forEach((w) => {
       const level = levelOf(w);
       while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      const ancestorUids = stack.map((s) => s.uid);
-      ancestors.set(w.uid, ancestorUids);
-      if (ancestorUids.some((a) => collapsedUids.has(a))) hiddenSet.add(w.uid);
-      stack.push({ uid: w.uid, level });
+      const ancestorRows = stack.map((s) => ({ uid: s.uid, tag: s.tag }));
+      ancestors.set(w.uid, ancestorRows.map((a) => a.uid));
+      if (ancestorRows.some((a) => collapsedUids.has(a.uid))) hiddenSet.add(w.uid);
+      if (ancestorRows.some((a) => a.tag === 'rowPanel' || a.tag === 'panelRepeatContainer')) {
+        repeatSet.add(w.uid);
+      }
+      stack.push({ uid: w.uid, level, tag: w.tag });
     });
-    return { hiddenByCollapse: hiddenSet, ancestorsOf: ancestors };
+    return { hiddenByCollapse: hiddenSet, ancestorsOf: ancestors, underRepeatRow: repeatSet };
   }, [widgets, collapsedUids]);
 
   // 初始状态默认折叠所有容器组；用户手动操作后不再自动改动其折叠选择
@@ -272,9 +346,12 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
   };
 
   // 日文名変更 → 词典最长匹配 → PascalCase；未命中时「英文名 = 日文名」（契约要求）
+  // XML の name は「widget 種別のprefix + 英語名」なので、ここで prefix を付与する。
   const setJaName = (rowUid, value) => {
-    const translated = translateJaName(value, dict);
-    setRow(rowUid, { nameJa: value, name: translated || value });
+    const row = widgets.find((w) => w.uid === rowUid);
+    const prefix = byTag[row?.tag]?.namePrefix || widgetNamePrefix(row?.tag);
+    const translated = translateJaName(value, dict) || value;
+    setRow(rowUid, { nameJa: value, name: withNamePrefix(prefix, translated) });
   };
 
   /** [start, end) 覆盖当前行及其所有后代 */
@@ -504,9 +581,10 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
         <div className={`pg-outline-item${selectedUid === w.uid ? ' is-selected' : ''}`}
           style={{ paddingLeft: 6 + depth * 12 }} onClick={() => focusRow(w.uid, index)}
           onContextMenu={(e) => openOutlineMenu(e, w, index)}
-          title={`${w.tag} · ${w.nameJa ? `${w.nameJa} / ` : ''}${w.name}（右击可删除/追加）`}>
+          title={`${w.tag} · ${w.nameJa ? `${w.nameJa} / ` : ''}${w.name}（单击定位${container ? ' · ▸/▾ 折叠展开子树' : ''} · 右击删除/追加${container ? '/折叠展开' : ''}）`}>
           {container ? (
             <button type="button" className="pg-outline-toggle"
+              title={collapsed ? '展开子 widget' : '折叠子 widget'}
               onClick={(e) => { e.stopPropagation(); toggleCollapse(w.uid); }}>
               {collapsed ? '▸' : '▾'}
             </button>
@@ -515,7 +593,8 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
           <span className="pg-outline-name mono">{w.nameJa || w.name}</span>
           {w.hidden ? <span className="pg-hidden-tag">隐</span> : null}
         </div>
-        {children.length > 0 ? renderOutline(children, depth + 1) : null}
+        {/* 大纲与表格共用 collapsedUids：折叠后子树节点在两处同时隐藏，XML 不受影响 */}
+        {children.length > 0 && !collapsed ? renderOutline(children, depth + 1) : null}
       </Fragment>
     );
   });
@@ -550,7 +629,7 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
       <div className="pg-card-head">
         <div>
           <h2>body · widget 列表</h2>
-          <p>输入日文名称自动翻译为英文（字典 {dictCount} 词 · 多文件按文件名排序，先出现的优先）· 左侧大纲定位 · 容器折叠 · 行可拖拽/上下移动</p>
+          <p>输入日文名称自动翻译为英文（字典 {dictCount} 词 · 多文件按文件名排序，先出现的优先）· 左侧大纲定位 · 容器折叠 · 行可拖拽/上下移动 · rowPanel 配下は dialog / From/To 非表示</p>
         </div>
         <span className="pg-badge">{visible.length} / {widgets.length} 行</span>
       </div>
@@ -581,8 +660,11 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
                 // 同层相邻行（按当前可见行判断）加粗分隔线，颜色按层级循环
                 const nextSameLevel = Boolean(visible[vi + 1] && levelOf(visible[vi + 1].w) === level);
                 const levels = levelOptions;
-                const dialogOn = w.dialog === undefined ? Boolean(w.openDialog) : Boolean(w.dialog);
-                const fromToOn = Boolean(w.fromTo);
+                // rowPanel 配下では dialog / From/To は対象外（チェックボックスを出さない）
+                const inRepeatRow = underRepeatRow.has(w.uid);
+                const dialogOn = inRepeatRow ? false
+                  : (w.dialog === undefined ? Boolean(w.openDialog) : Boolean(w.dialog));
+                const fromToOn = inRepeatRow ? false : Boolean(w.fromTo);
                 const expanded = expandedUid === w.uid;
                 const fields = attrFields(opt);
                 const dropClass = dropHint?.uid === w.uid ? ` is-drop-${dropHint.pos}` : '';
@@ -639,15 +721,10 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
                         {level > 0 ? `└${i + 1}` : i + 1}
                       </td>
                       <td className="pg-col-level">
-                        <select className="pg-select" value={level}
-                          title="spec.children が許可する親 widget のみ選択可能"
-                          onChange={(e) => setRow(w.uid, { level: Number(e.target.value) })}>
-                          {levels.map((lv) => (
-                            <option key={lv} value={lv} disabled={lv > 0 && !levelAllowed(i, lv)}>
-                              {lv === 0 ? '顶层' : `└ ${lv}`}
-                            </option>
-                          ))}
-                        </select>
+                        <LevelBadge value={level} levels={levels}
+                          isDisabled={(lv) => lv > 0 && !levelAllowed(i, lv)}
+                          onChange={(lv) => setRow(w.uid, { level: lv })}
+                          title={`层级 ${level} · 点击选择（spec.children が許可する親 widget のみ選択可能）`} />
                       </td>
                       <td className="pg-col-ja">
                         <input className="pg-input" value={w.nameJa || ''}
@@ -655,26 +732,35 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
                           onChange={(e) => setJaName(w.uid, e.target.value)} />
                       </td>
                       <td className="pg-col-en">
-                        <input className="pg-input mono" value={w.name || ''}
+                        <input className="pg-input mono" value={englishNameOf(w.name, opt?.namePrefix)}
+                          title={`XML name = ${opt?.namePrefix || 'wdg'} + この英語名`}
                           placeholder="CustomerCode"
-                          onChange={(e) => setRow(w.uid, { name: e.target.value })} />
+                          onChange={(e) => setRow(w.uid, {
+                            name: withNamePrefix(opt?.namePrefix, e.target.value),
+                          })} />
                       </td>
                       <td className="pg-col-type">
                         <SearchableSelect value={w.tag} options={options || []}
                           title="クリックして widget 種別を模糊検索"
                           onChange={(tag) => {
                             const o = byTag[tag] || {};
+                            const oldPrefix = byTag[w.tag]?.namePrefix || widgetNamePrefix(w.tag);
+                            const newPrefix = o.namePrefix || widgetNamePrefix(tag);
+                            const english = englishNameOf(w.name, oldPrefix);
+                            const name = w.name
+                              ? withNamePrefix(newPrefix, english)
+                              : `${newPrefix}${String(i + 1).padStart(3, '0')}`;
                             setRow(w.uid, {
                               tag,
                               attrs: {},
-                              name: w.name || `${o.namePrefix || 'wdg'}${String(i + 1).padStart(3, '0')}`,
+                              name,
                               maxlength: o.hasMaxlength ? w.maxlength : '',
-                              dialog: tag === 'textBox' ? dialogOn : false,
-                              fromTo: (tag === 'textBox' || tag === 'dateTextBox') ? fromToOn : false,
+                              dialog: !inRepeatRow && tag === 'textBox' ? dialogOn : false,
+                              fromTo: !inRepeatRow && (tag === 'textBox' || tag === 'dateTextBox') ? fromToOn : false,
                             });
                           }} />
                         <div className="pg-row-flags">
-                          {w.tag === 'textBox' && (
+                          {w.tag === 'textBox' && !inRepeatRow && (
                             <label className="pg-opendialog"
                               title="dialog=ON：自动生成 24×24 iconButton(name=widget名) 与 nameF4Text 的 readTextBox">
                               <input type="checkbox" checked={dialogOn}
@@ -683,7 +769,7 @@ export default function WidgetTable({ widgets, options, nestRules, dict, onChang
                               dialog
                             </label>
                           )}
-                          {(w.tag === 'textBox' || w.tag === 'dateTextBox') && (
+                          {(w.tag === 'textBox' || w.tag === 'dateTextBox') && !inRepeatRow && (
                             <label className="pg-opendialog"
                               title="From/To=ON：原 widget 不生成，改为同类型 name+From / name+To；label 只生成一个，name=原 widget 名">
                               <input type="checkbox" checked={fromToOn}

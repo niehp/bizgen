@@ -73,6 +73,7 @@ for (const [tag, w] of Object.entries(spec.widgets)) {
     children: w.children,
     positionable: w.positionable,
     source: w.source,
+    prefix: w.prefix || '',
     nsPrefix: w.nsPrefix || '',
     nsUri: w.nsUri || '',
   };

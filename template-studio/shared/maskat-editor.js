@@ -46,6 +46,7 @@ export const DEFAULT_NAME_PREFIXES = {
   iconButton: 'icnBtn', label: 'lbl', headerLabel: 'hdr', contentPane: 'cntPn',
   tabContainer: 'tabCtnr', toolbar: 'toolBar', titleBar: 'ttlBar', grid: 'grd',
   itemFileWriteStore: 'itmFlWrtStr',
+  panelRepeatContainer: 'xprc', header: 'xh', rowPanel: 'rp', headerLabel: 'xhl',
 };
 
 const str = (v, fallback = '') => {

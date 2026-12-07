@@ -1,125 +1,60 @@
 {
   "meta": {
-    "generatedAt": "2026-12-05T11:26:03.485Z",
+    "generatedAt": "2026-12-06T14:58:12.408Z",
     "sourceFiles": [
       {
-        "file": "bindingConfiguration_intramarta-all.json",
-        "bytes": 81686,
-        "definitions": 53,
-        "nsPrefix": "intramart",
-        "namespaceURI": "http://intra_mart.co.jp/maskat/1.0.0"
-      },
-      {
-        "file": "bindingConfiguration_maskat.json",
-        "bytes": 985,
-        "definitions": 5,
-        "nsPrefix": "maskat",
-        "namespaceURI": ""
-      },
-      {
-        "file": "bindingConfiguration_event.json",
-        "bytes": 9638,
-        "definitions": 21,
-        "nsPrefix": "event",
-        "namespaceURI": ""
-      },
-      {
         "file": "bindingConfiguration_intramartx.json",
-        "bytes": 7108,
+        "bytes": 7132,
         "definitions": 5,
         "nsPrefix": "intramartx",
         "namespaceURI": "http://biz-integral.com/intramartx/2.0.0"
       },
       {
         "file": "bindingConfiguration_intramart.json",
-        "bytes": 63556,
-        "definitions": 33,
+        "bytes": 61796,
+        "definitions": 29,
         "nsPrefix": "intramart",
         "namespaceURI": "http://intra_mart.co.jp/maskat/1.0.0"
       }
     ],
-    "tagCount": 80,
-    "positionableCount": 35,
+    "tagCount": 34,
+    "positionableCount": 27,
     "layoutStructure": {
       "root": "layoutDef",
-      "children": [
-        "layout",
-        "javaScriptGlobal"
-      ],
+      "children": [],
       "layout": {
-        "attributes": [
-          "name",
-          "refParentHTML",
-          "fragment"
-        ],
-        "required": [
-          "name"
-        ],
-        "children": [
-          "*"
-        ]
+        "attributes": [],
+        "required": [],
+        "children": []
       }
     },
     "namespace": {
-      "prefix": "intramart",
-      "uri": "http://intra_mart.co.jp/maskat/1.0.0",
-      "source": "bindingConfiguration_intramarta-all.json"
+      "prefix": "intramartx",
+      "uri": "http://biz-integral.com/intramartx/2.0.0",
+      "source": "bindingConfiguration_intramartx.json"
     },
     "namespaces": [
-      {
-        "prefix": "intramart",
-        "uri": "http://intra_mart.co.jp/maskat/1.0.0",
-        "source": "bindingConfiguration_intramarta-all.json"
-      },
       {
         "prefix": "intramartx",
         "uri": "http://biz-integral.com/intramartx/2.0.0",
         "source": "bindingConfiguration_intramartx.json"
+      },
+      {
+        "prefix": "intramart",
+        "uri": "http://intra_mart.co.jp/maskat/1.0.0",
+        "source": "bindingConfiguration_intramart.json"
       }
     ],
     "eventStructure": {
       "root": "eventDef",
-      "children": [
-        "remoteUrl",
-        "header",
-        "component",
-        "event",
-        "eventRef",
-        "desc"
-      ],
+      "children": [],
       "component": {
-        "attributes": [
-          "id"
-        ],
-        "children": [
-          "event",
-          "desc"
-        ]
+        "attributes": [],
+        "children": []
       },
       "event": {
-        "attributes": [
-          "id",
-          "remoteUrl",
-          "type",
-          "async",
-          "ref",
-          "marshal",
-          "unmarshal",
-          "start",
-          "before",
-          "after",
-          "finish",
-          "leave",
-          "timeout",
-          "onTimeoutError",
-          "confirmDialog",
-          "endDialog",
-          "forceSend",
-          "progressType"
-        ],
-        "required": [
-          "id"
-        ]
+        "attributes": [],
+        "required": []
       }
     },
     "warnings": []
@@ -369,7 +304,7 @@
         "defaults": {
           "cssStyle": "",
           "cssClass": "",
-          "constraints": "maskat.intramart.core.Constants.DATETEXTBOX_PATTERNS.toJSON",
+          "constraints": "{datePatterns:['yyyyMMdd','yyyy-MM-dd','yyyy/MM/dd']}",
           "lowercase": false,
           "propercase": false,
           "trim": false,
@@ -598,7 +533,7 @@
         ],
         "defaults": {
           "value": "",
-          "maxlength": "Infinity.toJSON",
+          "maxlength": 32767,
           "hasDownArrow": true,
           "labelType": "text",
           "pageSize": 32767,
@@ -1053,8 +988,9 @@
           "tabIndex": 0
         },
         "children": [
-          "structure",
-          "model"
+          "iconCell",
+          "cell",
+          "sanitizeCell"
         ],
         "source": "bindingConfiguration_intramart.json"
       },

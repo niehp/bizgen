@@ -12,34 +12,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 /**
- * 加载顺序即覆盖顺序（同名标签以最后加载者为准）。
- * 用户指定的 intramart / intramartx 是主 widget 定义，放在最后；
- * 示例 sampleLayout.xml 全部使用 intramart 前缀，故 intramart 再覆盖 intramartx。
+ * widget 类型的唯一来源（白名单）：只有 intramartx 与 intramart 两个文件。
+ * 目录内其他 bindingConfiguration_*.json（如 maskat / event / intramarta-all）一律排除。
+ * 加载顺序即覆盖顺序：intramart 最后加载，同名标签以 intramart 为准。
  */
 export const SPEC_BASENAMES = [
-  'bindingConfiguration_maskat',
-  'bindingConfiguration_event',
   'bindingConfiguration_intramartx',
   'bindingConfiguration_intramart',
 ];
 
-/**
- * 扫描目录内全部 bindingConfiguration_*.json / *.txt（新增的命名空间文件也能自动加载）。
- * 已知文件按 SPEC_BASENAMES 顺序；其余（如 intramarta-all）排在已知文件之前，作为补充定义。
- */
+export const SPEC_FILES = SPEC_BASENAMES.map((base) => `${base}.json`);
+
+/** 仅返回白名单中存在的文件；不再自动扫描目录内其他 spec 文件。 */
 export function resolveSpecFiles(specDir) {
   if (!fs.existsSync(specDir)) return [];
-  const found = fs.readdirSync(specDir)
-    .filter((f) => /^bindingConfiguration_.+\.(json|txt)$/i.test(f));
-  const rank = (f) => {
-    const base = f.replace(/\.(json|txt)$/i, '');
-    const idx = SPEC_BASENAMES.indexOf(base);
-    return idx >= 0 ? `${String(idx + 1).padStart(2, '0')}_${f}` : `00_${f}`;
-  };
-  return found.sort((a, b) => rank(a).localeCompare(rank(b)));
+  return SPEC_FILES.filter((file) => fs.existsSync(path.join(specDir, file)));
 }
-
-export const SPEC_FILES = SPEC_BASENAMES.map((base) => `${base}.json`);
 
 /** 命名空间前缀：优先按已知 URI 映射，其次取文件名中的体系名（intramart / intramartx / maskat …） */
 export function nsPrefixFor(file, uri = '') {
@@ -159,7 +147,7 @@ export function loadBindingConfig(specDir) {
     }
     fileStats.push({ file, bytes: Buffer.byteLength(raw), definitions: n, nsPrefix: prefix, namespaceURI: uri });
   }
-  if (!fileStats.length) throw new Error(`maskat-spec 中未找到 bindingConfiguration_*.json / *.txt（${specDir}）`);
+  if (!fileStats.length) throw new Error(`maskat-spec 中未找到白名单 spec 文件 ${SPEC_FILES.join(' / ')}（${specDir}）`);
   return { merged, fileStats, namespaces };
 }
 
@@ -176,7 +164,9 @@ export function isEventAttribute(name, def = {}) {
 /**
  * 规范化成 widget schema：
  * { tag, className, extend, attributes: {name:{type,required,defaultValue,values,property,event}},
- *   eventAttributes: [...], children: [...], positionable, source }
+ *   eventAttributes: [...], children: [...], positionable, source, prefix, nsPrefix, nsUri }
+ * prefix 是 spec 里每个 widget 自带的名称前缀（如 textBox: txtBx），
+ * 是 XML name 的唯一权威来源；nsPrefix 则是 XML 命名空间前缀，两者不可混用。
  */
 export function buildWidgetSchema(merged) {
   const widgets = {};
@@ -220,6 +210,8 @@ export function buildWidgetSchema(merged) {
       hasSize: Boolean(attrs.width || attrs.height),
       requiredAttributes: attrNames.filter((n) => attrs[n].required),
       source: text(def._source),
+      // widget 名称前缀：直接来自 bindingConfiguration 的 prefix 字段（空串表示该 widget 未定义）
+      prefix: text(def.prefix),
       nsPrefix: text(def._nsPrefix),
       nsUri: text(def._nsUri),
     };

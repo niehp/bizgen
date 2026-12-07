@@ -1,134 +1,1179 @@
 {
   "meta": {
-    "generatedAt": "2026-12-05T11:26:03.485Z",
+    "generatedAt": "2026-12-06T14:58:12.408Z",
     "sourceFiles": [
       {
-        "file": "bindingConfiguration_intramarta-all.json",
-        "bytes": 81686,
-        "definitions": 53,
-        "nsPrefix": "intramart",
-        "namespaceURI": "http://intra_mart.co.jp/maskat/1.0.0"
-      },
-      {
-        "file": "bindingConfiguration_maskat.json",
-        "bytes": 985,
-        "definitions": 5,
-        "nsPrefix": "maskat",
-        "namespaceURI": ""
-      },
-      {
-        "file": "bindingConfiguration_event.json",
-        "bytes": 9638,
-        "definitions": 21,
-        "nsPrefix": "event",
-        "namespaceURI": ""
-      },
-      {
         "file": "bindingConfiguration_intramartx.json",
-        "bytes": 7108,
+        "bytes": 7132,
         "definitions": 5,
         "nsPrefix": "intramartx",
         "namespaceURI": "http://biz-integral.com/intramartx/2.0.0"
       },
       {
         "file": "bindingConfiguration_intramart.json",
-        "bytes": 63556,
-        "definitions": 33,
+        "bytes": 61796,
+        "definitions": 29,
         "nsPrefix": "intramart",
         "namespaceURI": "http://intra_mart.co.jp/maskat/1.0.0"
       }
     ],
-    "tagCount": 80,
-    "positionableCount": 35,
+    "tagCount": 34,
+    "positionableCount": 27,
     "layoutStructure": {
       "root": "layoutDef",
-      "children": [
-        "layout",
-        "javaScriptGlobal"
-      ],
+      "children": [],
       "layout": {
-        "attributes": [
-          "name",
-          "refParentHTML",
-          "fragment"
-        ],
-        "required": [
-          "name"
-        ],
-        "children": [
-          "*"
-        ]
+        "attributes": [],
+        "required": [],
+        "children": []
       }
     },
     "namespace": {
-      "prefix": "intramart",
-      "uri": "http://intra_mart.co.jp/maskat/1.0.0",
-      "source": "bindingConfiguration_intramarta-all.json"
+      "prefix": "intramartx",
+      "uri": "http://biz-integral.com/intramartx/2.0.0",
+      "source": "bindingConfiguration_intramartx.json"
     },
     "namespaces": [
-      {
-        "prefix": "intramart",
-        "uri": "http://intra_mart.co.jp/maskat/1.0.0",
-        "source": "bindingConfiguration_intramarta-all.json"
-      },
       {
         "prefix": "intramartx",
         "uri": "http://biz-integral.com/intramartx/2.0.0",
         "source": "bindingConfiguration_intramartx.json"
+      },
+      {
+        "prefix": "intramart",
+        "uri": "http://intra_mart.co.jp/maskat/1.0.0",
+        "source": "bindingConfiguration_intramart.json"
       }
     ],
     "eventStructure": {
       "root": "eventDef",
-      "children": [
-        "remoteUrl",
-        "header",
-        "component",
-        "event",
-        "eventRef",
-        "desc"
-      ],
+      "children": [],
       "component": {
-        "attributes": [
-          "id"
-        ],
-        "children": [
-          "event",
-          "desc"
-        ]
+        "attributes": [],
+        "children": []
       },
       "event": {
-        "attributes": [
-          "id",
-          "remoteUrl",
-          "type",
-          "async",
-          "ref",
-          "marshal",
-          "unmarshal",
-          "start",
-          "before",
-          "after",
-          "finish",
-          "leave",
-          "timeout",
-          "onTimeoutError",
-          "confirmDialog",
-          "endDialog",
-          "forceSend",
-          "progressType"
-        ],
-        "required": [
-          "id"
-        ]
+        "attributes": [],
+        "required": []
       }
     },
     "warnings": []
   },
   "widgets": {
-    "accordionContainer": {
-      "tag": "accordionContainer",
-      "xmlTag": "accordionContainer",
-      "className": "maskat.intramart.widget.AccordionContainerWrapper",
+    "panelRepeatContainer": {
+      "tag": "panelRepeatContainer",
+      "xmlTag": "panelRepeatContainer",
+      "className": "maskat.intramartx.widget.PanelRepeatContainer",
+      "extend": "",
+      "attributes": {
+        "name": {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "property": ""
+        },
+        "editable": {
+          "name": "editable",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": true
+        },
+        "top": {
+          "name": "top",
+          "type": "length",
+          "required": true,
+          "property": ""
+        },
+        "left": {
+          "name": "left",
+          "type": "length",
+          "required": true,
+          "property": ""
+        },
+        "width": {
+          "name": "width",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "cssClass": {
+          "name": "cssClass",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "tabIndex": {
+          "name": "tabIndex",
+          "type": "number",
+          "required": false,
+          "property": "",
+          "defaultValue": 0
+        },
+        "minWidth": {
+          "name": "minWidth",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "minRow": {
+          "name": "minRow",
+          "type": "number",
+          "required": false,
+          "property": ""
+        },
+        "insertLastRow": {
+          "name": "insertLastRow",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": true
+        },
+        "rowCopyable": {
+          "name": "rowCopyable",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": true
+        },
+        "startRow": {
+          "name": "startRow",
+          "type": "number",
+          "required": false,
+          "property": "",
+          "defaultValue": 1
+        },
+        "expand": {
+          "name": "expand",
+          "type": "enum",
+          "required": false,
+          "property": "",
+          "values": [
+            "none",
+            "bottom",
+            "right",
+            "both"
+          ]
+        },
+        "horizontalResizeThreshold": {
+          "name": "horizontalResizeThreshold",
+          "type": "number",
+          "required": false,
+          "property": "",
+          "defaultValue": 10
+        },
+        "forceRender": {
+          "name": "forceRender",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "defaultCurrentRowPosition": {
+          "name": "defaultCurrentRowPosition",
+          "type": "enum",
+          "required": false,
+          "property": "",
+          "values": [
+            "none",
+            "first",
+            "last"
+          ],
+          "defaultValue": "none"
+        },
+        "splitField": {
+          "name": "splitField",
+          "type": "string",
+          "required": false,
+          "property": "splitFieldId"
+        },
+        "sortSpec": {
+          "name": "sortSpec",
+          "type": "enum",
+          "required": false,
+          "property": "",
+          "values": [
+            "2.0",
+            "grid_compatible"
+          ],
+          "defaultValue": "2.0"
+        },
+        "remoteSort": {
+          "name": "remoteSort",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "clientSort": {
+          "name": "clientSort",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": true
+        },
+        "_adustTopOnFocus": {
+          "name": "_adustTopOnFocus",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": true
+        },
+        "visibleRowNumber": {
+          "name": "visibleRowNumber",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "widthRowNumber": {
+          "name": "widthRowNumber",
+          "type": "number",
+          "required": false,
+          "property": "",
+          "defaultValue": 50
+        },
+        "cssStyleRowNumber": {
+          "name": "cssStyleRowNumber",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "horizontalScrollMode": {
+          "name": "horizontalScrollMode",
+          "type": "enum",
+          "required": false,
+          "property": "",
+          "values": [
+            "normal",
+            "split"
+          ],
+          "defaultValue": "split"
+        },
+        "visibleContextMenu": {
+          "name": "visibleContextMenu",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "a0Spec": {
+          "name": "a0Spec",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "1"
+        },
+        "a1Spec": {
+          "name": "a1Spec",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "1"
+        },
+        "a2Spec": {
+          "name": "a2Spec",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "1"
+        },
+        "a3Spec": {
+          "name": "a3Spec",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "0"
+        },
+        "a4Spec": {
+          "name": "a4Spec",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "none"
+        },
+        "a5Spec": {
+          "name": "a5Spec",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "1"
+        },
+        "shortCutSpec": {
+          "name": "shortCutSpec",
+          "type": "enum",
+          "required": false,
+          "property": "",
+          "values": [
+            "2.0",
+            "compatible"
+          ],
+          "defaultValue": "2.0"
+        },
+        "focusSpec": {
+          "name": "focusSpec",
+          "type": "enum",
+          "required": false,
+          "property": "",
+          "values": [
+            "2.0",
+            "grid_compatible"
+          ],
+          "defaultValue": "grid_compatible"
+        },
+        "onEditorOpened": {
+          "name": "onEditorOpened",
+          "type": "function",
+          "required": false,
+          "property": "editorOpened",
+          "defaultValue": "maskat.intramartx.util.EditorUtil.handler.ON_EDITOR_OPENED"
+        }
+      },
+      "attributeNames": [
+        "name",
+        "editable",
+        "top",
+        "left",
+        "width",
+        "cssClass",
+        "tabIndex",
+        "minWidth",
+        "minRow",
+        "insertLastRow",
+        "rowCopyable",
+        "startRow",
+        "expand",
+        "horizontalResizeThreshold",
+        "forceRender",
+        "defaultCurrentRowPosition",
+        "splitField",
+        "sortSpec",
+        "remoteSort",
+        "clientSort",
+        "_adustTopOnFocus",
+        "visibleRowNumber",
+        "widthRowNumber",
+        "cssStyleRowNumber",
+        "horizontalScrollMode",
+        "visibleContextMenu",
+        "a0Spec",
+        "a1Spec",
+        "a2Spec",
+        "a3Spec",
+        "a4Spec",
+        "a5Spec",
+        "shortCutSpec",
+        "focusSpec",
+        "onEditorOpened"
+      ],
+      "eventAttributes": [
+        "onEditorOpened"
+      ],
+      "children": [
+        "*"
+      ],
+      "repeatChildren": [
+        "*"
+      ],
+      "positionable": true,
+      "hasSize": true,
+      "requiredAttributes": [
+        "name",
+        "top",
+        "left"
+      ],
+      "source": "bindingConfiguration_intramartx.json",
+      "prefix": "xprc",
+      "nsPrefix": "intramartx",
+      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
+    },
+    "header": {
+      "tag": "header",
+      "xmlTag": "header",
+      "className": "maskat.intramartx.widget.HeaderPanel",
+      "extend": "",
+      "attributes": {
+        "name": {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "property": ""
+        },
+        "top": {
+          "name": "top",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "0"
+        },
+        "left": {
+          "name": "left",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "0"
+        },
+        "width": {
+          "name": "width",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "100%"
+        },
+        "height": {
+          "name": "height",
+          "type": "length",
+          "required": true,
+          "property": ""
+        },
+        "cssStyle": {
+          "name": "cssStyle",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "cssClass": {
+          "name": "cssClass",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        }
+      },
+      "attributeNames": [
+        "name",
+        "top",
+        "left",
+        "width",
+        "height",
+        "cssStyle",
+        "cssClass"
+      ],
+      "eventAttributes": [],
+      "children": [
+        "headerLabel",
+        "lwc"
+      ],
+      "repeatChildren": [
+        "headerLabel",
+        "lwc"
+      ],
+      "positionable": true,
+      "hasSize": true,
+      "requiredAttributes": [
+        "name",
+        "height"
+      ],
+      "source": "bindingConfiguration_intramartx.json",
+      "prefix": "xh",
+      "nsPrefix": "intramartx",
+      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
+    },
+    "rowPanel": {
+      "tag": "rowPanel",
+      "xmlTag": "rowPanel",
+      "className": "maskat.intramartx.widget.RowPanel",
+      "extend": "",
+      "attributes": {
+        "name": {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "property": ""
+        },
+        "top": {
+          "name": "top",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "0"
+        },
+        "left": {
+          "name": "left",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "0"
+        },
+        "width": {
+          "name": "width",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "100%"
+        },
+        "height": {
+          "name": "height",
+          "type": "length",
+          "required": true,
+          "property": ""
+        },
+        "cssStyle": {
+          "name": "cssStyle",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "cssClass": {
+          "name": "cssClass",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        }
+      },
+      "attributeNames": [
+        "name",
+        "top",
+        "left",
+        "width",
+        "height",
+        "cssStyle",
+        "cssClass"
+      ],
+      "eventAttributes": [],
+      "children": [
+        "*"
+      ],
+      "repeatChildren": [
+        "*"
+      ],
+      "positionable": true,
+      "hasSize": true,
+      "requiredAttributes": [
+        "name",
+        "height"
+      ],
+      "source": "bindingConfiguration_intramartx.json",
+      "prefix": "rp",
+      "nsPrefix": "intramartx",
+      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
+    },
+    "headerLabel": {
+      "tag": "headerLabel",
+      "xmlTag": "headerLabel",
+      "className": "maskat.intramartx.widget.HeaderLabel",
+      "extend": "",
+      "attributes": {
+        "name": {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "property": ""
+        },
+        "top": {
+          "name": "top",
+          "type": "length",
+          "required": true,
+          "property": ""
+        },
+        "left": {
+          "name": "left",
+          "type": "length",
+          "required": true,
+          "property": ""
+        },
+        "width": {
+          "name": "width",
+          "type": "length",
+          "required": true,
+          "property": ""
+        },
+        "height": {
+          "name": "height",
+          "type": "length",
+          "required": true,
+          "property": ""
+        },
+        "cssStyle": {
+          "name": "cssStyle",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "cssClass": {
+          "name": "cssClass",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "text": {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "sortable": {
+          "name": "sortable",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": true
+        },
+        "field": {
+          "name": "field",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "forWidgetId": {
+          "name": "forWidgetId",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "sortOrder": {
+          "name": "sortOrder",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "asc"
+        },
+        "comparator": {
+          "name": "comparator",
+          "type": "function",
+          "required": false,
+          "property": ""
+        },
+        "scaleWidth": {
+          "name": "scaleWidth",
+          "type": "number",
+          "required": false,
+          "property": "",
+          "defaultValue": "1"
+        },
+        "minWidth": {
+          "name": "minWidth",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "maxWidth": {
+          "name": "maxWidth",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "fieldGroup": {
+          "name": "fieldGroup",
+          "type": "string",
+          "required": false,
+          "property": ""
+        }
+      },
+      "attributeNames": [
+        "name",
+        "top",
+        "left",
+        "width",
+        "height",
+        "cssStyle",
+        "cssClass",
+        "text",
+        "sortable",
+        "field",
+        "forWidgetId",
+        "sortOrder",
+        "comparator",
+        "scaleWidth",
+        "minWidth",
+        "maxWidth",
+        "fieldGroup"
+      ],
+      "eventAttributes": [
+        "comparator"
+      ],
+      "children": [],
+      "repeatChildren": [],
+      "positionable": true,
+      "hasSize": true,
+      "requiredAttributes": [
+        "name",
+        "top",
+        "left",
+        "width",
+        "height"
+      ],
+      "source": "bindingConfiguration_intramartx.json",
+      "prefix": "xhl",
+      "nsPrefix": "intramartx",
+      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
+    },
+    "selectBox": {
+      "tag": "selectBox",
+      "xmlTag": "selectBox",
+      "className": "maskat.intramartx.widget.SelectBox",
+      "extend": "",
+      "attributes": {
+        "top": {
+          "name": "top",
+          "type": "length",
+          "required": true,
+          "property": ""
+        },
+        "left": {
+          "name": "left",
+          "type": "length",
+          "required": true,
+          "property": ""
+        },
+        "width": {
+          "name": "width",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "height": {
+          "name": "height",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "name": {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "property": ""
+        },
+        "cssStyle": {
+          "name": "cssStyle",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "cssClass": {
+          "name": "cssClass",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "styleFormatter": {
+          "name": "styleFormatter",
+          "type": "function",
+          "required": false,
+          "property": ""
+        },
+        "field": {
+          "name": "field",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "__selected"
+        },
+        "scaleWidth": {
+          "name": "scaleWidth",
+          "type": "number",
+          "required": false,
+          "property": "",
+          "defaultValue": "1"
+        },
+        "minWidth": {
+          "name": "minWidth",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "maxWidth": {
+          "name": "maxWidth",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "align": {
+          "name": "align",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "middle center"
+        },
+        "bindingType": {
+          "name": "bindingType",
+          "type": "string",
+          "required": false,
+          "property": ""
+        }
+      },
+      "attributeNames": [
+        "top",
+        "left",
+        "width",
+        "height",
+        "name",
+        "cssStyle",
+        "cssClass",
+        "styleFormatter",
+        "field",
+        "scaleWidth",
+        "minWidth",
+        "maxWidth",
+        "align",
+        "bindingType"
+      ],
+      "eventAttributes": [
+        "styleFormatter"
+      ],
+      "children": [],
+      "repeatChildren": [],
+      "positionable": true,
+      "hasSize": true,
+      "requiredAttributes": [
+        "top",
+        "left",
+        "name"
+      ],
+      "source": "bindingConfiguration_intramartx.json",
+      "prefix": "xsb",
+      "nsPrefix": "intramartx",
+      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
+    },
+    "titleBar": {
+      "tag": "titleBar",
+      "xmlTag": "titleBar",
+      "className": "maskat.intramart.widget.TitleBarWrapper",
+      "extend": "",
+      "attributes": {
+        "title": {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "no title"
+        },
+        "titleFlg": {
+          "name": "titleFlg",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "titleBgColor": {
+          "name": "titleBgColor",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "#f3f3f3"
+        },
+        "titleColor": {
+          "name": "titleColor",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "#01278C"
+        },
+        "top": {
+          "name": "top",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "10"
+        },
+        "left": {
+          "name": "left",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "10"
+        },
+        "name": {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "property": ""
+        },
+        "width": {
+          "name": "width",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "height": {
+          "name": "height",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "tooltip": {
+          "name": "tooltip",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "contextMenu": {
+          "name": "contextMenu",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "closable": {
+          "name": "closable",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "selected": {
+          "name": "selected",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "layoutAlign": {
+          "name": "layoutAlign",
+          "type": "enum",
+          "required": false,
+          "property": "",
+          "values": [
+            "top",
+            "left",
+            "right",
+            "bottom",
+            "client",
+            "none"
+          ],
+          "defaultValue": "none"
+        },
+        "cssStyle": {
+          "name": "cssStyle",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "cssClass": {
+          "name": "cssClass",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "dijitTitleBar"
+        },
+        "sizeShare": {
+          "name": "sizeShare",
+          "type": "number",
+          "required": false,
+          "property": "",
+          "defaultValue": 10
+        },
+        "sizeMin": {
+          "name": "sizeMin",
+          "type": "number",
+          "required": false,
+          "property": "",
+          "defaultValue": 10
+        },
+        "dragFlg": {
+          "name": "dragFlg",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "titleName": {
+          "name": "titleName",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "iconClass": {
+          "name": "iconClass",
+          "type": "enum",
+          "required": false,
+          "property": "",
+          "values": [
+            "titlebarIcon btnIconActive",
+            "titlebarIcon btnIconBlanketDeliberation",
+            "titlebarIcon btnIconClose",
+            "titlebarIcon btnIconComplete",
+            "titlebarIcon btnIconCopy",
+            "titlebarIcon btnIconDelete",
+            "titlebarIcon btnIconEdit",
+            "titlebarIcon btnIconFlow",
+            "titlebarIcon btnIconHelp",
+            "titlebarIcon btnIconInfo",
+            "titlebarIcon btnIconList",
+            "titlebarIcon btnIconNew",
+            "titlebarIcon btnIconNext",
+            "titlebarIcon btnIconNextDown",
+            "titlebarIcon btnIconNextUp",
+            "titlebarIcon btnIconPrevious",
+            "titlebarIcon btnIconPrint",
+            "titlebarIcon btnIconRefresh",
+            "titlebarIcon btnIconSave",
+            "titlebarIcon btnIconSearch",
+            "titlebarIcon btnIconTitle",
+            "titlebarIcon bizBtnIconBizOrganization",
+            "titlebarIcon bizBtnIconBizOrganizationGroup",
+            "titlebarIcon bizBtnIconBeforeBlack",
+            "titlebarIcon bizBtnIconBlack",
+            "titlebarIcon bizBtnIconRed",
+            "titlebarIcon bizBtnIconPostable",
+            "titlebarIcon bizBtnIconNotPostable",
+            "titlebarIcon bizBtnIconHaveChild",
+            "titlebarIcon bizBtnIconNotHaveChild",
+            "titlebarIcon bizBtnIconDetail",
+            "titlebarIcon bizBtnIconDisplaySaved",
+            "titlebarIcon bizBtnIconEntry",
+            "titlebarIcon bizBtnIconReference"
+          ],
+          "defaultValue": "titlebarIcon btnIconTitle"
+        }
+      },
+      "attributeNames": [
+        "title",
+        "titleFlg",
+        "titleBgColor",
+        "titleColor",
+        "top",
+        "left",
+        "name",
+        "width",
+        "height",
+        "tooltip",
+        "contextMenu",
+        "closable",
+        "selected",
+        "layoutAlign",
+        "cssStyle",
+        "cssClass",
+        "sizeShare",
+        "sizeMin",
+        "dragFlg",
+        "titleName",
+        "iconClass"
+      ],
+      "eventAttributes": [],
+      "children": [],
+      "repeatChildren": [],
+      "positionable": true,
+      "hasSize": true,
+      "requiredAttributes": [
+        "name"
+      ],
+      "source": "bindingConfiguration_intramart.json",
+      "prefix": "",
+      "nsPrefix": "intramart",
+      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
+    },
+    "toolbar": {
+      "tag": "toolbar",
+      "xmlTag": "toolbar",
+      "className": "maskat.intramart.widget.ToolbarWrapper",
+      "extend": "",
+      "attributes": {
+        "name": {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "property": ""
+        },
+        "top": {
+          "name": "top",
+          "type": "length",
+          "required": true,
+          "property": ""
+        },
+        "left": {
+          "name": "left",
+          "type": "length",
+          "required": true,
+          "property": ""
+        },
+        "width": {
+          "name": "width",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "100%"
+        },
+        "height": {
+          "name": "height",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "100%"
+        },
+        "contextMenu": {
+          "name": "contextMenu",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "tooltip": {
+          "name": "tooltip",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "title": {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "cssStyle": {
+          "name": "cssStyle",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "cssClass": {
+          "name": "cssClass",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        }
+      },
+      "attributeNames": [
+        "name",
+        "top",
+        "left",
+        "width",
+        "height",
+        "contextMenu",
+        "tooltip",
+        "title",
+        "cssStyle",
+        "cssClass"
+      ],
+      "eventAttributes": [],
+      "children": [
+        "iconButton",
+        "button",
+        "toolbarSeparator"
+      ],
+      "repeatChildren": [
+        "iconButton",
+        "button",
+        "toolbarSeparator"
+      ],
+      "positionable": true,
+      "hasSize": true,
+      "requiredAttributes": [
+        "name",
+        "top",
+        "left"
+      ],
+      "source": "bindingConfiguration_intramart.json",
+      "prefix": "",
+      "nsPrefix": "intramart",
+      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
+    },
+    "tabContainer": {
+      "tag": "tabContainer",
+      "xmlTag": "tabContainer",
+      "className": "maskat.intramart.widget.TabContainerWrapper",
       "extend": "dijit._Container",
       "attributes": {
         "name": {
@@ -170,12 +1215,18 @@
           "property": "",
           "defaultValue": ""
         },
-        "duration": {
-          "name": "duration",
-          "type": "number",
+        "tabPosition": {
+          "name": "tabPosition",
+          "type": "enum",
           "required": false,
           "property": "",
-          "defaultValue": 250
+          "values": [
+            "top",
+            "bottom",
+            "left-h",
+            "right-h"
+          ],
+          "defaultValue": "top"
         },
         "cssStyle": {
           "name": "cssStyle",
@@ -196,6 +1247,27 @@
           "type": "string",
           "required": false,
           "property": ""
+        },
+        "doLayout": {
+          "name": "doLayout",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": true
+        },
+        "tabStrip": {
+          "name": "tabStrip",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "nested": {
+          "name": "nested",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
         },
         "tooltip": {
           "name": "tooltip",
@@ -211,19 +1283,20 @@
         "width",
         "height",
         "title",
-        "duration",
+        "tabPosition",
         "cssStyle",
         "cssClass",
         "contextMenu",
+        "doLayout",
+        "tabStrip",
+        "nested",
         "tooltip"
       ],
       "eventAttributes": [],
       "children": [
-        "accordionPane",
         "contentPane"
       ],
       "repeatChildren": [
-        "accordionPane",
         "contentPane"
       ],
       "positionable": true,
@@ -233,168 +1306,15 @@
         "top",
         "left"
       ],
-      "source": "bindingConfiguration_intramarta-all.json",
+      "source": "bindingConfiguration_intramart.json",
+      "prefix": "tabCtnr",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
-    "accordionPane": {
-      "tag": "accordionPane",
-      "xmlTag": "accordionPane",
+    "contentPane": {
+      "tag": "contentPane",
+      "xmlTag": "contentPane",
       "className": "maskat.intramart.widget.ContentPaneWrapper",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "title": {
-          "name": "title",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "errorMessage": {
-          "name": "errorMessage",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "extractContent": {
-          "name": "extractContent",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "href": {
-          "name": "href",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "isLoaded": {
-          "name": "isLoaded",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "loadingMessage": {
-          "name": "loadingMessage",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "parseOnLoad": {
-          "name": "parseOnLoad",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "preload": {
-          "name": "preload",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "preventCache": {
-          "name": "preventCache",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "refreshOnShow": {
-          "name": "refreshOnShow",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "closable": {
-          "name": "closable",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "selected": {
-          "name": "selected",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "contextMenu": {
-          "name": "contextMenu",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "tooltip": {
-          "name": "tooltip",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "name",
-        "title",
-        "errorMessage",
-        "extractContent",
-        "href",
-        "isLoaded",
-        "loadingMessage",
-        "parseOnLoad",
-        "preload",
-        "preventCache",
-        "refreshOnShow",
-        "closable",
-        "selected",
-        "cssStyle",
-        "cssClass",
-        "contextMenu",
-        "tooltip"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "*"
-      ],
-      "repeatChildren": [
-        "*"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "name",
-        "title"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "gridContentPane": {
-      "tag": "gridContentPane",
-      "xmlTag": "gridContentPane",
-      "className": "maskat.intramart.widget.GridContentPaneWrapper",
       "extend": "",
       "attributes": {
         "name": {
@@ -408,14 +1328,14 @@
           "type": "length",
           "required": false,
           "property": "",
-          "defaultValue": "0px"
+          "defaultValue": "0"
         },
         "left": {
           "name": "left",
           "type": "length",
           "required": false,
           "property": "",
-          "defaultValue": "0px"
+          "defaultValue": "0"
         },
         "width": {
           "name": "width",
@@ -583,14 +1503,14 @@
           "type": "string",
           "required": false,
           "property": "",
-          "defaultValue": "maskat.intramart.core.Constants.GRIDCONTENTPANE_TITLEBGCOLOR.toJSON"
+          "defaultValue": "#f3f3f3"
         },
         "titleColor": {
           "name": "titleColor",
           "type": "string",
           "required": false,
           "property": "",
-          "defaultValue": "maskat.intramart.core.Constants.GRIDCONTENTPANE_TITLECOLOR.toJSON"
+          "defaultValue": "#01278C"
         }
       },
       "attributeNames": [
@@ -636,6 +1556,457 @@
         "name"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "cntPn",
+      "nsPrefix": "intramart",
+      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
+    },
+    "titlePane": {
+      "tag": "titlePane",
+      "xmlTag": "titlePane",
+      "className": "maskat.intramart.widget.TitlePaneWrapper",
+      "extend": "",
+      "attributes": {
+        "top": {
+          "name": "top",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "left": {
+          "name": "left",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "name": {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "property": ""
+        },
+        "width": {
+          "name": "width",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "100%"
+        },
+        "height": {
+          "name": "height",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "100%"
+        },
+        "tooltip": {
+          "name": "tooltip",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "contextMenu": {
+          "name": "contextMenu",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "title": {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "no title"
+        },
+        "open": {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "duration": {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "property": "",
+          "defaultValue": 250
+        },
+        "errorMessage": {
+          "name": "errorMessage",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "extractContent": {
+          "name": "extractContent",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "href": {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "isLoaded": {
+          "name": "isLoaded",
+          "type": "boolean",
+          "required": false,
+          "property": ""
+        },
+        "loadingMessage": {
+          "name": "loadingMessage",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "parseOnLoad": {
+          "name": "parseOnLoad",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": true
+        },
+        "preload": {
+          "name": "preload",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "preventCache": {
+          "name": "preventCache",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "refreshOnShow": {
+          "name": "refreshOnShow",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "cssStyle": {
+          "name": "cssStyle",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "cssClass": {
+          "name": "cssClass",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "resizeSingleChild": {
+          "name": "resizeSingleChild",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "doLayout": {
+          "name": "doLayout",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": true
+        }
+      },
+      "attributeNames": [
+        "top",
+        "left",
+        "name",
+        "width",
+        "height",
+        "tooltip",
+        "contextMenu",
+        "title",
+        "open",
+        "duration",
+        "errorMessage",
+        "extractContent",
+        "href",
+        "isLoaded",
+        "loadingMessage",
+        "parseOnLoad",
+        "preload",
+        "preventCache",
+        "refreshOnShow",
+        "cssStyle",
+        "cssClass",
+        "resizeSingleChild",
+        "doLayout"
+      ],
+      "eventAttributes": [],
+      "children": [
+        "*"
+      ],
+      "repeatChildren": [
+        "*"
+      ],
+      "positionable": true,
+      "hasSize": true,
+      "requiredAttributes": [
+        "name"
+      ],
+      "source": "bindingConfiguration_intramart.json",
+      "prefix": "ttlPn",
+      "nsPrefix": "intramart",
+      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
+    },
+    "gridContentPane": {
+      "tag": "gridContentPane",
+      "xmlTag": "gridContentPane",
+      "className": "maskat.intramart.widget.GridContentPaneWrapper",
+      "extend": "",
+      "attributes": {
+        "name": {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "property": ""
+        },
+        "top": {
+          "name": "top",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "0"
+        },
+        "left": {
+          "name": "left",
+          "type": "length",
+          "required": false,
+          "property": "",
+          "defaultValue": "0"
+        },
+        "width": {
+          "name": "width",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "height": {
+          "name": "height",
+          "type": "length",
+          "required": false,
+          "property": ""
+        },
+        "title": {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "no title"
+        },
+        "errorMessage": {
+          "name": "errorMessage",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "extractContent": {
+          "name": "extractContent",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "href": {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "isLoaded": {
+          "name": "isLoaded",
+          "type": "boolean",
+          "required": false,
+          "property": ""
+        },
+        "loadingMessage": {
+          "name": "loadingMessage",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "parseOnLoad": {
+          "name": "parseOnLoad",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": true
+        },
+        "refreshOnShow": {
+          "name": "refreshOnShow",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "closable": {
+          "name": "closable",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "selected": {
+          "name": "selected",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "layoutAlign": {
+          "name": "layoutAlign",
+          "type": "enum",
+          "required": false,
+          "property": "",
+          "values": [
+            "top",
+            "left",
+            "right",
+            "bottom",
+            "client",
+            "none"
+          ],
+          "defaultValue": "none"
+        },
+        "cssStyle": {
+          "name": "cssStyle",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "cssClass": {
+          "name": "cssClass",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": ""
+        },
+        "sizeShare": {
+          "name": "sizeShare",
+          "type": "number",
+          "required": false,
+          "property": "",
+          "defaultValue": 10
+        },
+        "sizeMin": {
+          "name": "sizeMin",
+          "type": "number",
+          "required": false,
+          "property": "",
+          "defaultValue": 10
+        },
+        "contextMenu": {
+          "name": "contextMenu",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "tooltip": {
+          "name": "tooltip",
+          "type": "string",
+          "required": false,
+          "property": ""
+        },
+        "titleFlg": {
+          "name": "titleFlg",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "preload": {
+          "name": "preload",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "dragFlg": {
+          "name": "dragFlg",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "resizeSingleChild": {
+          "name": "resizeSingleChild",
+          "type": "boolean",
+          "required": false,
+          "property": "",
+          "defaultValue": false
+        },
+        "titleBgColor": {
+          "name": "titleBgColor",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "#f3f3f3"
+        },
+        "titleColor": {
+          "name": "titleColor",
+          "type": "string",
+          "required": false,
+          "property": "",
+          "defaultValue": "#01278C"
+        }
+      },
+      "attributeNames": [
+        "name",
+        "top",
+        "left",
+        "width",
+        "height",
+        "title",
+        "errorMessage",
+        "extractContent",
+        "href",
+        "isLoaded",
+        "loadingMessage",
+        "parseOnLoad",
+        "refreshOnShow",
+        "closable",
+        "selected",
+        "layoutAlign",
+        "cssStyle",
+        "cssClass",
+        "sizeShare",
+        "sizeMin",
+        "contextMenu",
+        "tooltip",
+        "titleFlg",
+        "preload",
+        "dragFlg",
+        "resizeSingleChild",
+        "titleBgColor",
+        "titleColor"
+      ],
+      "eventAttributes": [],
+      "children": [
+        "*"
+      ],
+      "repeatChildren": [
+        "*"
+      ],
+      "positionable": true,
+      "hasSize": true,
+      "requiredAttributes": [
+        "name"
+      ],
+      "source": "bindingConfiguration_intramart.json",
+      "prefix": "cntPn",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -819,6 +2190,7 @@
         "left"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "btn",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -839,14 +2211,14 @@
           "type": "length",
           "required": false,
           "property": "",
-          "defaultValue": "0px"
+          "defaultValue": "0"
         },
         "left": {
           "name": "left",
           "type": "length",
           "required": false,
           "property": "",
-          "defaultValue": "0px"
+          "defaultValue": "0"
         },
         "label": {
           "name": "label",
@@ -887,7 +2259,7 @@
           "type": "string",
           "required": false,
           "property": "",
-          "defaultValue": "maskat.intramart.core.Constants.HIDDENBUTTON_STYLE.toJSON"
+          "defaultValue": "display:none;"
         },
         "cssClass": {
           "name": "cssClass",
@@ -979,6 +2351,7 @@
         "name"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "hidBtn",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -1140,7 +2513,7 @@
           "type": "string",
           "required": false,
           "property": "",
-          "defaultValue": "maskat.intramart.core.Constants.ICONBUTTON_STYLE.toJSON"
+          "defaultValue": ""
         },
         "cssClass": {
           "name": "cssClass",
@@ -1253,90 +2626,7 @@
         "left"
       ],
       "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "calendar": {
-      "tag": "calendar",
-      "xmlTag": "calendar",
-      "className": "maskat.intramart.widget.CalendarWrapper",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "100%"
-        },
-        "editable": {
-          "name": "editable",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "weekends": {
-          "name": "weekends",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "theme": {
-          "name": "theme",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "tabIndex": {
-          "name": "tabIndex",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": -1
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "width",
-        "editable",
-        "weekends",
-        "theme",
-        "tabIndex"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name",
-        "top",
-        "left"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
+      "prefix": "iconBtn",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -1484,254 +2774,7 @@
         "name"
       ],
       "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "contentPane": {
-      "tag": "contentPane",
-      "xmlTag": "contentPane",
-      "className": "maskat.intramart.widget.ContentPaneWrapper",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "0px"
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "0px"
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "title": {
-          "name": "title",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "no title"
-        },
-        "errorMessage": {
-          "name": "errorMessage",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "extractContent": {
-          "name": "extractContent",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "href": {
-          "name": "href",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "isLoaded": {
-          "name": "isLoaded",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "loadingMessage": {
-          "name": "loadingMessage",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "parseOnLoad": {
-          "name": "parseOnLoad",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "refreshOnShow": {
-          "name": "refreshOnShow",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "closable": {
-          "name": "closable",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "selected": {
-          "name": "selected",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "layoutAlign": {
-          "name": "layoutAlign",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "top",
-            "left",
-            "right",
-            "bottom",
-            "client",
-            "none"
-          ],
-          "defaultValue": "none"
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "sizeShare": {
-          "name": "sizeShare",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 10
-        },
-        "sizeMin": {
-          "name": "sizeMin",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 10
-        },
-        "contextMenu": {
-          "name": "contextMenu",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "tooltip": {
-          "name": "tooltip",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "titleFlg": {
-          "name": "titleFlg",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "preload": {
-          "name": "preload",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "dragFlg": {
-          "name": "dragFlg",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "resizeSingleChild": {
-          "name": "resizeSingleChild",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "titleBgColor": {
-          "name": "titleBgColor",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "maskat.intramart.core.Constants.CONTENTPANE_TITLEBGCOLOR.toJSON"
-        },
-        "titleColor": {
-          "name": "titleColor",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "maskat.intramart.core.Constants.CONTENTPANE_TITLECOLOR.toJSON"
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "width",
-        "height",
-        "title",
-        "errorMessage",
-        "extractContent",
-        "href",
-        "isLoaded",
-        "loadingMessage",
-        "parseOnLoad",
-        "refreshOnShow",
-        "closable",
-        "selected",
-        "layoutAlign",
-        "cssStyle",
-        "cssClass",
-        "sizeShare",
-        "sizeMin",
-        "contextMenu",
-        "tooltip",
-        "titleFlg",
-        "preload",
-        "dragFlg",
-        "resizeSingleChild",
-        "titleBgColor",
-        "titleColor"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "*"
-      ],
-      "repeatChildren": [
-        "*"
-      ],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_intramart.json",
+      "prefix": "chkBx",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -1958,114 +3001,7 @@
         "name"
       ],
       "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "fileUpload": {
-      "tag": "fileUpload",
-      "xmlTag": "fileUpload",
-      "className": "maskat.intramart.widget.FileUploadWrapper",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "100px"
-        },
-        "action": {
-          "name": "action",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "tabIndex": {
-          "name": "tabIndex",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": -1
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "width",
-        "action",
-        "tabIndex"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "hidden"
-      ],
-      "repeatChildren": [
-        "hidden"
-      ],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name",
-        "top",
-        "left"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "hidden": {
-      "tag": "hidden",
-      "xmlTag": "hidden",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "key": {
-          "name": "key",
-          "type": "string",
-          "required": true,
-          "property": "",
-          "defaultValue": "key"
-        },
-        "value": {
-          "name": "value",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        }
-      },
-      "attributeNames": [
-        "key",
-        "value"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "key"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
+      "prefix": "dlg",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -2123,7 +3059,7 @@
           "type": "number",
           "required": false,
           "property": "",
-          "defaultValue": "Infinity.toJSON"
+          "defaultValue": 32767
         },
         "propercase": {
           "name": "propercase",
@@ -2414,368 +3350,7 @@
         "left"
       ],
       "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "suggestFilteringSelect": {
-      "tag": "suggestFilteringSelect",
-      "xmlTag": "suggestFilteringSelect",
-      "className": "maskat.intramart.widget.SuggestFilteringSelectWrapper",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "value": {
-          "name": "value",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "lowercase": {
-          "name": "lowercase",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "maxlength": {
-          "name": "maxlength",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": "Infinity.toJSON"
-        },
-        "propercase": {
-          "name": "propercase",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "trim": {
-          "name": "trim",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "uppercase": {
-          "name": "uppercase",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "autoComplete": {
-          "name": "autoComplete",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "hasDownArrow": {
-          "name": "hasDownArrow",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "ignoreCase": {
-          "name": "ignoreCase",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "labelAttr": {
-          "name": "labelAttr",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "labelType": {
-          "name": "labelType",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "text"
-        },
-        "pageSize": {
-          "name": "pageSize",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 32767
-        },
-        "query": {
-          "name": "query",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "{}"
-        },
-        "searchAttr": {
-          "name": "searchAttr",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "name"
-        },
-        "searchDelay": {
-          "name": "searchDelay",
-          "type": "number",
-          "required": false,
-          "property": ""
-        },
-        "constraints": {
-          "name": "constraints",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "invalidMessage": {
-          "name": "invalidMessage",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "promptMessage": {
-          "name": "promptMessage",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "rangeMessage": {
-          "name": "rangeMessage",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "required": {
-          "name": "required",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "store": {
-          "name": "store",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "intermediateChanges": {
-          "name": "intermediateChanges",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "readOnly": {
-          "name": "readOnly",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "disabled": {
-          "name": "disabled",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "tabIndex": {
-          "name": "tabIndex",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 0
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "contextMenu": {
-          "name": "contextMenu",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "tooltip": {
-          "name": "tooltip",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "identifier": {
-          "name": "identifier",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "value"
-        },
-        "tooltipPosition": {
-          "name": "tooltipPosition",
-          "type": "array",
-          "required": false,
-          "property": ""
-        },
-        "queryExpr": {
-          "name": "queryExpr",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "${0}*"
-        },
-        "fetchProperties": {
-          "name": "fetchProperties",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "{}"
-        },
-        "executeOnChange": {
-          "name": "executeOnChange",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "validate": {
-          "name": "validate",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "funcOnLeave": {
-          "name": "funcOnLeave",
-          "type": "function",
-          "required": false,
-          "property": "leave"
-        },
-        "funcOnPrevious": {
-          "name": "funcOnPrevious",
-          "type": "function",
-          "required": false,
-          "property": "previous"
-        },
-        "imeMode": {
-          "name": "imeMode",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "auto",
-            "active",
-            "inactive",
-            "disabled"
-          ],
-          "defaultValue": "auto"
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "value",
-        "width",
-        "height",
-        "lowercase",
-        "maxlength",
-        "propercase",
-        "trim",
-        "uppercase",
-        "autoComplete",
-        "hasDownArrow",
-        "ignoreCase",
-        "labelAttr",
-        "labelType",
-        "pageSize",
-        "query",
-        "searchAttr",
-        "searchDelay",
-        "constraints",
-        "invalidMessage",
-        "promptMessage",
-        "rangeMessage",
-        "required",
-        "store",
-        "intermediateChanges",
-        "readOnly",
-        "disabled",
-        "tabIndex",
-        "cssStyle",
-        "cssClass",
-        "contextMenu",
-        "tooltip",
-        "identifier",
-        "tooltipPosition",
-        "queryExpr",
-        "fetchProperties",
-        "executeOnChange",
-        "validate",
-        "funcOnLeave",
-        "funcOnPrevious",
-        "imeMode"
-      ],
-      "eventAttributes": [
-        "funcOnLeave",
-        "funcOnPrevious"
-      ],
-      "children": [
-        "filteringSelectItem",
-        "xmlStore",
-        "csvStore",
-        "opmlStore",
-        "htmlTableStore",
-        "itemFileReadStore",
-        "itemFileWriteStore"
-      ],
-      "repeatChildren": [
-        "filteringSelectItem"
-      ],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name",
-        "top",
-        "left"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
+      "prefix": "flrSlct",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -3082,10 +3657,15 @@
         "onCellContextMenuKeyCode"
       ],
       "children": [
-        "structure",
-        "model"
+        "iconCell",
+        "cell",
+        "sanitizeCell"
       ],
-      "repeatChildren": [],
+      "repeatChildren": [
+        "iconCell",
+        "cell",
+        "sanitizeCell"
+      ],
       "positionable": true,
       "hasSize": true,
       "requiredAttributes": [
@@ -3094,135 +3674,7 @@
         "left"
       ],
       "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "structure": {
-      "tag": "structure",
-      "xmlTag": "structure",
-      "className": "",
-      "extend": "",
-      "attributes": {},
-      "attributeNames": [],
-      "eventAttributes": [],
-      "children": [
-        "view"
-      ],
-      "repeatChildren": [
-        "view"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "view": {
-      "tag": "view",
-      "xmlTag": "view",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "noscroll": {
-          "name": "noscroll",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "type": {
-          "name": "type",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "onBeforeRow": {
-          "name": "onBeforeRow",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "onAfterRow": {
-          "name": "onAfterRow",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "rowPad": {
-          "name": "rowPad",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "defaultWidth": {
-          "name": "defaultWidth",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "autoWidth": {
-          "name": "autoWidth",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        }
-      },
-      "attributeNames": [
-        "noscroll",
-        "width",
-        "type",
-        "onBeforeRow",
-        "onAfterRow",
-        "rowPad",
-        "defaultWidth",
-        "autoWidth"
-      ],
-      "eventAttributes": [
-        "onBeforeRow",
-        "onAfterRow"
-      ],
-      "children": [
-        "row"
-      ],
-      "repeatChildren": [
-        "row"
-      ],
-      "positionable": false,
-      "hasSize": true,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "row": {
-      "tag": "row",
-      "xmlTag": "row",
-      "className": "",
-      "extend": "",
-      "attributes": {},
-      "attributeNames": [],
-      "eventAttributes": [],
-      "children": [
-        "iconCell",
-        "cell",
-        "sanitizeCell"
-      ],
-      "repeatChildren": [
-        "iconCell",
-        "cell",
-        "sanitizeCell"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_intramart.json",
+      "prefix": "grd",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -3416,6 +3868,7 @@
       "hasSize": true,
       "requiredAttributes": [],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -3463,6 +3916,7 @@
       "hasSize": false,
       "requiredAttributes": [],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -3496,61 +3950,7 @@
       "hasSize": false,
       "requiredAttributes": [],
       "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "model": {
-      "tag": "model",
-      "xmlTag": "model",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "query": {
-          "name": "query",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "rowsPerPage": {
-          "name": "rowsPerPage",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 100
-        },
-        "store": {
-          "name": "store",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "identifier": {
-          "name": "identifier",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "query",
-        "rowsPerPage",
-        "store",
-        "identifier"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "xmlStore",
-        "csvStore",
-        "opmlStore",
-        "htmlTableStore",
-        "itemFileReadStore",
-        "itemFileWriteStore"
-      ],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_intramart.json",
+      "prefix": "",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -3631,124 +4031,7 @@
       "hasSize": false,
       "requiredAttributes": [],
       "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "typeMap": {
-      "tag": "typeMap",
-      "xmlTag": "typeMap",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "type": {
-          "name": "type",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "attribute": {
-          "name": "attribute",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "deserialize": {
-          "name": "deserialize",
-          "type": "function",
-          "required": true,
-          "property": ""
-        },
-        "serialize": {
-          "name": "serialize",
-          "type": "function",
-          "required": true,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "type",
-        "attribute",
-        "deserialize",
-        "serialize"
-      ],
-      "eventAttributes": [
-        "deserialize",
-        "serialize"
-      ],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "type",
-        "deserialize",
-        "serialize"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "item": {
-      "tag": "item",
-      "xmlTag": "item",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "*": {
-          "name": "*",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "*"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "comparatorMap": {
-      "tag": "comparatorMap",
-      "xmlTag": "comparatorMap",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "field": {
-          "name": "field",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "comparator": {
-          "name": "comparator",
-          "type": "function",
-          "required": true,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "field",
-        "comparator"
-      ],
-      "eventAttributes": [
-        "comparator"
-      ],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "field",
-        "comparator"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
+      "prefix": "itmFlWrtStr",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -3839,6 +4122,7 @@
         "text"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "lbl",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -3913,6 +4197,7 @@
         "grid"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "pg",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -4067,6 +4352,7 @@
         "group"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "rdoBtn",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -4268,6 +4554,7 @@
       "hasSize": true,
       "requiredAttributes": [],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -4527,146 +4814,7 @@
       "hasSize": true,
       "requiredAttributes": [],
       "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "tabContainer": {
-      "tag": "tabContainer",
-      "xmlTag": "tabContainer",
-      "className": "maskat.intramart.widget.TabContainerWrapper",
-      "extend": "dijit._Container",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "100%"
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "100%"
-        },
-        "title": {
-          "name": "title",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "tabPosition": {
-          "name": "tabPosition",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "top",
-            "bottom",
-            "left-h",
-            "right-h"
-          ],
-          "defaultValue": "top"
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "contextMenu": {
-          "name": "contextMenu",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "doLayout": {
-          "name": "doLayout",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "tabStrip": {
-          "name": "tabStrip",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "nested": {
-          "name": "nested",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "tooltip": {
-          "name": "tooltip",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "width",
-        "height",
-        "title",
-        "tabPosition",
-        "cssStyle",
-        "cssClass",
-        "contextMenu",
-        "doLayout",
-        "tabStrip",
-        "nested",
-        "tooltip"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "contentPane"
-      ],
-      "repeatChildren": [
-        "contentPane"
-      ],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name",
-        "top",
-        "left"
-      ],
-      "source": "bindingConfiguration_intramart.json",
+      "prefix": "",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -4969,6 +5117,7 @@
         "maxlength"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "txtBx",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -5045,7 +5194,7 @@
           "type": "string",
           "required": false,
           "property": "",
-          "defaultValue": "maskat.intramart.core.Constants.DATETEXTBOX_PATTERNS.toJSON"
+          "defaultValue": "{datePatterns:['yyyyMMdd','yyyy-MM-dd','yyyy/MM/dd']}"
         },
         "displayPattern": {
           "name": "displayPattern",
@@ -5309,6 +5458,7 @@
         "maxlength"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "dtTxtBx",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -5634,6 +5784,7 @@
         "maxlength"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "nmTxtBx",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -5806,6 +5957,7 @@
         "name"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "rdTxtBx",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -5883,7 +6035,7 @@
           "type": "string",
           "required": false,
           "property": "",
-          "defaultValue": "maskat.intramart.core.Constants.DATETEXTBOX_PATTERNS.toJSON"
+          "defaultValue": "{datePatterns:['yyyyMMdd','yyyy-MM-dd','yyyy/MM/dd']}"
         },
         "displayPattern": {
           "name": "displayPattern",
@@ -5987,6 +6139,7 @@
         "name"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "rdDtTxtBx",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -6153,6 +6306,7 @@
         "name"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "rdNmTxtBx",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
     },
@@ -6346,3292 +6500,9 @@
         "height"
       ],
       "source": "bindingConfiguration_intramart.json",
+      "prefix": "txtArea",
       "nsPrefix": "intramart",
       "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "simpleTextarea": {
-      "tag": "simpleTextarea",
-      "xmlTag": "simpleTextarea",
-      "className": "maskat.intramart.widget.SimpleTextareaWrapper",
-      "extend": "",
-      "attributes": {
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "rows": {
-          "name": "rows",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 3
-        },
-        "cols": {
-          "name": "cols",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 20
-        },
-        "tooltip": {
-          "name": "tooltip",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "contextMenu": {
-          "name": "contextMenu",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "maxlength": {
-          "name": "maxlength",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": "Infinity.toJSON"
-        },
-        "lowercase": {
-          "name": "lowercase",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "propercase": {
-          "name": "propercase",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "uppercase": {
-          "name": "uppercase",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "disabled": {
-          "name": "disabled",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "readOnly": {
-          "name": "readOnly",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "intermediateChanges": {
-          "name": "intermediateChanges",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "tabIndex": {
-          "name": "tabIndex",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 0
-        }
-      },
-      "attributeNames": [
-        "top",
-        "left",
-        "width",
-        "height",
-        "name",
-        "rows",
-        "cols",
-        "tooltip",
-        "contextMenu",
-        "cssStyle",
-        "cssClass",
-        "maxlength",
-        "lowercase",
-        "propercase",
-        "uppercase",
-        "disabled",
-        "readOnly",
-        "intermediateChanges",
-        "tabIndex"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "#cdata-section"
-      ],
-      "repeatChildren": [],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "top",
-        "left",
-        "name"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "titleBar": {
-      "tag": "titleBar",
-      "xmlTag": "titleBar",
-      "className": "maskat.intramart.widget.TitleBarWrapper",
-      "extend": "",
-      "attributes": {
-        "title": {
-          "name": "title",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "no title"
-        },
-        "titleFlg": {
-          "name": "titleFlg",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "titleBgColor": {
-          "name": "titleBgColor",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "maskat.intramart.core.Constants.TITLEBAR_TITLEBGCOLOR.toJSON"
-        },
-        "titleColor": {
-          "name": "titleColor",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "maskat.intramart.core.Constants.TITLEBAR_TITLECOLOR.toJSON"
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "10px"
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "10px"
-        },
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "tooltip": {
-          "name": "tooltip",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "contextMenu": {
-          "name": "contextMenu",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "closable": {
-          "name": "closable",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "selected": {
-          "name": "selected",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "layoutAlign": {
-          "name": "layoutAlign",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "top",
-            "left",
-            "right",
-            "bottom",
-            "client",
-            "none"
-          ],
-          "defaultValue": "none"
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "dijitTitleBar"
-        },
-        "sizeShare": {
-          "name": "sizeShare",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 10
-        },
-        "sizeMin": {
-          "name": "sizeMin",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 10
-        },
-        "dragFlg": {
-          "name": "dragFlg",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "titleName": {
-          "name": "titleName",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "iconClass": {
-          "name": "iconClass",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "titlebarIcon btnIconActive",
-            "titlebarIcon btnIconBlanketDeliberation",
-            "titlebarIcon btnIconClose",
-            "titlebarIcon btnIconComplete",
-            "titlebarIcon btnIconCopy",
-            "titlebarIcon btnIconDelete",
-            "titlebarIcon btnIconEdit",
-            "titlebarIcon btnIconFlow",
-            "titlebarIcon btnIconHelp",
-            "titlebarIcon btnIconInfo",
-            "titlebarIcon btnIconList",
-            "titlebarIcon btnIconNew",
-            "titlebarIcon btnIconNext",
-            "titlebarIcon btnIconNextDown",
-            "titlebarIcon btnIconNextUp",
-            "titlebarIcon btnIconPrevious",
-            "titlebarIcon btnIconPrint",
-            "titlebarIcon btnIconRefresh",
-            "titlebarIcon btnIconSave",
-            "titlebarIcon btnIconSearch",
-            "titlebarIcon btnIconTitle",
-            "titlebarIcon bizBtnIconBizOrganization",
-            "titlebarIcon bizBtnIconBizOrganizationGroup",
-            "titlebarIcon bizBtnIconBeforeBlack",
-            "titlebarIcon bizBtnIconBlack",
-            "titlebarIcon bizBtnIconRed",
-            "titlebarIcon bizBtnIconPostable",
-            "titlebarIcon bizBtnIconNotPostable",
-            "titlebarIcon bizBtnIconHaveChild",
-            "titlebarIcon bizBtnIconNotHaveChild",
-            "titlebarIcon bizBtnIconDetail",
-            "titlebarIcon bizBtnIconDisplaySaved",
-            "titlebarIcon bizBtnIconEntry",
-            "titlebarIcon bizBtnIconReference"
-          ],
-          "defaultValue": "titlebarIcon btnIconTitle"
-        }
-      },
-      "attributeNames": [
-        "title",
-        "titleFlg",
-        "titleBgColor",
-        "titleColor",
-        "top",
-        "left",
-        "name",
-        "width",
-        "height",
-        "tooltip",
-        "contextMenu",
-        "closable",
-        "selected",
-        "layoutAlign",
-        "cssStyle",
-        "cssClass",
-        "sizeShare",
-        "sizeMin",
-        "dragFlg",
-        "titleName",
-        "iconClass"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "titlePane": {
-      "tag": "titlePane",
-      "xmlTag": "titlePane",
-      "className": "maskat.intramart.widget.TitlePaneWrapper",
-      "extend": "",
-      "attributes": {
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "100%"
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "100%"
-        },
-        "tooltip": {
-          "name": "tooltip",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "contextMenu": {
-          "name": "contextMenu",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "title": {
-          "name": "title",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "no title"
-        },
-        "open": {
-          "name": "open",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "duration": {
-          "name": "duration",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 250
-        },
-        "errorMessage": {
-          "name": "errorMessage",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "extractContent": {
-          "name": "extractContent",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "href": {
-          "name": "href",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "isLoaded": {
-          "name": "isLoaded",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "loadingMessage": {
-          "name": "loadingMessage",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "parseOnLoad": {
-          "name": "parseOnLoad",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "preload": {
-          "name": "preload",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "preventCache": {
-          "name": "preventCache",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "refreshOnShow": {
-          "name": "refreshOnShow",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "resizeSingleChild": {
-          "name": "resizeSingleChild",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "doLayout": {
-          "name": "doLayout",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        }
-      },
-      "attributeNames": [
-        "top",
-        "left",
-        "name",
-        "width",
-        "height",
-        "tooltip",
-        "contextMenu",
-        "title",
-        "open",
-        "duration",
-        "errorMessage",
-        "extractContent",
-        "href",
-        "isLoaded",
-        "loadingMessage",
-        "parseOnLoad",
-        "preload",
-        "preventCache",
-        "refreshOnShow",
-        "cssStyle",
-        "cssClass",
-        "resizeSingleChild",
-        "doLayout"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "*"
-      ],
-      "repeatChildren": [
-        "*"
-      ],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "toolbar": {
-      "tag": "toolbar",
-      "xmlTag": "toolbar",
-      "className": "maskat.intramart.widget.ToolbarWrapper",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "100%"
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "100%"
-        },
-        "contextMenu": {
-          "name": "contextMenu",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "tooltip": {
-          "name": "tooltip",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "title": {
-          "name": "title",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "width",
-        "height",
-        "contextMenu",
-        "tooltip",
-        "title",
-        "cssStyle",
-        "cssClass"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "iconButton",
-        "button",
-        "toolbarSeparator"
-      ],
-      "repeatChildren": [
-        "iconButton",
-        "button",
-        "toolbarSeparator"
-      ],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name",
-        "top",
-        "left"
-      ],
-      "source": "bindingConfiguration_intramart.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "toolbarSeparator": {
-      "tag": "toolbarSeparator",
-      "xmlTag": "toolbarSeparator",
-      "className": "maskat.intramart.widget.ToolbarSeparatorWrapper",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "100%"
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "tooltip": {
-          "name": "tooltip",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "contextMenu": {
-          "name": "contextMenu",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "height",
-        "width",
-        "tooltip",
-        "contextMenu",
-        "cssStyle",
-        "cssClass"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name",
-        "top",
-        "left"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "tree": {
-      "tag": "tree",
-      "xmlTag": "tree",
-      "className": "maskat.intramart.widget.TreeWrapper",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "persist": {
-          "name": "persist",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "openIcon": {
-          "name": "openIcon",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "dijitFolderOpened"
-        },
-        "closeIcon": {
-          "name": "closeIcon",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "dijitFolderClosed"
-        },
-        "leafIcon": {
-          "name": "leafIcon",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "dijitLeaf"
-        },
-        "tooltip": {
-          "name": "tooltip",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "contextMenu": {
-          "name": "contextMenu",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "label": {
-          "name": "label",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "store": {
-          "name": "store",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "labelAttr": {
-          "name": "labelAttr",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "label"
-        },
-        "identifier": {
-          "name": "identifier",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "name"
-        },
-        "showRoot": {
-          "name": "showRoot",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "openOnClick": {
-          "name": "openOnClick",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "openOnDblClick": {
-          "name": "openOnDblClick",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "persist",
-        "openIcon",
-        "closeIcon",
-        "leafIcon",
-        "tooltip",
-        "contextMenu",
-        "cssStyle",
-        "cssClass",
-        "label",
-        "store",
-        "labelAttr",
-        "identifier",
-        "showRoot",
-        "openOnClick",
-        "openOnDblClick"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "forestStoreModel",
-        "treeStoreModel",
-        "treeDndSource",
-        "treeNode",
-        "childrenAttr",
-        "query",
-        "xmlStore",
-        "csvStore",
-        "opmlStore",
-        "htmlTableStore",
-        "itemFileReadStore",
-        "itemFileWriteStore"
-      ],
-      "repeatChildren": [
-        "treeNode",
-        "childrenAttr",
-        "query"
-      ],
-      "positionable": true,
-      "hasSize": false,
-      "requiredAttributes": [
-        "name",
-        "top",
-        "left"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "forestStoreModel": {
-      "tag": "forestStoreModel",
-      "xmlTag": "forestStoreModel",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "store": {
-          "name": "store",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "labelAttr": {
-          "name": "labelAttr",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "rootId": {
-          "name": "rootId",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "root"
-        },
-        "rootLabel": {
-          "name": "rootLabel",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "ROOT"
-        },
-        "onAddToRoot": {
-          "name": "onAddToRoot",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "onLeaveRoot": {
-          "name": "onLeaveRoot",
-          "type": "function",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "store",
-        "labelAttr",
-        "rootId",
-        "rootLabel",
-        "onAddToRoot",
-        "onLeaveRoot"
-      ],
-      "eventAttributes": [
-        "onAddToRoot",
-        "onLeaveRoot"
-      ],
-      "children": [
-        "query",
-        "childrenAttr",
-        "xmlStore",
-        "csvStore",
-        "opmlStore",
-        "htmlTableStore",
-        "itemFileReadStore",
-        "itemFileWriteStore"
-      ],
-      "repeatChildren": [
-        "query",
-        "childrenAttr"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "treeStoreModel": {
-      "tag": "treeStoreModel",
-      "xmlTag": "treeStoreModel",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "store": {
-          "name": "store",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "labelAttr": {
-          "name": "labelAttr",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "store",
-        "labelAttr"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "query",
-        "childrenAttr",
-        "xmlStore",
-        "csvStore",
-        "opmlStore",
-        "htmlTableStore",
-        "itemFileReadStore",
-        "itemFileWriteStore"
-      ],
-      "repeatChildren": [
-        "query",
-        "childrenAttr"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "childrenAttr": {
-      "tag": "childrenAttr",
-      "xmlTag": "childrenAttr",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "attrName": {
-          "name": "attrName",
-          "type": "string",
-          "required": true,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "attrName"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "attrName"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "query": {
-      "tag": "query",
-      "xmlTag": "query",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "*": {
-          "name": "*",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "*"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "treeNode": {
-      "tag": "treeNode",
-      "xmlTag": "treeNode",
-      "className": "maskat.widget.dojo.DojoWidgetWrapper",
-      "extend": "",
-      "attributes": {
-        "parentNode": {
-          "name": "parentNode",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "openIcon": {
-          "name": "openIcon",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "dijitFolderOpened"
-        },
-        "closeIcon": {
-          "name": "closeIcon",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "dijitFolderClosed"
-        },
-        "leafIcon": {
-          "name": "leafIcon",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "dijitLeaf"
-        },
-        "tooltip": {
-          "name": "tooltip",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "contextMenu": {
-          "name": "contextMenu",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "label": {
-          "name": "label",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "type": {
-          "name": "type",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "parentNode",
-        "openIcon",
-        "closeIcon",
-        "leafIcon",
-        "tooltip",
-        "contextMenu",
-        "label",
-        "name",
-        "type"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "item",
-        "treeNode"
-      ],
-      "repeatChildren": [
-        "treeNode"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "treeDndSource": {
-      "tag": "treeDndSource",
-      "xmlTag": "treeDndSource",
-      "className": "maskat.intramart.widget.TreeDndSourceWrapper",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "skipForm": {
-          "name": "skipForm",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "isSource": {
-          "name": "isSource",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "horizontal": {
-          "name": "horizontal",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "copyOnly": {
-          "name": "copyOnly",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        },
-        "onDndDrop": {
-          "name": "onDndDrop",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "itemCreator": {
-          "name": "itemCreator",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "onDndCancel": {
-          "name": "onDndCancel",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "checkAcceptance": {
-          "name": "checkAcceptance",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "checkItemAcceptance": {
-          "name": "checkItemAcceptance",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "dragThreshold": {
-          "name": "dragThreshold",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 0
-        },
-        "betweenThreshold": {
-          "name": "betweenThreshold",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 0
-        }
-      },
-      "attributeNames": [
-        "name",
-        "skipForm",
-        "isSource",
-        "horizontal",
-        "copyOnly",
-        "onDndDrop",
-        "itemCreator",
-        "onDndCancel",
-        "checkAcceptance",
-        "checkItemAcceptance",
-        "dragThreshold",
-        "betweenThreshold"
-      ],
-      "eventAttributes": [
-        "onDndDrop",
-        "itemCreator",
-        "onDndCancel",
-        "checkAcceptance",
-        "checkItemAcceptance"
-      ],
-      "children": [
-        "dndType"
-      ],
-      "repeatChildren": [
-        "dndType"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "dndType": {
-      "tag": "dndType",
-      "xmlTag": "dndType",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "value": {
-          "name": "value",
-          "type": "string",
-          "required": true,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "value"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "value"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "simpleImage": {
-      "tag": "simpleImage",
-      "xmlTag": "simpleImage",
-      "className": "maskat.widget.intramart.SimpleImageWrapper",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "width",
-        "height",
-        "cssClass",
-        "cssStyle"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_intramarta-all.json",
-      "nsPrefix": "intramart",
-      "nsUri": "http://intra_mart.co.jp/maskat/1.0.0"
-    },
-    "layoutDef": {
-      "tag": "layoutDef",
-      "xmlTag": "layoutDef",
-      "className": "Layout",
-      "extend": "",
-      "attributes": {},
-      "attributeNames": [],
-      "eventAttributes": [],
-      "children": [
-        "layout",
-        "javaScriptGlobal"
-      ],
-      "repeatChildren": [
-        "javaScriptGlobal"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_maskat.json",
-      "nsPrefix": "maskat",
-      "nsUri": ""
-    },
-    "layout": {
-      "tag": "layout",
-      "xmlTag": "layout",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": "layoutId"
-        },
-        "refParentHTML": {
-          "name": "refParentHTML",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "fragment": {
-          "name": "fragment",
-          "type": "boolean",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "name",
-        "refParentHTML",
-        "fragment"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "*"
-      ],
-      "repeatChildren": [
-        "*"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_maskat.json",
-      "nsPrefix": "maskat",
-      "nsUri": ""
-    },
-    "evaluator": {
-      "tag": "evaluator",
-      "xmlTag": "evaluator",
-      "className": "maskat.layout.ExpressionEvaluator",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "name"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_maskat.json",
-      "nsPrefix": "maskat",
-      "nsUri": ""
-    },
-    "desc": {
-      "tag": "desc",
-      "xmlTag": "desc",
-      "className": "",
-      "extend": "",
-      "attributes": {},
-      "attributeNames": [],
-      "eventAttributes": [],
-      "children": [
-        "#text"
-      ],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "eventDef": {
-      "tag": "eventDef",
-      "xmlTag": "eventDef",
-      "className": "maskat.event.EventDispatcher",
-      "extend": "",
-      "attributes": {},
-      "attributeNames": [],
-      "eventAttributes": [],
-      "children": [
-        "remoteUrl",
-        "header",
-        "component",
-        "event",
-        "eventRef",
-        "desc"
-      ],
-      "repeatChildren": [
-        "header",
-        "component",
-        "event",
-        "eventRef"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "remoteUrl": {
-      "tag": "remoteUrl",
-      "xmlTag": "remoteUrl",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "url": {
-          "name": "url",
-          "type": "string",
-          "required": true,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "url"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "url"
-      ],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "header": {
-      "tag": "header",
-      "xmlTag": "header",
-      "className": "maskat.intramartx.widget.HeaderPanel",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "0px"
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "0px"
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "100%"
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "width",
-        "height",
-        "cssStyle",
-        "cssClass"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "headerLabel",
-        "lwc"
-      ],
-      "repeatChildren": [
-        "headerLabel",
-        "lwc"
-      ],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name",
-        "height"
-      ],
-      "source": "bindingConfiguration_intramartx.json",
-      "nsPrefix": "intramartx",
-      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
-    },
-    "component": {
-      "tag": "component",
-      "xmlTag": "component",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "id": {
-          "name": "id",
-          "type": "string",
-          "required": true,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "id"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "event",
-        "desc"
-      ],
-      "repeatChildren": [
-        "event"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "id"
-      ],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "event": {
-      "tag": "event",
-      "xmlTag": "event",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "id": {
-          "name": "id",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "remoteUrl": {
-          "name": "remoteUrl",
-          "type": "string",
-          "required": false,
-          "property": "url"
-        },
-        "type": {
-          "name": "type",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "local",
-            "remote"
-          ],
-          "defaultValue": "remote"
-        },
-        "async": {
-          "name": "async",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "ref": {
-          "name": "ref",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "marshal": {
-          "name": "marshal",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "unmarshal": {
-          "name": "unmarshal",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "start": {
-          "name": "start",
-          "type": "function",
-          "required": false,
-          "property": "onStart"
-        },
-        "before": {
-          "name": "before",
-          "type": "function",
-          "required": false,
-          "property": "onBeforeRequest"
-        },
-        "after": {
-          "name": "after",
-          "type": "function",
-          "required": false,
-          "property": "onAfterResponse"
-        },
-        "finish": {
-          "name": "finish",
-          "type": "function",
-          "required": false,
-          "property": "onFinish"
-        },
-        "leave": {
-          "name": "leave",
-          "type": "function",
-          "required": false,
-          "property": "onLeave"
-        },
-        "timeout": {
-          "name": "timeout",
-          "type": "number",
-          "required": false,
-          "property": ""
-        },
-        "onTimeoutError": {
-          "name": "onTimeoutError",
-          "type": "function",
-          "required": false,
-          "property": "onRequestTimeout"
-        },
-        "confirmDialog": {
-          "name": "confirmDialog",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "endDialog": {
-          "name": "endDialog",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "forceSend": {
-          "name": "forceSend",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "progressType": {
-          "name": "progressType",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "dialog",
-            "layout"
-          ]
-        }
-      },
-      "attributeNames": [
-        "id",
-        "remoteUrl",
-        "type",
-        "async",
-        "ref",
-        "marshal",
-        "unmarshal",
-        "start",
-        "before",
-        "after",
-        "finish",
-        "leave",
-        "timeout",
-        "onTimeoutError",
-        "confirmDialog",
-        "endDialog",
-        "forceSend",
-        "progressType"
-      ],
-      "eventAttributes": [
-        "marshal",
-        "unmarshal",
-        "start",
-        "before",
-        "after",
-        "finish",
-        "leave",
-        "onTimeoutError"
-      ],
-      "children": [
-        "header",
-        "param",
-        "result",
-        "request",
-        "response",
-        "desc"
-      ],
-      "repeatChildren": [
-        "header"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "id"
-      ],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "eventRef": {
-      "tag": "eventRef",
-      "xmlTag": "eventRef",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "id": {
-          "name": "id",
-          "type": "string",
-          "required": true,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "id"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "header",
-        "param",
-        "result",
-        "desc"
-      ],
-      "repeatChildren": [
-        "header"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "id"
-      ],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "param": {
-      "tag": "param",
-      "xmlTag": "param",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "rootNode": {
-          "name": "rootNode",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "ns": {
-          "name": "ns",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "soap": {
-          "name": "soap",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "type": {
-          "name": "type",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "xml",
-            "json"
-          ]
-        }
-      },
-      "attributeNames": [
-        "rootNode",
-        "ns",
-        "soap",
-        "type"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "source",
-        "desc"
-      ],
-      "repeatChildren": [
-        "source"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "source": {
-      "tag": "source",
-      "xmlTag": "source",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "obj": {
-          "name": "obj",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "node": {
-          "name": "node",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "childNode": {
-          "name": "childNode",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "idxRef": {
-          "name": "idxRef",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "fromkey": {
-          "name": "fromkey",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "type": {
-          "name": "type",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "regexp": {
-          "name": "regexp",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "min": {
-          "name": "min",
-          "type": "number",
-          "required": false,
-          "property": ""
-        },
-        "max": {
-          "name": "max",
-          "type": "number",
-          "required": false,
-          "property": ""
-        },
-        "desc": {
-          "name": "desc",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "sendBlankElement": {
-          "name": "sendBlankElement",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "teleType": {
-          "name": "teleType",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "obj",
-        "node",
-        "childNode",
-        "idxRef",
-        "fromkey",
-        "type",
-        "regexp",
-        "min",
-        "max",
-        "desc",
-        "sendBlankElement",
-        "teleType"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "bind",
-        "desc"
-      ],
-      "repeatChildren": [
-        "bind"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "obj"
-      ],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "result": {
-      "tag": "result",
-      "xmlTag": "result",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "rootNode": {
-          "name": "rootNode",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "ns": {
-          "name": "ns",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "onErrorTele": {
-          "name": "onErrorTele",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "soap": {
-          "name": "soap",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "type": {
-          "name": "type",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "xml",
-            "json"
-          ]
-        }
-      },
-      "attributeNames": [
-        "rootNode",
-        "ns",
-        "onErrorTele",
-        "soap",
-        "type"
-      ],
-      "eventAttributes": [
-        "onErrorTele"
-      ],
-      "children": [
-        "target",
-        "desc"
-      ],
-      "repeatChildren": [
-        "target"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "target": {
-      "tag": "target",
-      "xmlTag": "target",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "out": {
-          "name": "out",
-          "type": "string",
-          "required": true,
-          "property": "widgetId"
-        },
-        "in": {
-          "name": "in",
-          "type": "string",
-          "required": false,
-          "property": "node"
-        },
-        "inkey": {
-          "name": "inkey",
-          "type": "string",
-          "required": false,
-          "property": "childNode"
-        },
-        "type": {
-          "name": "type",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "local",
-            "remote"
-          ]
-        },
-        "teleType": {
-          "name": "teleType",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "workType": {
-          "name": "workType",
-          "type": "function",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "out",
-        "in",
-        "inkey",
-        "type",
-        "teleType",
-        "workType"
-      ],
-      "eventAttributes": [
-        "workType"
-      ],
-      "children": [
-        "bind",
-        "desc"
-      ],
-      "repeatChildren": [
-        "bind"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "out"
-      ],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "bind": {
-      "tag": "bind",
-      "xmlTag": "bind",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "node": {
-          "name": "node",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "fromkey": {
-          "name": "fromkey",
-          "type": "string",
-          "required": false,
-          "property": "property"
-        },
-        "tokey": {
-          "name": "tokey",
-          "type": "string",
-          "required": false,
-          "property": "property"
-        }
-      },
-      "attributeNames": [
-        "node",
-        "fromkey",
-        "tokey"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "node"
-      ],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "request": {
-      "tag": "request",
-      "xmlTag": "request",
-      "className": "maskat.event.JSONRequestMarshaller",
-      "extend": "",
-      "attributes": {
-        "contentType": {
-          "name": "contentType",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "application/json"
-        },
-        "method": {
-          "name": "method",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "post"
-        }
-      },
-      "attributeNames": [
-        "contentType",
-        "method"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "object",
-        "array"
-      ],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "response": {
-      "tag": "response",
-      "xmlTag": "response",
-      "className": "maskat.event.JSONResponseUnmarshaller",
-      "extend": "",
-      "attributes": {
-        "contentType": {
-          "name": "contentType",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "application/json"
-        },
-        "onerror": {
-          "name": "onerror",
-          "type": "function",
-          "required": false,
-          "property": "onErrorTele"
-        }
-      },
-      "attributeNames": [
-        "contentType",
-        "onerror"
-      ],
-      "eventAttributes": [
-        "onerror"
-      ],
-      "children": [
-        "object",
-        "array"
-      ],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "object": {
-      "tag": "object",
-      "xmlTag": "object",
-      "className": "",
-      "extend": "",
-      "attributes": {},
-      "attributeNames": [],
-      "eventAttributes": [],
-      "children": [
-        "property"
-      ],
-      "repeatChildren": [
-        "property"
-      ],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "property": {
-      "tag": "property",
-      "xmlTag": "property",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "type": {
-          "name": "type",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "string",
-            "number",
-            "boolean",
-            "object",
-            "Array"
-          ]
-        }
-      },
-      "attributeNames": [
-        "name",
-        "type"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "object",
-        "array",
-        "widget",
-        "variable",
-        "literal"
-      ],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "array": {
-      "tag": "array",
-      "xmlTag": "array",
-      "className": "",
-      "extend": "",
-      "attributes": {},
-      "attributeNames": [],
-      "eventAttributes": [],
-      "children": [
-        "object",
-        "widget",
-        "variable"
-      ],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "widget": {
-      "tag": "widget",
-      "xmlTag": "widget",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "method": {
-          "name": "method",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "property": {
-          "name": "property",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "defaultValue": {
-          "name": "defaultValue",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "name",
-        "method",
-        "property",
-        "defaultValue"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "variable": {
-      "tag": "variable",
-      "xmlTag": "variable",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "property": {
-          "name": "property",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "defaultValue": {
-          "name": "defaultValue",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "scope": {
-          "name": "scope",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "global",
-            "layout"
-          ],
-          "defaultValue": "global"
-        }
-      },
-      "attributeNames": [
-        "name",
-        "property",
-        "defaultValue",
-        "scope"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [
-        "name"
-      ],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "literal": {
-      "tag": "literal",
-      "xmlTag": "literal",
-      "className": "",
-      "extend": "",
-      "attributes": {
-        "value": {
-          "name": "value",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "value"
-      ],
-      "eventAttributes": [],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": false,
-      "hasSize": false,
-      "requiredAttributes": [],
-      "source": "bindingConfiguration_event.json",
-      "nsPrefix": "event",
-      "nsUri": ""
-    },
-    "panelRepeatContainer": {
-      "tag": "panelRepeatContainer",
-      "xmlTag": "panelRepeatContainer",
-      "className": "maskat.intramartx.widget.PanelRepeatContainer",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "editable": {
-          "name": "editable",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "tabIndex": {
-          "name": "tabIndex",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 0
-        },
-        "minWidth": {
-          "name": "minWidth",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "minRow": {
-          "name": "minRow",
-          "type": "number",
-          "required": false,
-          "property": ""
-        },
-        "insertLastRow": {
-          "name": "insertLastRow",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "rowCopyable": {
-          "name": "rowCopyable",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "startRow": {
-          "name": "startRow",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 1
-        },
-        "expand": {
-          "name": "expand",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "none",
-            "bottom",
-            "right",
-            "both"
-          ]
-        },
-        "horizontalResizeThreshold": {
-          "name": "horizontalResizeThreshold",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 10
-        },
-        "forceRender": {
-          "name": "forceRender",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "defaultCurrentRowPosition": {
-          "name": "defaultCurrentRowPosition",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "none",
-            "first",
-            "last"
-          ],
-          "defaultValue": "none"
-        },
-        "splitField": {
-          "name": "splitField",
-          "type": "string",
-          "required": false,
-          "property": "splitFieldId"
-        },
-        "sortSpec": {
-          "name": "sortSpec",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "2.0",
-            "grid_compatible"
-          ],
-          "defaultValue": "2.0"
-        },
-        "remoteSort": {
-          "name": "remoteSort",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "clientSort": {
-          "name": "clientSort",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "_adustTopOnFocus": {
-          "name": "_adustTopOnFocus",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "visibleRowNumber": {
-          "name": "visibleRowNumber",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "widthRowNumber": {
-          "name": "widthRowNumber",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": 50
-        },
-        "cssStyleRowNumber": {
-          "name": "cssStyleRowNumber",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "horizontalScrollMode": {
-          "name": "horizontalScrollMode",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "normal",
-            "split"
-          ],
-          "defaultValue": "split"
-        },
-        "visibleContextMenu": {
-          "name": "visibleContextMenu",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": false
-        },
-        "a0Spec": {
-          "name": "a0Spec",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "1"
-        },
-        "a1Spec": {
-          "name": "a1Spec",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "1"
-        },
-        "a2Spec": {
-          "name": "a2Spec",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "1"
-        },
-        "a3Spec": {
-          "name": "a3Spec",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "0"
-        },
-        "a4Spec": {
-          "name": "a4Spec",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "none"
-        },
-        "a5Spec": {
-          "name": "a5Spec",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "1"
-        },
-        "shortCutSpec": {
-          "name": "shortCutSpec",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "2.0",
-            "compatible"
-          ],
-          "defaultValue": "2.0"
-        },
-        "focusSpec": {
-          "name": "focusSpec",
-          "type": "enum",
-          "required": false,
-          "property": "",
-          "values": [
-            "2.0",
-            "grid_compatible"
-          ],
-          "defaultValue": "grid_compatible"
-        },
-        "onEditorOpened": {
-          "name": "onEditorOpened",
-          "type": "function",
-          "required": false,
-          "property": "editorOpened",
-          "defaultValue": "maskat.intramartx.util.EditorUtil.handler.ON_EDITOR_OPENED"
-        }
-      },
-      "attributeNames": [
-        "name",
-        "editable",
-        "top",
-        "left",
-        "width",
-        "cssClass",
-        "tabIndex",
-        "minWidth",
-        "minRow",
-        "insertLastRow",
-        "rowCopyable",
-        "startRow",
-        "expand",
-        "horizontalResizeThreshold",
-        "forceRender",
-        "defaultCurrentRowPosition",
-        "splitField",
-        "sortSpec",
-        "remoteSort",
-        "clientSort",
-        "_adustTopOnFocus",
-        "visibleRowNumber",
-        "widthRowNumber",
-        "cssStyleRowNumber",
-        "horizontalScrollMode",
-        "visibleContextMenu",
-        "a0Spec",
-        "a1Spec",
-        "a2Spec",
-        "a3Spec",
-        "a4Spec",
-        "a5Spec",
-        "shortCutSpec",
-        "focusSpec",
-        "onEditorOpened"
-      ],
-      "eventAttributes": [
-        "onEditorOpened"
-      ],
-      "children": [
-        "header",
-        "rowPanel"
-      ],
-      "repeatChildren": [
-        "header",
-        "rowPanel"
-      ],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name",
-        "top",
-        "left"
-      ],
-      "source": "bindingConfiguration_intramartx.json",
-      "nsPrefix": "intramartx",
-      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
-    },
-    "rowPanel": {
-      "tag": "rowPanel",
-      "xmlTag": "rowPanel",
-      "className": "maskat.intramartx.widget.RowPanel",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "0px"
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "0px"
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": "",
-          "defaultValue": "100%"
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "width",
-        "height",
-        "cssStyle",
-        "cssClass"
-      ],
-      "eventAttributes": [],
-      "children": [
-        "*"
-      ],
-      "repeatChildren": [
-        "*"
-      ],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name",
-        "height"
-      ],
-      "source": "bindingConfiguration_intramartx.json",
-      "nsPrefix": "intramartx",
-      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
-    },
-    "headerLabel": {
-      "tag": "headerLabel",
-      "xmlTag": "headerLabel",
-      "className": "maskat.intramartx.widget.HeaderLabel",
-      "extend": "",
-      "attributes": {
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "text": {
-          "name": "text",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "sortable": {
-          "name": "sortable",
-          "type": "boolean",
-          "required": false,
-          "property": "",
-          "defaultValue": true
-        },
-        "field": {
-          "name": "field",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "forWidgetId": {
-          "name": "forWidgetId",
-          "type": "string",
-          "required": false,
-          "property": ""
-        },
-        "sortOrder": {
-          "name": "sortOrder",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "asc"
-        },
-        "comparator": {
-          "name": "comparator",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "scaleWidth": {
-          "name": "scaleWidth",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": "1"
-        },
-        "minWidth": {
-          "name": "minWidth",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "maxWidth": {
-          "name": "maxWidth",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "fieldGroup": {
-          "name": "fieldGroup",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "name",
-        "top",
-        "left",
-        "width",
-        "height",
-        "cssStyle",
-        "cssClass",
-        "text",
-        "sortable",
-        "field",
-        "forWidgetId",
-        "sortOrder",
-        "comparator",
-        "scaleWidth",
-        "minWidth",
-        "maxWidth",
-        "fieldGroup"
-      ],
-      "eventAttributes": [
-        "comparator"
-      ],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "name",
-        "top",
-        "left",
-        "width",
-        "height"
-      ],
-      "source": "bindingConfiguration_intramartx.json",
-      "nsPrefix": "intramartx",
-      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
-    },
-    "selectBox": {
-      "tag": "selectBox",
-      "xmlTag": "selectBox",
-      "className": "maskat.intramartx.widget.SelectBox",
-      "extend": "",
-      "attributes": {
-        "top": {
-          "name": "top",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "left": {
-          "name": "left",
-          "type": "length",
-          "required": true,
-          "property": ""
-        },
-        "width": {
-          "name": "width",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "height": {
-          "name": "height",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "name": {
-          "name": "name",
-          "type": "string",
-          "required": true,
-          "property": ""
-        },
-        "cssStyle": {
-          "name": "cssStyle",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "cssClass": {
-          "name": "cssClass",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": ""
-        },
-        "styleFormatter": {
-          "name": "styleFormatter",
-          "type": "function",
-          "required": false,
-          "property": ""
-        },
-        "field": {
-          "name": "field",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "__selected"
-        },
-        "scaleWidth": {
-          "name": "scaleWidth",
-          "type": "number",
-          "required": false,
-          "property": "",
-          "defaultValue": "1"
-        },
-        "minWidth": {
-          "name": "minWidth",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "maxWidth": {
-          "name": "maxWidth",
-          "type": "length",
-          "required": false,
-          "property": ""
-        },
-        "align": {
-          "name": "align",
-          "type": "string",
-          "required": false,
-          "property": "",
-          "defaultValue": "middle center"
-        },
-        "bindingType": {
-          "name": "bindingType",
-          "type": "string",
-          "required": false,
-          "property": ""
-        }
-      },
-      "attributeNames": [
-        "top",
-        "left",
-        "width",
-        "height",
-        "name",
-        "cssStyle",
-        "cssClass",
-        "styleFormatter",
-        "field",
-        "scaleWidth",
-        "minWidth",
-        "maxWidth",
-        "align",
-        "bindingType"
-      ],
-      "eventAttributes": [
-        "styleFormatter"
-      ],
-      "children": [],
-      "repeatChildren": [],
-      "positionable": true,
-      "hasSize": true,
-      "requiredAttributes": [
-        "top",
-        "left",
-        "name"
-      ],
-      "source": "bindingConfiguration_intramartx.json",
-      "nsPrefix": "intramartx",
-      "nsUri": "http://biz-integral.com/intramartx/2.0.0"
     }
   }
 }
