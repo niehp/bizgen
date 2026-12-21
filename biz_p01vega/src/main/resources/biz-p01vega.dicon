@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE components PUBLIC "-//SEASAR//DTD S2Container 2.4//EN"
+    "http://www.seasar.org/dtd/components24.dtd">
+<components>
+  <!--
+    p01vega ProcedureKicker job のコンポーネント定義。
+
+    設計方針（framework の BizJobSchedulerManagerImpl と同じ流儀）:
+      - コンポーネント参照は Java 側の @Resource フィールド注入で解決する。
+        dicon の <property> にはリテラル設定値のみを書く。
+      - Logic チェーンは <initMethod name="addLogic"> で実行順に組み立てる
+        （framework の InterceptorChain#add と同じ記法）。
+      - job は framework が componentClassName から
+        SingletonS2Container.getComponent(Class) で取得する。
+      - properties ファイルは使用しない（設定はすべてこの dicon に集約）。
+  -->
+
+  <!-- ==================== 共通コンポーネント ==================== -->
+
+  <!-- 終了コード（@Resource(name="vegaExitCode") で注入される） -->
+  <component name="vegaExitCode" class="com.biz_integral.biz.p01vega.core.support.ExitCode">
+    <property name="endingNormally">0</property>
+    <property name="endingWithWarn">4</property>
+    <property name="endingWithAppError">8</property>
+    <property name="endingWithSysError">12</property>
+    <property name="endingAbnormally">100</property>
+    <property name="suspending">200</property>
+  </component>
+
+  <!-- メッセージ-accessor（@Resource(name="vegaMessages") で注入される） -->
+  <component name="vegaMessages" class="com.biz_integral.biz.p01vega.core.message.MessageAccessor">
+    <property name="resource">"fms-p01vega-messages_ja.properties"</property>
+    <initMethod name="initialize" />
+  </component>
+
+  <!-- 監視ログ（VEGA2 の monitoringLog + errorLog 2 チャネルを biz 規約で再現 / @Resource(name="monitorLogger")）。
+       カテゴリは log4j.properties（fms_p01vega.xml）の定義と一致させ、そこでの appender/level 設定を
+       実際に適用する（LogCategories 定数を参照）:
+         monitoringLog: jp.co.jsol.vega2.logging.monitoring
+                        （→ monitoringLog appender / ../logs/monitoring.log）。
+                        ジョブ開始/終了 3 段階判定/BLogicResult メッセージを [code] message 形式で出力。
+         errorLog      : jp.co.jsol.vega2.logger.MonitorLogger
+                        （jp.co.jsol.vega2 配下 → debugLog appender / ../logs/vega.log を継承）。
+                        切入点トレース・例外スタック・終了コード換算などの診断を出力。
+       いずれも本文は上記 vegaMessages で解決するため framework 側のメッセージ登録は不要。
+       warn / appError は終了コード 3 段階判定のしきい値（SP returnCd と同目盛り）。 -->
+  <component name="monitorLogger" class="com.biz_integral.biz.p01vega.core.logging.MonitorLogger">
+    <property name="monitoringCategory">"jp.co.jsol.vega2.logging.monitoring"</property>
+    <property name="warn">100</property>
+    <property name="appError">300</property>
+  </component>
+
+  <!-- DB アクセスは framework 提供の jdbcManager（org.seasar.extension.jdbc.JdbcManager）
+       を @Resource(name="jdbcManager") で注入して使用する。
+       専用の接続 provider は削除し、接続・トランザクションは framework に委譲するため
+       ここに JDBC 接続情報（url / user / password）は書かない。 -->
+
+  <!-- BFTM1020 オプション取得 DAO（SqlMap_VEGA2Core.xml の VEGA2CORE.Option 相当） -->
+  <!-- ? は順に vegaSysId / vegaJobnetId / vegaJobId へバインドされる -->
+  <component name="vegaOptionDao"
+      class="com.biz_integral.biz.p01vega.domain.dao.procedureKicker.VegaOptionDao">
+    <property name="optionSql">"SELECT job_opt_key AS JOB_OPT_KEY, job_opt_val AS JOB_OPT_VAL FROM bftm1020 WHERE system_id = ? AND jobnet_id = ? AND job_id = ?"</property>
+  </component>
+
+  <!-- ==================== 業務ロジック ==================== -->
+
+  <!-- BLogic（Logic は logic パッケージのインターフェース、Impl は logic.impl に分離） -->
+  <!-- 呼び出し側は @Resource でインターフェース型を受け取る -->
+  <component name="procedureKickerBLogic"
+      class="com.biz_integral.biz.p01vega.domain.logic.procedureKicker.impl.ProcedureKickerBLogicImpl">
+    <property name="procedureSql">"{ call %s(?,?,?,?,?,?,?,?,?) }"</property>
+    <property name="returnCdWarn">100</property>
+    <property name="returnCdAppErrorContinue">200</property>
+    <property name="returnCdAppError">300</property>
+  </component>
+
+  <!-- BatchStatus マッパー -->
+  <component name="batchStatusMapper"
+      class="com.biz_integral.biz.p01vega.core.support.BatchStatusMapper">
+    <property name="warn">100</property>
+    <property name="appErrorContinue">200</property>
+    <property name="appError">300</property>
+  </component>
+
+  <!-- 終了コード二次判定（VEGA2TerasolunaLogger相当 / @Resource(name="exitCodeResolver")）。
+       しきい値は SP 判定と同目盛り（warn/appError）。framework 終了コード（vegaExitCode）とは
+       別系で併存させる（VEGA2 では 1 系だったが biz は framework コードを保持するため分離）。 -->
+  <component name="exitCodeResolver"
+      class="com.biz_integral.biz.p01vega.core.support.ExitCodeResolver">
+    <property name="endingNormally">0</property>
+    <property name="warn">100</property>
+    <property name="appError">300</property>
+  </component>
+
+  <!-- ==================== PreLogic チェーン ==================== -->
+
+  <!-- 既定オプション＋引数解析（Logic インターフェース + Impl 実装に分離） -->
+  <!-- 既定 spName は vegaOptionDao 経由で BFTM1020 から取得する（元コードと同じ） -->
+  <component name="procedureKickerPreLogic02"
+      class="com.biz_integral.biz.p01vega.domain.logic.procedureKicker.impl.ProcedureKickerPreLogic02Impl" />
+
+  <!-- パラメータ検証（Logic インターフェース + Impl 実装に分離） -->
+  <component name="procedureKickerPreLogic03"
+      class="com.biz_integral.biz.p01vega.domain.logic.procedureKicker.impl.ProcedureKickerPreLogic03Impl" />
+
+  <!-- 前処理プロセッサ（Logic を実行順に注入） -->
+  <component name="preProcessor"
+      class="com.biz_integral.biz.p01vega.core.support.SupportProcessor">
+    <initMethod name="addLogic"><arg>procedureKickerPreLogic02</arg></initMethod>
+    <initMethod name="addLogic"><arg>procedureKickerPreLogic03</arg></initMethod>
+  </component>
+
+  <!-- ==================== PostLogic チェーン ==================== -->
+
+  <!-- 既定の後処理は削除した（SP の returnCd が既に BatchStatus を決定するため
+       後処理で状態を変える必要が無く、空の既定 Logic は無意味だった）。
+       postProcessor は設定型の拡張ポイントとして残す。後処理が必要になったら
+       Logic + Impl を追加し、下記の addLogic initMethod を足すだけでよい。 -->
+  <component name="postProcessor"
+      class="com.biz_integral.biz.p01vega.core.support.SupportProcessor" />
+
+  <!-- ==================== Job ==================== -->
+
+  <!-- 依存はすべて Java 側の @Resource で注入するため、ここでは属性を持たない -->
+  <component name="procedureKickerJob"
+      class="com.biz_integral.biz.p01vega.application.web.procedureKicker.ProcedureKickerJob" />
+
+</components>

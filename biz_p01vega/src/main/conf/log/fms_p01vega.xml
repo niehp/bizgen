@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Log4JLogger 初期化パラメータ設定
+  log4j.properties を logback 形式（im_logger.xml 準拠）へ変換したもの。
+
+  変換対応:
+    log4j.rootCategory        -> <root>
+    log4j.category.*          -> <logger>
+    org.apache.log4j.ConsoleAppender
+                              -> ch.qos.logback.core.ConsoleAppender
+    org.apache.log4j.DailyRollingFileAppender
+                              -> ch.qos.logback.core.rolling.RollingFileAppender
+                                 + TimeBasedRollingPolicy
+    DatePattern='.'yyyy-MM-dd -> fileNamePattern = <File>.%d{yyyy-MM-dd}
+    org.apache.log4j.PatternLayout
+                              -> <encoder><pattern>
+  ※ ConversionPattern は log4j / logback で互換のため原文字列を維持。
+  ※ category の additivity は既定値(true) のまま（log4j と同一動作）。
+-->
+<configuration>
+  <jmxConfigurator />
+
+  <!--
+  <statusListener class="ch.qos.logback.core.status.OnConsoleStatusListener" />
+  -->
+
+  <!-- ■コンソールアペンダ設定▼ -->
+  <appender name="consoleLog" class="ch.qos.logback.core.ConsoleAppender">
+    <target>System.out</target>
+    <encoder>
+      <pattern>%d{yyyy/MM/dd HH:mm:ss} [%-22c{1}] [%-5p] %m%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- ■デバッグログ・出力先定義▼ (File=../logs/vega.log) -->
+  <appender name="debugLog" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>../logs/vega.log</file>
+    <append>true</append>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>../logs/vega.log.%d{yyyy-MM-dd}</fileNamePattern>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%d{yyyy/MM/dd HH:mm:ss.SSS} [%-22c{1}] [%-5p] %X{sysid} %X{netid} %X{jobid} %m%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- ■監視ログ・出力先定義▼ (File=../logs/monitoring.log) -->
+  <appender name="monitoringLog" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>../logs/monitoring.log</file>
+    <append>true</append>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>../logs/monitoring.log.%d{yyyy-MM-dd}</fileNamePattern>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%d{yyyy/MM/dd HH:mm:ss.SSS} [%-5p] %X{sysid} %X{netid} %X{jobid} %m%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- ■業務シェルコンソールログ・出力先定義▼ (File=../logs/app_cosole.log) -->
+  <appender name="appConsoleLog" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>../logs/app_cosole.log</file>
+    <append>true</append>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>../logs/app_cosole.log.%d{yyyy-MM-dd}</fileNamePattern>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%d{yyyy/MM/dd HH:mm:ss.SSS} %X{sysid} %X{netid} %X{jobid} %m%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- ■チェックポイントログ・出力先定義▼ (File=../logs/checkpoint.log) -->
+  <appender name="checkpointLog" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>../logs/checkpoint.log</file>
+    <append>true</append>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>../logs/checkpoint.log.%d{yyyy-MM-dd}</fileNamePattern>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%d{yyyy/MM/dd HH:mm:ss.SSS} %X{sysid} %X{netid} %X{jobid} %m%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- ■Classlicker業務用クラス用ログ・出力先定義▼ (File=../logs/batch_app.log) -->
+  <appender name="batchAppLog" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>../logs/batch_app.log</file>
+    <append>true</append>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>../logs/batch_app.log.%d{yyyy-MM-dd}</fileNamePattern>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%d{yyyy/MM/dd HH:mm:ss.SSS} %X{sysid} %X{netid} %X{jobid} %m%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- ■標準ログ・出力先定義▼ (rootCategory=WARN, debugLog, consoleLog) -->
+  <root level="WARN">
+    <appender-ref ref="debugLog" />
+    <appender-ref ref="consoleLog" />
+  </root>
+
+  <!-- ■カテゴリ別出力レベル設定▼ -->
+  <logger name="org.seasar.framework.container" level="WARN">
+    <appender-ref ref="debugLog" />
+  </logger>
+  <!--
+  <logger name="org.springframework" level="WARN" />
+  <logger name="org.terasoluna" level="INFO" />
+  -->
+
+  <!-- ■デバッグログ・出力先設定▼ -->
+  <logger name="jp.co.jsol.vega2" level="INFO" />
+
+  <!-- ■監視ログ・出力先設定▼ -->
+  <logger name="jp.co.jsol.vega2.logging.monitoring" level="INFO">
+    <appender-ref ref="monitoringLog" />
+  </logger>
+
+  <!-- ■業務シェルコンソールログ・出力先設定▼ -->
+  <logger name="jp.co.jsol.vega2.logging.appsconsole" level="INFO">
+    <appender-ref ref="appConsoleLog" />
+  </logger>
+
+  <!-- ■チェックポイントログ・出力先定義▼（元 properties でコメントアウト） -->
+  <!--
+  <logger name="jp.co.jsol.vega2.logging.checkpoint" level="INFO">
+    <appender-ref ref="checkpointLog" />
+  </logger>
+  -->
+
+  <!-- ■Classlicker業務用クラス用ログ・出力先定義▼ -->
+  <logger name="jp.co.jsol.vega2sample.MTB0000" level="INFO">
+    <appender-ref ref="batchAppLog" />
+  </logger>
+
+</configuration>
